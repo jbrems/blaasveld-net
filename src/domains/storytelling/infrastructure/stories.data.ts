@@ -1,0 +1,148 @@
+import { circaYear, eraOfYear, slugOf, yearOf } from '@/domains/shared/domain'
+import type { Story } from '../domain'
+
+type StoryDraft = Omit<Story, 'slug' | 'eraId'> & { readonly slug: string }
+
+const story = (draft: StoryDraft): Story => ({
+  ...draft,
+  slug: slugOf(draft.slug),
+  eraId: eraOfYear(draft.year.value).id,
+})
+
+export const STORIES: readonly Story[] = [
+  story({
+    id: 'the-knight-of-blaresfelde',
+    kind: 'history',
+    year: yearOf(1125),
+    slug: 'de-ridder-van-blaresfelde',
+    title: 'De ridder van Blaresfelde',
+    teaser: 'Hoe een kruisvaarder op een zandduin het dorp zijn naam in de archieven gaf.',
+    paragraphs: [
+      'Stel je het landschap rond het jaar 1100 voor: een brede, natte laagvlakte langs de Rupel, onderbroken door lage zandduinen die de wind duizenden jaren eerder had opgeworpen. Op een van die duinen, aan de rand van het moeras en de gronden van de bisschop van Mechelen, had iemand een aarden heuvel opgeworpen en er een houten toren op gezet. Het was een motte, de eenvoudigste vorm van een kasteel, en ze zou uitgroeien tot de zetel van de heren van Blaasveld.',
+      'In 1125 duikt de naam voor het eerst op schrift op, als "Blaresfelde". De Berthouts, de machtige familie die over het domein van Mechelen waakte en vanuit Grimbergen regeerde, schonken de titel "heer van Blaersvelt" aan een ridder met de naam Sigerius. Wouter Berthout prees hem om zijn adel en moed, en Sigerius zou aan de kruistochten hebben deelgenomen. Zijn zonen Sigerius en Balduinus deelden in de eer; zijn dochter Enghelberna leefde in de abdij van Averbode.',
+      'Wat betekent de naam? Historici zijn het er niet over eens. Een eerste verklaring leest er een kaal, onvruchtbaar veld in: een treffende beschrijving van de schrale zandgrond. Een andere verbindt de naam met Sint-Blasius, wiens kapel ooit op de grens met Mechelen stond. Opstandige wevers vernielden die kapel rond 1315, maar de kerk van Blaasveld bewaart nog altijd een relikwie van de heilige.',
+      'In de eeuwen daarna maakte de houten toren plaats voor een stenen donjon met ophaalbruggen en grachten. Bij de heerlijkheid hoorden hoge, middelbare en lage rechtsmacht, jacht- en visrecht, een schepenbank en negentien achterlenen. In oorlogstijd moest Blaasveld zijn leenheer drie soldaten te paard en drie te voet leveren.',
+      'Negenhonderd jaar later, in maart 2025, brachten de dorpelingen de ridder opnieuw tot leven. Een middeleeuwse stoet trok door de straten, en in de Sint-Amanduskerk werd het spektakel "Blaersfelt 1125" opgevoerd.',
+    ],
+  }),
+  story({
+    id: 'the-general-with-the-golden-sabre',
+    kind: 'history',
+    year: yearOf(1579),
+    slug: 'de-generaal-met-de-gouden-sabel',
+    title: 'De generaal met de gouden sabel',
+    teaser: 'Een Spaans leger slaat in 1579 zijn kamp op bij het kasteel, en verliest alles in één namiddag.',
+    paragraphs: [
+      'De tweede helft van de zestiende eeuw was een vreselijke tijd om tussen Mechelen en de Rupel te wonen. Beeldenstormers vielen in 1566 de kerken binnen, de hertog van Alva kwam de opstand neerslaan, en in 1572 plunderden Spaanse soldaten Mechelen drie dagen en nachten lang. Ook Blaasveld ontsnapte niet: huizen werden geplunderd en platgebrand, de kerk ging in vlammen op en veel dorpelingen sloegen op de vlucht.',
+      'De nieuwe vaart van Brussel naar de Rupel, geopend in 1561, maakte de streek strategisch belangrijk. Wie de sluizen van Klein-Willebroek in handen had, controleerde de waterweg naar de hoofdstad. Legers kwamen dus telkens terug.',
+      'In september 1579 sloeg de Spaanse bevelhebber Philip de Recourt, baron de Licques, een groot kamp op bij het kasteel van Blaasveld, met vijfentwintig compagnieën voetvolk en twaalf ruiterij. Tegenover hem stond Olivier van den Tympel, kolonel in dienst van Willem van Oranje.',
+      'De slag was kort en hevig. De Spanjaarden braken en vluchtten naar de Rupeldijk, waar ze probeerden stand te houden in het fort van Stenderen en later in Klein-Willebroek. De gevechten verspreidden zich tot in Heindonk, en dorpelingen zouden vluchtende soldaten in een hinderlaag gelokt hebben. Veel doden werden begraven waar ze vielen; er liggen dus waarschijnlijk nog altijd ongemarkeerde graven onder de velden.',
+      'Volgens de plaatselijke overlevering sneuvelde de Recourt zelf en werd hij begraven in de kerk van Blaasveld, waar men hem herinnert als "de generaal met de gouden sabel". Andere bronnen zeggen dat hij het overleefde, trouwde en heer van Wissekerke werd. Omdat zijn nakomelingen dezelfde naam droegen, is de waarheid moeilijk te ontwarren. Misschien leeft de legende daarom net zo hardnekkig voort.',
+    ],
+  }),
+  story({
+    id: 'a-church-built-on-beer',
+    kind: 'history',
+    year: yearOf(1618),
+    slug: 'een-kerk-gebouwd-op-bier',
+    title: 'Een kerk gebouwd op bier',
+    teaser: 'Cosmas de Prant en Margaretha de Hornes bouwen een verwoest dorp opnieuw op, pint per pint.',
+    paragraphs: [
+      'In 1580 sneuvelde Hugues de Prant, heer van Blaasveld, bij de aanval op Mechelen. Zijn zoon Cosmas erfde een heerlijkheid in puin: de kerk was meer dan eens geplunderd en in brand gestoken, de Rupeldijken waren in 1570 en 1588 doorgebroken, en er zwierven nog altijd legers door het land.',
+      'Cosmas was een man van de stad. Hij diende Mechelen als thesaurier en burgemeester, maar hij koos het kasteel van Blaasveld als woonplaats en wilde het dorp opnieuw leefbaar maken. Zijn meest gedurfde project was de kerk. In 1618 werd ze heropgebouwd, en het geld kwam grotendeels uit een belasting op bier. In een dorp dat later meer herbergen dan winkels zou tellen, was dat een slimme keuze.',
+      'Datzelfde jaar kreeg Blaasveld een eigen pastoor. Tot dan was de pastoor van Willebroek verantwoordelijk voor de parochie, die zelf was ontstaan uit de moederparochie Heffen.',
+      'Samen met zijn vrouw Margaretha de Hornes liet Cosmas de kerk in 1631 opnieuw herstellen, en ze bereidden hun grafkelder onder het koor voor. In 1635 schonk Margaretha een relikwiekruis met drie splinters van het Ware Kruis, en een jaar later werd een Broederschap van het Heilig Kruis opgericht met driehonderd leden: edelen, geestelijken, gildeleden en gewone parochianen zij aan zij.',
+      'Onder Cosmas werd de heerlijkheid in 1647 tot baronie verheven. Hij stierf kinderloos in 1650. Margaretha leefde nog bijna twintig jaar verder en zette het domein in voor liefdadigheid. Haar grafschrift noemt haar een "moeder van de armen".',
+    ],
+  }),
+  story({
+    id: 'the-pond-that-never-froze',
+    kind: 'legend',
+    year: yearOf(1760),
+    slug: 'de-vijver-die-nooit-bevroor',
+    title: 'De vijver die nooit bevroor',
+    teaser: 'Een beeldje in het veen, een strenge winter en een bedevaart die generaties lang duurde.',
+    paragraphs: [
+      'Eeuwenlang staken de mensen van Blaasveld turf in het Broek. Ze groeven het veen trapsgewijs uit, lieten het drogen en stookten het in hun haard of strooiden het in hun stallen. De trapvormige putten die volliepen met water liggen er vandaag nog, tussen de vijvers van het natuurgebied.',
+      'Volgens de legende stootte een zekere Michaël van Breedam rond 1650 bij het turfsteken met zijn spade op iets hards. Het was een klein beeldje van de Maagd Maria. Niemand wist hoe het in het moeras terechtgekomen was.',
+      'Meer dan een eeuw later, in de bitterkoude winter van 1760, vroor het hele Broek dicht. Elke vijver, elke sloot, elke put werd ijs, op één na. Op de plek waar het beeldje gevonden was, bleef het water open. Voor de dorpelingen kon dat alleen een mirakel zijn.',
+      'Aan de Veertienbunders werd een kapel gebouwd, en die werd een bedevaartsoord. Mensen kwamen er bidden voor genezing van oogziekten, koorts en andere kwalen. Toen het oorspronkelijke beeld bij een brand verloren ging, sneed een plaatselijke ambachtsman, Bernaerts, een nieuw.',
+      'Veel later vond iemand een nuchterder verklaring: een ondergrondse bron, gevoed vanuit de hoger gelegen Kebbingen, hield het water net warm genoeg om niet te bevriezen. Of je nu in het mirakel gelooft of in de bron, het verhaal vertelt iets wat klopt: het Broek zit vol verborgen water.',
+    ],
+  }),
+  story({
+    id: 'brigands-at-the-brewery',
+    kind: 'history',
+    year: yearOf(1798),
+    slug: 'brigands-in-de-brouwerij',
+    title: 'Brigands in de brouwerij',
+    teaser: 'November 1798: boeren, kanonnen en een ontsnapping door een ingeslagen raam.',
+    paragraphs: [
+      'In 1797 werden de Zuidelijke Nederlanden bij Frankrijk ingelijfd. De belastingen stegen, oogsten werden opgeëist, kerken gesloten en kloosters verkocht. Priesters moesten trouw zweren aan de Republiek. De pastoor van Blaasveld, Jacobus Snaegels, weigerde. Hij dook onder, trok onder valse namen van hoeve naar hoeve en bleef in het geheim de kinderen van zijn parochie dopen.',
+      'Toen de Fransen in 1798 de dienstplicht invoerden, ontplofte het platteland. De opstandelingen noemden zichzelf patriotten die vochten voor "outer en heerd"; de Fransen noemden hen brigands. In Willebroek leidde Emmanuel Benedikt Rollier de jonge mannen, en de opstandelingen van Blaasveld sloten zich bij hem aan.',
+      'In november rukte het Franse leger op naar Blaasveld. De opstandelingen bewaakten de Zennebrug in Heffen, de oevers van de vaart en de dorpskern. Hun sterkste stelling was De Valk, de brouwerij van de familie Peeters tegenover de kerk. Anderen vochten vanuit de huizen, het plein en de kerktoren.',
+      'De Franse kanonnen beslisten de strijd. De brouwerij vatte vuur en de mannen binnen dreigden levend te verbranden, tot Rumold Van Win een raam insloeg en ze via de boomgaard konden ontsnappen. Ze vochten verder vanuit de herbergen, molens en hoeven rond het dorp, maar het was hopeloos.',
+      'De Boerenkrijg duurde amper 55 dagen en kostte duizenden levens. Opstandelingen uit de streek werden terechtgesteld. Rollier ontsnapte keer op keer; volgens de legende verstopte hij zich in het Arkenbos in het Broek. Later keerde hij terug naar Willebroek en werd hij belastingontvanger, maar hij werd nooit volledig in ere hersteld.',
+    ],
+  }),
+  story({
+    id: 'the-tower-that-fell',
+    kind: 'history',
+    year: yearOf(1914),
+    slug: 'de-toren-die-viel',
+    title: 'De toren die viel',
+    teaser: 'In 1914 werd de kerktoren van Blaasveld neergeschoten door het Belgische leger zelf.',
+    paragraphs: [
+      'Toen in augustus 1914 de oorlog uitbrak, lag Blaasveld pal in de vuurlijn, tussen de forten rond Antwerpen en het oprukkende Duitse leger. Het Belgische leger maakte van de dorpskern een verdedigingsstelling. Om een vrij schootsveld te krijgen, braken soldaten 129 huizen af, waaronder het nieuwe gemeentehuis en de pastorie. Rond de kerk kwamen prikkeldraad, loopgraven en mijnen, en de toren werd een observatiepost met een draadverbinding naar Rumst.',
+      'In september namen de Duitsers het dorp in en gebruikten ze dezelfde toren als uitkijkpost. Nu was hij een doelwit. Belgische artilleristen vuurden vanuit Boom, en acht granaten brachten de toren neer. Het hoogkoor, de glasramen, het orgel en de preekstoel werden vernield. Van de kerk bleven alleen de muren over.',
+      'Op het einde van de oorlog waren 189 woningen volledig verwoest; er waren er nog maar 215 bewoonbaar. Burgemeester Ludovic Lefebvre was naar Nederland gevlucht nadat zijn kasteel afgebrand was. De man die het dorp bijeenhield, was gemeentesecretaris Louis Van Baelen. Als een van de weinigen die Frans spraken, onderhandelde hij met de bezetter en later leidde hij de heropbouw.',
+      'In het puin vond iemand het oude kruisbeeld van het Heilig Kruis. Er was een hand afgebroken en de linkerarm was door granaatscherven beschadigd. Van Baelen bewaarde de hand.',
+      'Pastoor Anthonis richtte het gebouw van de jongenspatronage in als noodkapel en schreef alles nauwkeurig op. In 1921 begon de heropbouw, en op 22 november 1922 werd de herstelde kerk opnieuw ingewijd. In 1929 werd een oorlogsmonument onthuld voor de soldaten en burgers van Blaasveld die niet terugkwamen.',
+    ],
+  }),
+  story({
+    id: 'seventeen-to-france',
+    kind: 'history',
+    year: yearOf(1940),
+    slug: 'zeventien-naar-frankrijk',
+    title: 'Zeventien naar Frankrijk',
+    teaser: 'Een dagboek van veertien dagen onderweg en twee maanden wachten in het zuiden.',
+    paragraphs: [
+      'Op 10 mei 1940 viel Duitsland België binnen. De volgende ochtend werd Blaasveld wakker van luchtgevechten en bommen. Belgische genietroepen bliezen de bruggen in Willebroek en Boom op om de Duitse opmars te vertragen.',
+      'De Belgische regering riep alle mannen tussen 16 en 35 die nog niet in het leger zaten op en stuurde hen naar het zuiden, om in Frankrijk opgeleid te worden. Meer dan 300.000 jonge Belgen trokken op pad. Op 14 mei vertrokken zeventien jonge mannen uit Blaasveld samen. Een van hen, de achttienjarige Xaveer Verbruggen, hield een dagboek bij.',
+      'De tocht duurde ongeveer veertien dagen. Op 21 mei bereikten ze Rouen, waar zo\'n twintigduizend jongemannen samengetroept waren, en op 27 mei Nîmes. Ze belandden in Bellegarde, een dorp in de buurt, en bleven er bijna twee maanden. Daar hoorden ze dat het Belgische leger gecapituleerd had.',
+      'Het leven in Bellegarde was vreemd: geen opleiding, geen oorlog, alleen wachten. Xaveer speelde harmonium tijdens de mis in de plaatselijke kerk en een paar jongens vormden een klein koor. In juli besloten ze naar huis te gaan. Na een lange treinreis vol omwegen kwamen ze op 4 augustus 1940 terug in Blaasveld aan.',
+      'Xaveer Verbruggen werd later priester en was pastoor in Mechelen en Vilvoorde. Zijn dagboek is een van de weinige ooggetuigenverslagen van de uittocht uit Blaasveld.',
+    ],
+  }),
+  story({
+    id: 'the-partisan-of-the-broek',
+    kind: 'history',
+    year: yearOf(1943),
+    slug: 'de-partizaan-van-het-broek',
+    title: 'De partizaan van het Broek',
+    teaser: 'Jan Neutjens kende elk pad in het moeras. Het kon hem niet redden.',
+    paragraphs: [
+      'Jan Neutjens groeide op in Blaasveld en zwierf als kind door het Broek. Tijdens de Duitse bezetting zou die kennis van levensbelang worden.',
+      'Vanaf 1941 leidde hij een verzetsgroep die actief was in Blaasveld, Willebroek, Boom en Mechelen. Hij sloot zich aan bij het Partizanenkorps en het Geheim Leger, waar hij snel korpscommandant werd. Zijn mannen saboteerden Duitse transporten, spoorwegen en bruggen.',
+      'De Gestapo zat hem op de hielen. Neutjens dook onder in het Broek, tussen de vijvers en de struiken die hij zo goed kende. Op 28 mei 1943 waagde hij het om zijn zieke moeder te bezoeken. Daar werd hij gearresteerd, waarschijnlijk na verraad.',
+      'Hij werd overgebracht naar het Fort van Breendonk, amper enkele kilometers verderop, waar hij gefolterd werd, en daarna naar Antwerpen. Op 8 september werd hij ter dood veroordeeld. Op 27 september 1943 werd hij gefusilleerd.',
+      'Na de oorlog werd zijn lichaam naar huis gebracht en naast de kerk begraven, bij drie andere soldaten uit beide wereldoorlogen. Een straat draagt zijn naam, en bij Kasteel Bel-Air staat een bronzen borstbeeld van hem. Zijn broer Corneel baatte café Op den Hoek in de Dorpsstraat uit.',
+    ],
+  }),
+  story({
+    id: 'a-village-of-sixty-seven-inns',
+    kind: 'history',
+    year: circaYear(1905),
+    slug: 'een-dorp-met-zevenenzestig-herbergen',
+    title: 'Een dorp met zevenenzestig herbergen',
+    teaser: 'Fanfares, bolclubs en een café dat zes keer van naam veranderde.',
+    paragraphs: [
+      'In 1686 telde Blaasveld zes herbergen en amper twee winkels. Aan het begin van de twintigste eeuw was het aantal herbergen gegroeid tot zevenenzestig. Voor een klein landbouwdorp is dat een opmerkelijk cijfer, en het vertelt je waar het dorpsleven zich afspeelde.',
+      'Elk café was het lokaal van een vereniging. De Rozelaer, genoemd naar de rozelaar aan de zijgevel en in de volksmond "bij Mie Patteet", had achteraan een overdekte bolbaan voor De Lustige Bolders. Zij werden opgericht in 1891 en speelden krulbol met halve houten bollen, met een bolhoed op. De Palingvrienden kwamen samen in In de Vissersrust, de duivenmelkers in De Kroon, de voetbalclub in De Ster.',
+      'Muziek verdeelde het dorp. Fanfare Volharding werd opgericht in 1862; na een ruzie in 1884 volgde in 1887 een tweede fanfare, De Vrienden van \'t Recht. De muziekchef van café De Piston componeerde terwijl zijn vrouw de toog openhield. Beide fanfares bestaan nog altijd.',
+      'Cafés kwamen en gingen, en sommige leefden meerdere levens. Het Nuchtere Kalf, uitgebaat door een man die ook in nuchtere kalveren handelde, werd later DO-RE-MI, In De Kaberdoes, \'t Pallieterke, Hof van Blaesvelt en ten slotte De Plezante Hoek. De uitbater van feestzaal de Rubenszaal was ooit dierentemmer geweest op de Vlaamse kermissen.',
+      'Rond de cafés draaide het jaar: de kermissen in mei en september, de Sacramentsprocessie tot 1964, de oogstfeesten in de jaren 1970 en de wielerkoersen door de Dorpsstraat. Veel van die gebouwen zijn nu woningen of winkels, maar op sommige gevels staan de namen nog geschilderd.',
+    ],
+  }),
+]

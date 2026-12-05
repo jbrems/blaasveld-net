@@ -1,0 +1,70 @@
+# blaasveld.net
+
+De geschiedenis van Blaasveld (Willebroek): historische kaarten, een tijdlijn, verhalen en weetjes.
+
+Built with Next.js 16.5 (App Router, Turbopack, Cache Components with `use cache`, Partial Prefetching, React Compiler, typed routes), React 19.3, Tailwind CSS 4 and Leaflet. There are no server actions: all data is read on the server through cached queries, and interactivity lives in small client components.
+
+## Getting started
+
+```bash
+npm install
+npm run dev        # http://localhost:3000
+npm run lint       # eslint (formatting comes from eslint-config-jbrems)
+npm run lint:fix   # let eslint fix the formatting
+npm run typecheck  # route types + tsc
+npm run build
+```
+
+Prettier is deliberately not used. Formatting is enforced by `eslint-config-jbrems`, layered on top of `eslint-config-next`.
+
+## Pages
+
+| URL | Content |
+| --- | --- |
+| `/` | Home |
+| `/tijdlijn`, `/tijdlijn/[tijdperk]` | Timeline, per era, with a mini map for every event whose place is known |
+| `/kaarten`, `/kaarten/[kaart]` | Map explorer: three reconstructions, four historical surveys and today's map |
+| `/verhalen`, `/verhalen/[verhaal]` | Stories |
+| `/weetjes` | Fun facts |
+
+## Architecture
+
+The code follows domain-driven design. Each bounded context has the same three layers:
+
+```
+src/
+├── domains/
+│   ├── shared/             Shared kernel: Year, YearRange, Era, Place, Slug, Coordinates
+│   │                       + the gazetteer: the single source of coordinates
+│   ├── timeline/           Historical events (with an optional place) grouped into eras
+│   ├── cartography/        Maps (reconstructions, surveys, today), landmarks, which map covers a year
+│   ├── storytelling/       Stories, reading time, chronological neighbours
+│   └── trivia/             Fun facts and categories
+│       ├── domain/          Entities, value objects, domain logic and repository ports
+│       ├── application/     Use cases that orchestrate the domain through the ports
+│       └── infrastructure/  In-memory repositories and the curated data
+├── composition/            Composition root: wires repositories into use cases and
+│                           caches the results with 'use cache' + cacheLife
+├── ui/                     Presentation components by feature, plus copy.ts (all interface
+│                           texts) and format.ts (Dutch year formatting)
+└── app/                    Next.js routes (thin: fetch through composition, render ui)
+```
+
+ESLint guards the boundaries:
+
+- `domain` may not import `application`, `infrastructure`, Next.js or React.
+- `application` may not import `infrastructure`, Next.js or React.
+- `app` and `ui` may not import `infrastructure`; they read data through `@/composition`.
+
+To move the content to a CMS or database later, write a new repository that implements the port (for example `StoryRepository`) and swap it in `src/composition`.
+
+## Maps
+
+- **Surveyed maps** come from the HISTCART service of Digitaal Vlaanderen (Fricx 1712, Ferraris 1777, Vandermaelen 1846–1854, Popp 1842–1879). Today's map is OpenStreetMap.
+- **Reconstructions** cover the periods before 1712: *Het oerlandschap* (until 449), *De vroege middeleeuwen* (450–1124) and *De heerlijkheid Blaersvelt* (1125–1711). They are drawn for this site in real-world coordinates (`cartography/infrastructure/reconstructions.data.ts`) and rendered to SVG by a pure function (`ui/maps/reconstruction`), inline on the server for mini maps and as a Leaflet SVG overlay in the explorer. Castle, church and roads are placed where later maps show them; the rest is an approximation.
+- Every map has a **coverage** period. A timeline event shows its place on the map that covers its year. Tile mini maps are assembled from tiles on the server, so they need no JavaScript.
+- Positions marked as approximate are best estimates.
+
+## Sources
+
+The historical content is based mainly on the exhibition panels "900 jaar Blaasveld" (Gemeente Willebroek, 2025), with thanks to Heemkring Vaertlinck, and on the archive inventories of the State Archives in Belgium.

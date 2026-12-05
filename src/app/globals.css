@@ -1,0 +1,133 @@
+@import 'tailwindcss';
+
+/*
+ * The colour tokens are roles, not fixed colours: `ink` is the text colour and `parchment` the ground.
+ * The site itself sits on a dark, candlelit ground, so here `ink` is light and `parchment` is dark.
+ * The `parchment-sheet` utility flips them back to dark ink on light paper, so every component
+ * reads correctly on both surfaces without knowing which one it is on.
+ */
+@theme {
+  --font-serif: 'Fraunces Variable', ui-serif, Georgia, serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-parchment: #1b1510;
+  --color-parchment-deep: #261d16;
+  --color-ink: #ecdfc4;
+  --color-ink-soft: #b5a283;
+  --color-moss: #a3bd8e;
+  --color-moss-light: #2a3424;
+  --color-brick: #d9774f;
+  --color-gold: #d6a84a;
+  --color-river: #8fb6c4;
+  --color-river-light: #1f2d33;
+}
+
+@layer base {
+  :root {
+    /* Fine, warm speckle that makes flat colour read as paper or old leather. */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.36 0 0 0 0 0.24 0 0 0 0 0.12 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  }
+
+  html {
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+  }
+
+  body {
+    @apply bg-parchment text-ink font-sans antialiased;
+    background-image:
+      var(--grain),
+      radial-gradient(ellipse 80% 60% at 50% 0%, rgb(214 168 74 / 0.08), transparent 70%);
+    background-attachment: fixed;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif text-balance;
+  }
+
+  ::selection {
+    @apply bg-gold/40;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-gold;
+  }
+}
+
+@utility container-page {
+  @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+}
+
+@utility drop-cap {
+  &::first-letter {
+    @apply float-left mr-2 font-serif text-6xl leading-[0.85] text-brick;
+  }
+}
+
+/* A sheet of aged paper: dark ink, darkened edges, lifted off the ground. */
+@utility parchment-sheet {
+  --color-parchment: #f1e6cc;
+  --color-parchment-deep: #e4d2aa;
+  --color-ink: #2b2118;
+  --color-ink-soft: #5a4836;
+  --color-moss: #3f5a3c;
+  --color-moss-light: #d9e0c6;
+  --color-brick: #9c3d26;
+  --color-gold: #7f5b1a;
+  --color-river: #3d6b7d;
+  --color-river-light: #d9e7ec;
+
+  color-scheme: light;
+  color: var(--color-ink);
+  background-color: #ecdfc0;
+  background-image:
+    var(--grain),
+    radial-gradient(ellipse at 50% 40%, #f6ecd4 0%, #eadab4 60%, #d6bd8a 100%);
+  box-shadow:
+    inset 0 0 2.5rem rgb(110 70 25 / 0.35),
+    0 0.75rem 2rem rgb(0 0 0 / 0.45);
+}
+
+/* A parchment sheet with a rolled-up end at the top and bottom. Leave room above and below for the rolls. */
+@utility parchment-scroll {
+  @apply parchment-sheet;
+  position: relative;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    inset-inline: -0.5rem;
+    height: 1.25rem;
+    border-radius: 9999px;
+    background: linear-gradient(to bottom, #5a3d22, #b08d5a 28%, #efe0ba 50%, #b08d5a 74%, #4a3220);
+    box-shadow: 0 0.25rem 0.5rem rgb(0 0 0 / 0.5);
+    pointer-events: none;
+  }
+
+  &::before {
+    top: -0.625rem;
+  }
+
+  &::after {
+    bottom: -0.625rem;
+  }
+}
+
+.leaflet-container {
+  @apply font-sans;
+}
+
+.leaflet-popup-content-wrapper,
+.leaflet-popup-tip {
+  @apply parchment-sheet;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
