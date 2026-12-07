@@ -10,7 +10,7 @@ const PLACES: readonly Place[] = [
   place('church', 'Sint-Amanduskerk', { lat: 51.05632, lng: 4.37230 }),
   place('castle', 'Kasteel van de baronnen', { lat: 51.0539, lng: 4.3881 }),
   place('francis-chapel', 'Sint-Franciscuskapel', { lat: 51.05215, lng: 4.38756 }),
-  place('chestnut', 'Tamme kastanjelaar', { lat: 51.0533, lng: 4.3886 }, true),
+  place('chestnut', 'Tamme kastanjelaar', { lat: 51.05481, lng: 4.38745 }),
   place('village-green', 'De dries', { lat: 51.0559, lng: 4.3728 }, true),
   place('kebbinglei', 'Kebbinglei', { lat: 51.05743, lng: 4.37332 }, true),
   place('krekelenberg', 'Krekelenberg', { lat: 51.04685, lng: 4.38069 }, true),
