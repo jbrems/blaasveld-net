@@ -73,6 +73,19 @@ export const COPY = {
     reconstructionNote: 'eigen reconstructie',
     approximate: 'locatie bij benadering',
     openMap: 'Open de grote kaart',
+    arms: {
+      pipenpoy: {
+        label: 'Wapenschild van de familie Pipenpoy: drie afgeknotte zilveren lelies op een blauw veld',
+        title: 'Het wapen van Pipenpoy',
+        caption: 'Van lazuur met drie afgeknotte lelies van zilver',
+      },
+      tencke: {
+        label: 'Wapenschild van de familie Tencke: drie staande zilveren vissen op een blauw veld',
+        title: 'Het wapen van Tencke',
+        caption: 'Van lazuur met drie staande vissen van zilver, naar het zegel op het vaandel van de gravure uit 1687',
+      },
+    },
+    pictureSource: 'Bron',
     themesLabel: 'Thema\'s',
     themes: {
       nobility: 'Adel',

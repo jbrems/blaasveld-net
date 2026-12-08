@@ -1,4 +1,5 @@
 import { eraOfYear, type EraId, type Place, type Year } from '@/domains/shared/domain'
+import type { EventIllustration } from './event-illustration'
 
 export type EventTheme = 'nobility' | 'faith' | 'war' | 'nature' | 'society' | 'economy' | 'archaeology'
 
@@ -13,6 +14,7 @@ export interface HistoricalEvent {
   readonly themes: readonly EventTheme[]
   readonly storyId?: string
   readonly place?: Place
+  readonly illustration?: EventIllustration
 }
 
 /**

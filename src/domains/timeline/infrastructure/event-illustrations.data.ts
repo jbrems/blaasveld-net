@@ -1,0 +1,87 @@
+import type { EventIllustration, Picture } from '../domain'
+
+const COMMONS = 'https://upload.wikimedia.org/wikipedia/commons'
+const COMMONS_FILE = 'https://commons.wikimedia.org/wiki/File:'
+
+const picture = (value: Picture): EventIllustration => ({ kind: 'picture', picture: value })
+
+/**
+ * Pictures and coats of arms that tell an event better than its spot on a map, by event id.
+ */
+export const EVENT_ILLUSTRATIONS: Readonly<Record<string, EventIllustration>> = {
+  'pipenpoy': { kind: 'coat-of-arms', arms: 'pipenpoy' },
+  'tencke': { kind: 'coat-of-arms', arms: 'tencke' },
+  'church-rebuilt': picture({
+    src: `${COMMONS}/thumb/e/ec/Kerk%2C_reproductie_uit_schetsboek_D.Verrijk_-_Blaasveld_-_20318346_-_RCE.jpg/960px-Kerk%2C_reproductie_uit_schetsboek_D.Verrijk_-_Blaasveld_-_20318346_-_RCE.jpg`,
+    width: 960,
+    height: 768,
+    // The sketchbook page holds three village views; only the one titled "Dorp Blaasveld in Brabant" is shown.
+    crop: { x: 436, y: 186, width: 430, height: 324 },
+    alt: 'Pentekening van het dorp Blaasveld met de kerktoren boven de bomen',
+    caption: '"Dorp Blaasveld in Brabant": de kerk van de Prants, getekend door Dirk Verrijk (1734–1786)',
+    credit: 'Rijksdienst voor het Cultureel Erfgoed, foto Jaap Rozema',
+    license: 'CC BY-SA 4.0',
+    sourceUrl: `${COMMONS_FILE}Kerk,_reproductie_uit_schetsboek_D.Verrijk_-_Blaasveld_-_20318346_-_RCE.jpg`,
+  }),
+  'harrewijns': picture({
+    src: `${COMMONS}/6/64/Kasteel_van_Blaasveld.jpg`,
+    width: 999,
+    height: 538,
+    alt: 'Gravure van het omgrachte kasteel van Blaasveld met toren, slotbrug, poortgebouw en een vaandel',
+    caption: '"Castellum Blaesvelt", gravure van Jacobus Harrewijns naar Jan van Croes',
+    credit: 'Jacobus Harrewijns',
+    license: 'Publiek domein',
+    sourceUrl: `${COMMONS_FILE}Kasteel_van_Blaasveld.jpg`,
+  }),
+  'mayor-dynasty': picture({
+    src: `${COMMONS}/thumb/7/74/Blaesvelt._Une_vue_au_parc_du_ch%C3%A2teau_Den_berg%2C_GP004346.jpg/960px-Blaesvelt._Une_vue_au_parc_du_ch%C3%A2teau_Den_berg%2C_GP004346.jpg`,
+    width: 960,
+    height: 628,
+    alt: 'Oude prentkaart van het park van kasteel Den Berg met hoge bomen en een kapelletje',
+    caption: 'Het park van kasteel Den Berg, het huis van de burgemeestersfamilie, op een prentkaart van rond 1907',
+    credit: 'Thomas Baggerman, uitgeverij Hendrix; KU Leuven Libraries',
+    license: 'Publiek domein',
+    sourceUrl: `${COMMONS_FILE}Blaesvelt._Une_vue_au_parc_du_château_Den_berg,_GP004346.jpg`,
+  }),
+  'bel-air': picture({
+    src: `${COMMONS}/thumb/2/2f/Kasteel_Bel_Air%2C_Blaasveld.jpg/960px-Kasteel_Bel_Air%2C_Blaasveld.jpg`,
+    width: 960,
+    height: 540,
+    alt: 'Kasteel Bel-Air in Blaasveld, een wit landhuis in een park',
+    caption: 'Kasteel Bel-Air aan de Mechelsesteenweg in 2018',
+    credit: 'Funkyxian',
+    license: 'CC BY-SA 4.0',
+    sourceUrl: `${COMMONS_FILE}Kasteel_Bel_Air,_Blaasveld.jpg`,
+  }),
+  'church-consecrated': picture({
+    src: `${COMMONS}/thumb/3/3b/Willebroek_Mechelsesteenweg_129_-_264068_-_onroerenderfgoed.jpg/960px-Willebroek_Mechelsesteenweg_129_-_264068_-_onroerenderfgoed.jpg`,
+    width: 960,
+    height: 627,
+    alt: 'De heropgebouwde Sint-Amanduskerk met haar spitse toren',
+    caption: 'De heropgebouwde Sint-Amanduskerk in 1993',
+    credit: 'Onroerend Erfgoed, Vlaamse Gemeenschap',
+    license: 'CC BY 4.0',
+    sourceUrl: `${COMMONS_FILE}Willebroek_Mechelsesteenweg_129_-_264068_-_onroerenderfgoed.jpg`,
+  }),
+  'castle-demolished': picture({
+    src: `${COMMONS}/6/64/Kasteel_van_Blaasveld.jpg`,
+    width: 999,
+    height: 538,
+    alt: 'Gravure van het omgrachte kasteel van Blaasveld met toren, slotbrug en poortgebouw',
+    caption: 'Wat verdween: het kasteel op de gravure van Jacobus Harrewijns uit 1687',
+    credit: 'Jacobus Harrewijns',
+    license: 'Publiek domein',
+    sourceUrl: `${COMMONS_FILE}Kasteel_van_Blaasveld.jpg`,
+  }),
+  'chestnut-protected': picture({
+    src: `${COMMONS}/thumb/c/c2/Willebroek_Broekstraat_Indrukwekkende_tamme_kastanje_in_het_voormalige_kasteeldomein_Blaasveld_-_229165_-_onroerenderfgoed.jpg/960px-Willebroek_Broekstraat_Indrukwekkende_tamme_kastanje_in_het_voormalige_kasteeldomein_Blaasveld_-_229165_-_onroerenderfgoed.jpg`,
+    width: 960,
+    height: 1280,
+    focus: 'center 55%',
+    alt: 'De dikke, gedraaide stam van de oude tamme kastanje op het kasteeldomein',
+    caption: 'De beschermde tamme kastanje op het voormalige kasteeldomein in 2015',
+    credit: 'Koen Himpe, Onroerend Erfgoed',
+    license: 'CC BY 4.0',
+    sourceUrl: `${COMMONS_FILE}Willebroek_Broekstraat_Indrukwekkende_tamme_kastanje_in_het_voormalige_kasteeldomein_Blaasveld_-_229165_-_onroerenderfgoed.jpg`,
+  }),
+}

@@ -21,7 +21,7 @@ export const FUN_FACTS: readonly FunFact[] = [
     '"Blaresfelde" zou een onvruchtbaar veld kunnen betekenen. Anderen verbinden de naam met Sint-Blasius, van wie de kerk nog een relikwie bewaart.'),
   fact('arms', 'names',
     'Drie zilveren vissen',
-    'De banier van de familie Tencke, heren vanaf 1371, toonde drie zilveren vissen op blauw. Het is misschien het oudste wapen van Blaasveld.'),
+    'Het zegel van de familie Tencke, heren vanaf 1371, toont drie staande zilveren vissen op blauw. Op een gravure van het kasteel uit 1687 wappert het nog op een vaandel. Het geldt als het wapen van Blaasveld.'),
   fact('cafe-names', 'names',
     'Eén café, zes namen',
     'Het Nuchtere Kalf werd later DO-RE-MI, In De Kaberdoes, \'t Pallieterke, Hof van Blaesvelt en De Plezante Hoek.'),

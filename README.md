@@ -22,7 +22,7 @@ Prettier is deliberately not used. Formatting is enforced by `eslint-config-jbre
 | URL | Content |
 | --- | --- |
 | `/` | Home |
-| `/tijdlijn`, `/tijdlijn/[tijdperk]` | Timeline, per era, with a mini map for every event whose place is known |
+| `/tijdlijn`, `/tijdlijn/[tijdperk]` | Timeline, per era, with a coat of arms or an old picture (from Wikimedia Commons) where that tells an event better, and otherwise a mini map wherever the place is known |
 | `/kaarten`, `/kaarten/[kaart]` | Map explorer: three reconstructions, four historical surveys and today's map |
 | `/verhalen`, `/verhalen/[verhaal]` | Stories |
 | `/weetjes` | Fun facts |

@@ -1,6 +1,7 @@
 import { circaYear, yearOf, type Year } from '@/domains/shared/domain'
 import { placeById } from '@/domains/shared/infrastructure/gazetteer.data'
 import type { EventTheme, HistoricalEvent } from '../domain'
+import { EVENT_ILLUSTRATIONS } from './event-illustrations.data'
 
 interface EventLinks {
   readonly story?: string
@@ -15,6 +16,7 @@ const event = (id: string, year: Year, themes: EventTheme[], title: string, summ
   summary,
   storyId: links.story,
   place: links.place ? placeById(links.place) : undefined,
+  illustration: EVENT_ILLUSTRATIONS[id],
 })
 
 export const HISTORICAL_EVENTS: readonly HistoricalEvent[] = [
@@ -44,7 +46,7 @@ export const HISTORICAL_EVENTS: readonly HistoricalEvent[] = [
     'Arnoldus de Blarsvelt is getuige bij de schenking van een stuk grond met de naam "De Wateringhe".'),
   event('pipenpoy', yearOf(1290), ['nobility', 'war'],
     'Roelof Pipenpoy, heer van Blaersvelt',
-    'Pipenpoy vocht mee in de Slag bij Woeringen (1288), was schepen van Brussel en drossaard van Brabant. Hij woonde in Brussel, maar bestuurde Blaasveld.', { place: 'castle' }),
+    'Pipenpoy vocht mee in de Slag bij Woeringen (1288), was schepen van Brussel en drossaard van Brabant. Hij woonde in Brussel, maar bestuurde Blaasveld. Zijn familie voerde drie afgeknotte lelies op blauw.', { place: 'castle' }),
   event('blasius-chapel', circaYear(1315), ['faith'],
     'De Sint-Blasiuskapel wordt verwoest',
     'Opstandige wevers vernielen een kapel van Sint-Blasius op de grens met Mechelen. Sommigen denken dat het dorp zijn naam aan hem dankt; de kerk bewaart nog altijd een relikwie.'),
@@ -56,7 +58,7 @@ export const HISTORICAL_EVENTS: readonly HistoricalEvent[] = [
     'Hertog Jan III staat Pipenpoy toe een nieuwe weg naar het kasteel aan te leggen. De tol die hij erop kon heffen, was de eigenlijke bedoeling.', { place: 'kasteelweg' }),
   event('tencke', yearOf(1371), ['nobility'],
     'Drie zilveren vissen',
-    'De heerlijkheid wordt verkocht aan Robrecht Tencke, kamerheer van de graaf van Vlaanderen. Zijn banier met drie zilveren vissen op blauw werd mogelijk het wapen van het dorp.', { place: 'castle' }),
+    'De heerlijkheid wordt verkocht aan Robrecht Tencke, alias de Maerschalck, kamerheer en hofmeester van Lodewijk van Male, graaf van Vlaanderen. Het zegel van de Tenckes toont drie staande zilveren vissen op blauw. Op de gravure van het kasteel uit 1687 wappert dat wapen nog op een vaandel, en het geldt als het wapen van Blaasveld.', { place: 'castle' }),
   event('canal', yearOf(1561), ['economy'],
     'De vaart naar Brussel gaat open',
     'De Willebroekse vaart verbindt Brussel met de Rupel. Ze wordt al snel een strategische inzet in de oorlogen die volgen.', { place: 'canal' }),

@@ -1,11 +1,12 @@
 import type { HistoricalEvent } from '@/domains/timeline/domain'
 import { formatYear } from '@/ui/format'
+import { EventIllustration } from './event-illustration/event-illustration'
 import { EventMap } from './event-map/event-map'
 import { StoryLink } from './story-link'
 import { ThemeTags } from './theme-tags'
 
 /**
- * One moment on the timeline, with a mini map where the place is known.
+ * One moment on the timeline, with an illustration or, where the place is known, a mini map.
  */
 export function TimelineEvent({ event }: { event: HistoricalEvent }) {
   return (
@@ -21,8 +22,21 @@ export function TimelineEvent({ event }: { event: HistoricalEvent }) {
             {event.storyId && <StoryLink storyId={event.storyId} />}
           </div>
         </div>
-        {event.place && <EventMap eventId={event.id} year={event.year.value} place={event.place} />}
+        <EventVisual event={event} />
       </div>
     </li>
   )
+}
+
+/**
+ * An illustration takes the place of the map: a coat of arms says more than the spot where it was carried.
+ */
+function EventVisual({ event }: { event: HistoricalEvent }) {
+  if (event.illustration) {
+    return <EventIllustration illustration={event.illustration} />
+  }
+  if (!event.place) {
+    return null
+  }
+  return <EventMap eventId={event.id} year={event.year.value} place={event.place} />
 }
