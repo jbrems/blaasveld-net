@@ -12,7 +12,7 @@ export function SiteHeader() {
       <div className="container-page flex flex-wrap items-center justify-between gap-3 py-3">
         <Wordmark />
         <nav aria-label={COPY.layout.mainNavigation}>
-          <ul className="flex flex-wrap gap-1">
+          <ul className="flex flex-wrap sm:gap-1">
             {NAVIGATION_ITEMS.map(item => (
               <li key={item.href}><NavLink href={item.href} label={COPY.navigation[item.key]} /></li>
             ))}

@@ -20,6 +20,43 @@
   --color-gold: #d6a84a;
   --color-river: #8fb6c4;
   --color-river-light: #1f2d33;
+
+  /* Street quiz feedback. */
+  --animate-quiz-shake: quiz-shake 0.45s ease-in-out;
+  --animate-quiz-bump: quiz-bump 0.35s ease-out;
+  --animate-quiz-enter: quiz-enter 0.35s ease-out;
+  --animate-quiz-points: quiz-points 1.3s ease-out forwards;
+  --animate-quiz-particle: quiz-particle 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) forwards;
+
+  @keyframes quiz-shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+  }
+
+  @keyframes quiz-bump {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.25); }
+    100% { transform: scale(1); }
+  }
+
+  @keyframes quiz-enter {
+    from { opacity: 0; transform: translateY(0.4rem); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes quiz-points {
+    0% { opacity: 0; scale: 0.6; }
+    20% { opacity: 1; scale: 1.1; }
+    35% { scale: 1; }
+    75% { opacity: 1; }
+    100% { opacity: 0; translate: -50% -150%; }
+  }
+
+  @keyframes quiz-particle {
+    from { opacity: 1; transform: rotate(var(--angle)) translateX(0) rotate(0deg); }
+    to { opacity: 0; transform: rotate(var(--angle)) translateX(var(--distance)) rotate(270deg); }
+  }
 }
 
 @layer base {
@@ -129,5 +166,9 @@
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  [class*='animate-quiz-'] {
+    animation-duration: 0.01ms !important;
   }
 }

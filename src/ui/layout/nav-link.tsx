@@ -15,7 +15,7 @@ export function NavLink({ href, label }: { href: NavigationHref, label: string }
     <Link
       href={href}
       aria-current={active ? 'page' : undefined}
-      className={`rounded-full px-3 py-1.5 text-sm font-medium transition-colors ${active ? 'bg-ink text-parchment' : 'hover:bg-ink/10'}`}
+      className={`rounded-full px-2 py-1.5 text-[0.8125rem] font-medium transition-colors sm:px-3 sm:text-sm ${active ? 'bg-ink text-parchment' : 'hover:bg-ink/10'}`}
     >
       {label}
     </Link>

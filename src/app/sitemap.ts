@@ -6,7 +6,7 @@ import { COPY } from '@/ui/copy'
 
 const BASE_URL = 'https://blaasveld.net'
 
-const STATIC_PATHS = ['', '/tijdlijn', '/kaarten', '/verhalen', '/weetjes']
+const STATIC_PATHS = ['', '/tijdlijn', '/kaarten', '/verhalen', '/weetjes', '/quiz', '/quiz/straten']
 
 const entry = (path: string): MetadataRoute.Sitemap[number] => ({ url: `${BASE_URL}${path}` })
 
