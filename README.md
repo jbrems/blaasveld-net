@@ -1,6 +1,6 @@
 # blaasveld.net
 
-De geschiedenis van Blaasveld (Willebroek): historische kaarten, een tijdlijn, verhalen en weetjes.
+De geschiedenis van Blaasveld (Willebroek): historische kaarten, een tijdlijn, verhalen, weetjes en quizzen.
 
 Built with Next.js 16.5 (App Router, Turbopack, Cache Components with `use cache`, Partial Prefetching, React Compiler, typed routes), React 19.3, Tailwind CSS 4 and Leaflet. There are no server actions: all data is read on the server through cached queries, and interactivity lives in small client components.
 
@@ -26,6 +26,8 @@ Prettier is deliberately not used. Formatting is enforced by `eslint-config-jbre
 | `/kaarten`, `/kaarten/[kaart]` | Map explorer: three reconstructions, four historical surveys and today's map |
 | `/verhalen`, `/verhalen/[verhaal]` | Stories |
 | `/weetjes` | Fun facts |
+| `/quiz` | Quiz landing page |
+| `/quiz/straten` | Street quiz: find each street on an unlabelled map of Blaasveld. A tap only selects a street; the answer counts once it is confirmed, so panning and zooming never answer by accident |
 
 ## Architecture
 
@@ -39,7 +41,8 @@ src/
 │   ├── timeline/           Historical events (with an optional place) grouped into eras
 │   ├── cartography/        Maps (reconstructions, surveys, today), landmarks, which map covers a year
 │   ├── storytelling/       Stories, reading time, chronological neighbours
-│   └── trivia/             Fun facts and categories
+│   ├── trivia/             Fun facts and categories
+│   └── quiz/               Quizzes, the street map of Blaasveld and the street quiz scoring
 │       ├── domain/          Entities, value objects, domain logic and repository ports
 │       ├── application/     Use cases that orchestrate the domain through the ports
 │       └── infrastructure/  In-memory repositories and the curated data
@@ -55,6 +58,18 @@ ESLint guards the boundaries:
 - `domain` may not import `application`, `infrastructure`, Next.js or React.
 - `application` may not import `infrastructure`, Next.js or React.
 - `app` and `ui` may not import `infrastructure`; they read data through `@/composition`.
+
+## Street data
+
+The streets, the boundary and the background features (water, paths, railway) of the street quiz come from OpenStreetMap (© OpenStreetMap contributors, ODbL) and are stored in `src/domains/quiz/infrastructure/street-map.data.ts`. To refresh them, run:
+
+```bash
+node scripts/fetch-streets.mjs
+```
+
+The script downloads everything inside the Blaasveld boundary relation from the Overpass API, clips it to the boundary, drops border stubs, merges spelling variants and simplifies the lines. It also downloads the area around Blaasveld, which the quiz shows dimmed behind the boundary.
+
+Public Overpass servers are shared and rate limited, so run it only when the data needs a refresh. To use another server, set `OVERPASS_URL`, e.g. `OVERPASS_URL=https://maps.mail.ru/osm/tools/overpass/api/interpreter`.
 
 To move the content to a CMS or database later, write a new repository that implements the port (for example `StoryRepository`) and swap it in `src/composition`.
 
