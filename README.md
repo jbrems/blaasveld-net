@@ -27,7 +27,7 @@ Prettier is deliberately not used. Formatting is enforced by `eslint-config-jbre
 | `/verhalen`, `/verhalen/[verhaal]` | Stories |
 | `/weetjes` | Fun facts |
 | `/quiz` | Quiz landing page |
-| `/quiz/straten` | Street quiz: find each street on an unlabelled map of Blaasveld. A tap only selects a street; the answer counts once it is confirmed, so panning and zooming never answer by accident |
+| `/quiz/straten` | Street quiz: find each street of Blaasveld or Groot Blaasveld on an unlabelled map. A tap only selects a street; the answer counts once it is confirmed, so panning and zooming never answer by accident. On a phone the game fills the screen |
 
 ## Architecture
 
@@ -67,7 +67,7 @@ The streets, the boundary and the background features (water, paths, railway) of
 node scripts/fetch-streets.mjs
 ```
 
-The script downloads everything inside the Blaasveld boundary relation from the Overpass API, clips it to the boundary, drops border stubs, merges spelling variants and simplifies the lines. It also downloads the area around Blaasveld, which the quiz shows dimmed behind the boundary.
+The script downloads the Blaasveld boundary relation and everything around it from the Overpass API. It builds two quiz areas: Blaasveld itself, and Groot Blaasveld, which reaches the canal in the west, Koning Boudewijnlaan in the south and the Worfloop in the east (its sides are defined in the script and follow those roads and waterways). For each area it clips the streets to the boundary, drops border stubs, merges spelling variants, keeps the whole outline of streets that continue beyond the boundary, and simplifies the lines. The land around each area is shown dimmed behind the boundary. Answers are cached for a day in the system's temp folder, so a failed run can be repeated without downloading everything again.
 
 Public Overpass servers are shared and rate limited, so run it only when the data needs a refresh. To use another server, set `OVERPASS_URL`, e.g. `OVERPASS_URL=https://maps.mail.ru/osm/tools/overpass/api/interpreter`.
 

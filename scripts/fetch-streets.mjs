@@ -9,7 +9,10 @@
  *
  * Map data © OpenStreetMap contributors, available under the Open Database License (ODbL).
  */
-import { writeFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 
 const OVERPASS_URL = process.env.OVERPASS_URL ?? 'https://overpass-api.de/api/interpreter'
 const BOUNDARY_RELATION = 3899300
@@ -22,26 +25,60 @@ const SIMPLIFY_M = 1.5
 const DECIMALS = 5
 /** How far around the boundary the faint surroundings reach, relative to its size. */
 const SURROUNDINGS_PADDING = 0.25
+/** The download covers Blaasveld widened this much on every side, enough for Groot Blaasveld and its surroundings. */
+const DOWNLOAD_PADDING = 0.6
+/** A street must continue this far beyond the boundary before its whole outline is stored. */
+const MIN_OUTSIDE_LENGTH_M = 10
 const MAX_ATTEMPTS = 3
 const RETRY_DELAY_MS = 30_000
+const REQUEST_TIMEOUT_MS = 180_000
+/** Answers are kept for a day, so a failed run can be repeated without asking the server everything again. */
+const CACHE_DIR = join(tmpdir(), 'blaasveld-overpass-cache')
+const CACHE_MAX_AGE_MS = 24 * 60 * 60 * 1000
 
 /** Spelling variants in OpenStreetMap that refer to the same street. */
-const NAME_FIXES = { 'Alfred de Tayestraat': 'Alfred De Taeyestraat' }
+const NAME_FIXES = {
+  'Alfred de Tayestraat': 'Alfred De Taeyestraat',
+  'Mechelsesteenweg / Steenweg op Blaasveld': 'Mechelsesteenweg',
+}
 
 const M_PER_LAT = 111_200
 const M_PER_LNG = 69_960
 
 const wait = ms => new Promise(resolve => setTimeout(resolve, ms))
 
+const cachePath = body => join(CACHE_DIR, `${createHash('sha256').update(body).digest('hex').slice(0, 16)}.json`)
+
+const readCache = async (body) => {
+  try {
+    const { savedAt, elements } = JSON.parse(await readFile(cachePath(body), 'utf8'))
+    return Date.now() - savedAt < CACHE_MAX_AGE_MS ? elements : undefined
+  } catch {
+    return undefined
+  }
+}
+
+const writeCache = async (body, elements) => {
+  await mkdir(CACHE_DIR, { recursive: true })
+  await writeFile(cachePath(body), JSON.stringify({ savedAt: Date.now(), elements }))
+}
+
 /** Runs an Overpass query, retrying a few times, slowly, when the shared server is busy. */
 const query = async (body, attempt = 1) => {
+  const cached = await readCache(body)
+  if (cached) {
+    return cached
+  }
   const response = await fetch(OVERPASS_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'User-Agent': 'blaasveld-net-street-quiz' },
     body: new URLSearchParams({ data: `[out:json][timeout:90];${body}` }),
-  })
+    signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
+  }).catch(error => ({ ok: false, status: 504, text: async () => String(error) }))
   if (response.ok) {
-    return (await response.json()).elements
+    const { elements } = await response.json()
+    await writeCache(body, elements)
+    return elements
   }
   if (attempt >= MAX_ATTEMPTS || ![429, 502, 503, 504].includes(response.status)) {
     throw new Error(`Overpass answered ${response.status}: ${(await response.text()).slice(0, 200)}`)
@@ -182,12 +219,12 @@ const slugify = name => name
   .replace(/[^a-z0-9]+/g, '-')
   .replace(/^-|-$/g, '')
 
-/** The bounding box of the boundary, widened on every side, as an Overpass "south,west,north,east" filter. */
-const surroundingBox = (ring) => {
+/** The bounding box of a ring, widened on every side by a share of its size, as an Overpass "south,west,north,east" filter. */
+const surroundingBox = (ring, padding) => {
   const lats = ring.map(([lat]) => lat)
   const lngs = ring.map(([, lng]) => lng)
-  const padLat = (Math.max(...lats) - Math.min(...lats)) * SURROUNDINGS_PADDING
-  const padLng = (Math.max(...lngs) - Math.min(...lngs)) * SURROUNDINGS_PADDING
+  const padLat = (Math.max(...lats) - Math.min(...lats)) * padding
+  const padLng = (Math.max(...lngs) - Math.min(...lngs)) * padding
   return [Math.min(...lats) - padLat, Math.min(...lngs) - padLng, Math.max(...lats) + padLat, Math.max(...lngs) + padLng].map(round).join(',')
 }
 
@@ -197,32 +234,256 @@ const boxRing = (box) => {
   return [[south, west], [north, west], [north, east], [south, east], [south, west]]
 }
 
+const nameOf = way => NAME_FIXES[way.tags.name] ?? way.tags.name
+
+const totalLength = lines => lines.reduce((sum, line) => sum + lengthOf(line), 0)
+
+/**
+ * The ways of a street, extended with the ways of the same name that connect to it, directly or through each other.
+ * A street of the same name in a neighbouring village is not connected, so it is left out.
+ */
+const connectedWays = (start, candidates) => {
+  const ways = [...start]
+  const nodes = new Set(start.flatMap(way => way.geometry.map(({ lat, lon }) => `${lat},${lon}`)))
+  const pending = candidates.filter(candidate => !start.some(way => way.id === candidate.id))
+  let added = true
+  while (added) {
+    added = false
+    for (const candidate of [...pending]) {
+      const keys = candidate.geometry.map(({ lat, lon }) => `${lat},${lon}`)
+      if (keys.some(key => nodes.has(key))) {
+        ways.push(candidate)
+        keys.forEach(key => nodes.add(key))
+        pending.splice(pending.indexOf(candidate), 1)
+        added = true
+      }
+    }
+  }
+  return ways
+}
+
 const clipAll = (ways, ring) => ways.flatMap(way => clip(toPoints(way.geometry), ring)).map(compact)
+
+/**
+ * Groot Blaasveld: Blaasveld plus the land around it up to the canal in the west, Koning Boudewijnlaan (N16)
+ * in the south and the Worfloop in the east. Each side follows its road or waterway between two approximate
+ * points; the north side is a straight line from the canal to the north corner of Blaasveld.
+ */
+const GREATER_BLAASVELD_SIDES = [
+  { follows: ['Zeekanaal Brussel-Schelde'], from: [51.06704, 4.36451], to: [51.04218, 4.36048] },
+  { follows: ['Koning Boudewijnlaan'], from: [51.04218, 4.36048], to: [51.04381, 4.39156] },
+  { follows: ['Mechelsesteenweg', 'Steenweg op Blaasveld', 'Mechelsesteenweg / Steenweg op Blaasveld'], from: [51.04616, 4.39502], to: [51.04724, 4.40163] },
+  { follows: ['Nuffelstraat'], from: [51.04724, 4.40163], to: [51.04977, 4.40135] },
+  { follows: ['Worfloop'], from: [51.04977, 4.40135], to: [51.05591, 4.39962] },
+]
+/** Where the north side meets the boundary of Blaasveld. */
+const GREATER_BLAASVELD_NORTH_CORNER = [51.06657, 4.38696]
+
+const pointKey = point => `${point[0]},${point[1]}`
+
+/** The shortest route along a set of ways, between the points of those ways nearest to two given points. */
+const route = (ways, from, to) => {
+  const points = new Map()
+  const neighbours = new Map()
+  for (const way of ways) {
+    const line = toPoints(way.geometry)
+    line.forEach((point, i) => {
+      points.set(pointKey(point), point)
+      if (i > 0) {
+        for (const [a, b] of [[line[i - 1], point], [point, line[i - 1]]]) {
+          neighbours.set(pointKey(a), [...(neighbours.get(pointKey(a)) ?? []), [pointKey(b), distance(a, b)]])
+        }
+      }
+    })
+  }
+  const nearest = target => [...points.keys()].reduce((best, key) => distance(points.get(key), target) < distance(points.get(best), target) ? key : best)
+  const start = nearest(from)
+  const goal = nearest(to)
+  const cost = new Map([[start, 0]])
+  const previous = new Map()
+  const visited = new Set()
+  for (;;) {
+    const [current, currentCost] = [...cost].filter(([key]) => !visited.has(key)).reduce((best, entry) => entry[1] < best[1] ? entry : best, [undefined, Infinity])
+    if (current === undefined) {
+      throw new Error(`No route along ${ways[0]?.tags.name}`)
+    }
+    if (current === goal) {
+      break
+    }
+    visited.add(current)
+    for (const [next, length] of neighbours.get(current) ?? []) {
+      if (currentCost + length < (cost.get(next) ?? Infinity)) {
+        cost.set(next, currentCost + length)
+        previous.set(next, current)
+      }
+    }
+  }
+  const path = [goal]
+  while (path[0] !== start) {
+    path.unshift(previous.get(path[0]))
+  }
+  return path.map(key => points.get(key))
+}
+
+/** Points closer than this to a boundary count as lying on it. */
+const ON_BOUNDARY_M = 1
+
+const nearestEdge = (ring, point) => {
+  let best = { index: 0, distance: Infinity }
+  for (let i = 0; i < ring.length - 1; i++) {
+    const d = distanceToSegment(point, ring[i], ring[i + 1])
+    if (d < best.distance) {
+      best = { index: i, distance: d }
+    }
+  }
+  return best
+}
+
+/** Where the segment from a to b crosses the ring: the edge it crosses and the point, nearest to `near` (a or b). */
+const crossingOnRing = (ring, a, b, near) => {
+  const onBoundary = near === a ? a : b
+  const edge = nearestEdge(ring, onBoundary)
+  if (edge.distance < ON_BOUNDARY_M) {
+    return { index: edge.index, point: onBoundary }
+  }
+  const hits = []
+  for (let i = 0; i < ring.length - 1; i++) {
+    const t = crossing(a, b, ring[i], ring[i + 1])
+    if (t !== undefined) {
+      hits.push({ index: i, t })
+    }
+  }
+  const hit = hits.reduce((best, candidate) => (near === b ? candidate.t > best.t : candidate.t < best.t) ? candidate : best)
+  return { index: hit.index, point: lerp(a, b, hit.t) }
+}
+
+const areaOf = ring => Math.abs(ring.slice(1).reduce((sum, point, i) => sum + ring[i][1] * point[0] - point[1] * ring[i][0], 0)) / 2
+
+/** The ring points from index `from` up to and including `to`, wrapping around. */
+const cyclic = (open, from, to) => {
+  const path = []
+  for (let i = from % open.length; ; i = (i + 1) % open.length) {
+    path.push(open[i])
+    if (i === to % open.length) {
+      return path
+    }
+  }
+}
+
+/**
+ * Widens a ring so it covers another one: wherever the inner ring pokes out, the outer ring is rerouted along it.
+ * @param outer - The ring to widen, closed.
+ * @param inner - The ring that must lie inside it, closed.
+ */
+const coverRing = (outer, inner) => {
+  let result = outer
+  const innerOpen = inner.slice(0, -1)
+  for (let guard = 0; guard < 50; guard++) {
+    const outside = innerOpen.map(point => !isInside(point, result) && nearestEdge(result, point).distance >= ON_BOUNDARY_M)
+    const start = outside.findIndex((out, i) => out && !outside[(i - 1 + innerOpen.length) % innerOpen.length])
+    if (start === -1) {
+      return result
+    }
+    let end = start
+    while (outside[(end + 1) % innerOpen.length]) {
+      end = (end + 1) % innerOpen.length
+    }
+    const run = cyclic(innerOpen, start, end)
+    const before = innerOpen[(start - 1 + innerOpen.length) % innerOpen.length]
+    const after = innerOpen[(end + 1) % innerOpen.length]
+    const entry = crossingOnRing(result, before, run[0], before)
+    const exit = crossingOnRing(result, run.at(-1), after, after)
+    const open = result.slice(0, -1)
+    // Two ways to splice the run in; the right one gives the larger area, since the ring must grow.
+    const forward = [entry.point, ...run, exit.point, ...cyclic(open, exit.index + 1, entry.index)]
+    const backward = [exit.point, ...run.toReversed(), entry.point, ...cyclic(open, entry.index + 1, exit.index)]
+    const spliced = areaOf([...forward, forward[0]]) > areaOf([...backward, backward[0]]) ? forward : backward
+    result = [...spliced, spliced[0]]
+  }
+  throw new Error('Could not make Groot Blaasveld cover Blaasveld')
+}
+
+/** Builds the ring of Groot Blaasveld from its sides and the north and east boundary of Blaasveld. */
+const greaterBlaasveldRing = (ring, ways) => {
+  const sides = GREATER_BLAASVELD_SIDES.flatMap(side => route(ways.filter(way => side.follows.includes(way.tags.name)), side.from, side.to))
+  const nearestIndex = target => ring.reduce((best, point, i) => distance(point, target) < distance(ring[best], target) ? i : best, 0)
+  const east = nearestIndex(sides.at(-1))
+  const north = nearestIndex(GREATER_BLAASVELD_NORTH_CORNER)
+  const open = ring.slice(0, -1)
+  const walk = (step) => {
+    const path = []
+    for (let i = east; ; i = (i + step + open.length) % open.length) {
+      path.push(open[i])
+      if (i === north) {
+        return path
+      }
+    }
+  }
+  // From the Worfloop back to the north corner, Groot Blaasveld follows the outer, eastern side of Blaasveld.
+  const meanLng = path => path.reduce((sum, point) => sum + point[1], 0) / path.length
+  const [clockwise, counterClockwise] = [walk(1), walk(-1)]
+  const result = [...sides, ...(meanLng(clockwise) > meanLng(counterClockwise) ? clockwise : counterClockwise)]
+  // Where the sides cut through a corner of Blaasveld, follow Blaasveld's own boundary around it instead.
+  return coverRing([...result, result[0]], ring)
+}
+
+/** Everything one quiz area needs: its boundary, its streets and the features inside it. */
+const buildArea = (ring, extent, namedWays, surrounding) => {
+  const byName = new Map()
+  for (const way of namedWays.filter(way => way.tags.highway)) {
+    const lines = clip(toPoints(way.geometry), ring)
+    if (lines.length > 0) {
+      const name = nameOf(way)
+      byName.set(name, [...(byName.get(name) ?? []), way])
+    }
+  }
+  const streets = [...byName]
+    .map(([name, ways]) => {
+      const lines = ways.flatMap(way => clip(toPoints(way.geometry), ring))
+      const whole = connectedWays(ways, namedWays.filter(way => way.tags.highway && nameOf(way) === name)).flatMap(way => clip(toPoints(way.geometry), extent))
+      return { id: slugify(name), name, lines, whole, length: totalLength(lines) }
+    })
+    .filter(street => street.length >= MIN_STREET_LENGTH_M)
+    .sort((a, b) => a.name.localeCompare(b.name, 'nl'))
+    .map(({ id, name, lines, whole, length }) => ({
+      id,
+      name,
+      lines: lines.map(compact),
+      outline: totalLength(whole) > length + MIN_OUTSIDE_LENGTH_M ? whole.map(compact) : undefined,
+    }))
+  const inside = test => surrounding.filter(way => test(way.tags))
+  return {
+    boundary: compact(ring),
+    streets,
+    paths: clipAll(inside(tags => tags.highway && !tags.name), ring),
+    waterways: clipAll(inside(tags => tags.waterway), ring),
+    water: inside(tags => tags.natural === 'water' || tags.landuse === 'basin')
+      .filter(way => way.geometry.some(({ lat, lon }) => isInside([lat, lon], ring)))
+      .map(way => compact(toPoints(way.geometry))),
+    railways: clipAll(inside(tags => tags.railway), ring),
+    extent,
+  }
+}
+
+const formatArea = (key, area) => `  '${key}': {
+    boundary: ${JSON.stringify(area.boundary)},
+    streets: [
+${area.streets.map(({ id, name, lines, outline }) => `      { id: '${id}', name: '${name}', lines: ${JSON.stringify(lines)}${outline ? `, outline: ${JSON.stringify(outline)}` : ''} },`).join('\n')}
+    ],
+    paths: ${JSON.stringify(area.paths)},
+    waterways: ${JSON.stringify(area.waterways)},
+    water: ${JSON.stringify(area.water)},
+    railways: ${JSON.stringify(area.railways)},
+    surroundings: { extent: ${JSON.stringify(area.extent)}, ...SURROUNDINGS },
+  },`
 
 const main = async () => {
   const [relation] = await query(`rel(${BOUNDARY_RELATION});out geom;`)
   const ring = assembleRing(relation.members.filter(member => member.type === 'way' && member.role === 'outer').map(member => member.geometry))
-  const area = `rel(${BOUNDARY_RELATION});map_to_area->.a;`
 
-  const namedWays = await query(`${area}way(area.a)["highway"]["name"];out geom tags;`)
-  const byName = new Map()
-  for (const way of namedWays) {
-    const name = NAME_FIXES[way.tags.name] ?? way.tags.name
-    byName.set(name, [...(byName.get(name) ?? []), ...clip(toPoints(way.geometry), ring)])
-  }
-  const streets = [...byName]
-    .map(([name, lines]) => ({ id: slugify(name), name, lines, length: lines.reduce((sum, line) => sum + lengthOf(line), 0) }))
-    .filter(street => street.length >= MIN_STREET_LENGTH_M)
-    .sort((a, b) => a.name.localeCompare(b.name, 'nl'))
-    .map(({ id, name, lines }) => ({ id, name, lines: lines.map(compact) }))
-
-  const otherRoads = await query(`${area}way(area.a)["highway"][!"name"]["highway"~"^(primary|secondary|tertiary|unclassified|residential|living_street|track|cycleway)$"];out geom;`)
-  const waterways = await query(`${area}way(area.a)["waterway"~"^(river|canal|stream)$"];out geom;`)
-  const water = await query(`${area}(way(area.a)["natural"="water"];way(area.a)["landuse"="basin"];);out geom;`)
-  const railways = await query(`${area}way(area.a)["railway"="rail"];out geom;`)
-
-  // The surroundings are not clipped: the quiz shows them faintly through the mask around Blaasveld.
-  const box = surroundingBox(ring)
+  // Everything is downloaded once, for a box wide enough for Groot Blaasveld and the land around it.
+  const box = surroundingBox(ring, DOWNLOAD_PADDING)
+  const namedWays = await query(`(way["highway"]["name"](${box});way["waterway"]["name"](${box}););out geom tags;`)
   const surrounding = await query(`(
     way["highway"~"^(motorway|trunk|primary|secondary|tertiary|unclassified|residential|living_street|track|cycleway)$"](${box});
     way["waterway"~"^(river|canal|stream)$"](${box});
@@ -230,49 +491,34 @@ const main = async () => {
     way["landuse"="basin"](${box});
     way["railway"="rail"](${box});
   );out geom tags;`)
-  const unclipped = test => surrounding.filter(way => test(way.tags)).map(way => compact(toPoints(way.geometry)))
 
-  const data = {
-    boundary: compact(ring),
-    streets,
-    paths: clipAll(otherRoads, ring),
-    waterways: clipAll(waterways, ring),
-    water: water.filter(way => way.geometry.some(({ lat, lon }) => isInside([lat, lon], ring))).map(way => compact(toPoints(way.geometry))),
-    railways: clipAll(railways, ring),
-    surroundings: {
-      extent: boxRing(box),
-      roads: unclipped(tags => tags.highway),
-      waterways: unclipped(tags => tags.waterway),
-      water: unclipped(tags => tags.natural === 'water' || tags.landuse === 'basin'),
-      railways: unclipped(tags => tags.railway),
-    },
+  const greaterRing = greaterBlaasveldRing(ring, namedWays)
+  const areas = {
+    'blaasveld': buildArea(ring, boxRing(surroundingBox(ring, SURROUNDINGS_PADDING)), namedWays, surrounding),
+    'groot-blaasveld': buildArea(greaterRing, boxRing(surroundingBox(greaterRing, SURROUNDINGS_PADDING)), namedWays, surrounding),
   }
 
-  const json = key => JSON.stringify(data[key])
+  // The surroundings are not clipped: the quiz shows them faintly through the mask around the area.
+  const unclipped = test => JSON.stringify(surrounding.filter(way => test(way.tags)).map(way => compact(toPoints(way.geometry))))
   const source = `// Generated by scripts/fetch-streets.mjs. Do not edit by hand.
 // Map data © OpenStreetMap contributors, available under the Open Database License (ODbL).
-import type { StreetMap } from '../domain'
+import type { StreetMap, StreetQuizArea, Surroundings } from '../domain'
 
-export const STREET_MAP_DATA: StreetMap = {
-  boundary: ${json('boundary')},
-  streets: [
-${streets.map(({ id, name, lines }) => `    { id: '${id}', name: '${name}', lines: ${JSON.stringify(lines)} },`).join('\n')}
-  ],
-  paths: ${json('paths')},
-  waterways: ${json('waterways')},
-  water: ${json('water')},
-  railways: ${json('railways')},
-  surroundings: {
-    extent: ${JSON.stringify(data.surroundings.extent)},
-    roads: ${JSON.stringify(data.surroundings.roads)},
-    waterways: ${JSON.stringify(data.surroundings.waterways)},
-    water: ${JSON.stringify(data.surroundings.water)},
-    railways: ${JSON.stringify(data.surroundings.railways)},
-  },
+const SURROUNDINGS: Omit<Surroundings, 'extent'> = {
+  roads: ${unclipped(tags => tags.highway)},
+  waterways: ${unclipped(tags => tags.waterway)},
+  water: ${unclipped(tags => tags.natural === 'water' || tags.landuse === 'basin')},
+  railways: ${unclipped(tags => tags.railway)},
+}
+
+export const STREET_MAPS: Record<StreetQuizArea, StreetMap> = {
+${Object.entries(areas).map(([key, area]) => formatArea(key, area)).join('\n')}
 }
 `
   await writeFile(OUTPUT, source)
-  console.log(`${streets.length} streets written to ${OUTPUT.pathname}`)
+  for (const [key, area] of Object.entries(areas)) {
+    console.log(`${key}: ${area.streets.length} streets, ${area.streets.filter(street => street.outline).length} continue beyond the boundary`)
+  }
 }
 
 await main()

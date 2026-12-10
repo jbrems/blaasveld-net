@@ -11,12 +11,13 @@ interface ResultsPanelProps {
   reviewedId?: string
   onReview: (street: Street) => void
   onAgain: () => void
+  onOtherArea: () => void
 }
 
 /**
  * The end of a round: the score, the record and the streets that are worth another look.
  */
-export function ResultsPanel({ answers, score, bestStreak, record, reviewedId, onReview, onAgain }: ResultsPanelProps) {
+export function ResultsPanel({ answers, score, bestStreak, record, reviewedId, onReview, onAgain, onOtherArea }: ResultsPanelProps) {
   const missed = answers.filter(answer => !answer.correct).map(answer => answer.street)
   const correct = answers.length - missed.length
   return (
@@ -61,6 +62,9 @@ export function ResultsPanel({ answers, score, bestStreak, record, reviewedId, o
       <div className="flex flex-wrap gap-2 pt-1">
         <button type="button" onClick={onAgain} className="rounded-full bg-brick px-6 py-2.5 font-semibold text-parchment shadow hover:bg-ink">
           {COPY.quiz.streets.again}
+        </button>
+        <button type="button" onClick={onOtherArea} className="rounded-full border border-ink/30 px-5 py-2.5 font-medium hover:bg-ink/10">
+          {COPY.quiz.streets.otherArea}
         </button>
       </div>
     </div>

@@ -163,6 +163,15 @@
   @apply parchment-sheet;
 }
 
+/* The street quiz covers the whole screen of a phone while a round is played: nothing behind it may scroll. */
+@media (width < 40rem) {
+  html.quiz-playing,
+  html.quiz-playing body {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

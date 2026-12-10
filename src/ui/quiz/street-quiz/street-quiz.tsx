@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useEffectEvent, useReducer, useRef, useState } from 'react'
-import { drawQuestions, type Street, type StreetMap } from '@/domains/quiz/domain'
+import { drawQuestions, type Street, type StreetMap, type StreetQuizArea } from '@/domains/quiz/domain'
 import { ActionBar } from './action-bar'
 import { Celebration } from './celebration'
 import { IntroPanel } from './intro-panel'
@@ -12,6 +12,8 @@ import type { ViewRequest } from './quiz-canvas'
 import { currentStreet, INITIAL_STATE, lastAnswer, quizReducer, type QuizState } from './quiz-state'
 import { saveRecord } from './record'
 import { ResultsPanel } from './results-panel'
+
+const isPhone = () => !window.matchMedia('(min-width: 40rem)').matches
 
 /** After a correct answer the next street follows by itself; after a mistake the player moves on when ready. */
 const AUTO_ADVANCE_MS = 1400
@@ -37,8 +39,10 @@ const highlightsFor = (state: QuizState, reviewedId?: string) => {
 /**
  * The street quiz: find each street on a map without names, one confirmed answer at a time.
  */
-export function StreetQuiz({ streetMap }: { streetMap: StreetMap }) {
+export function StreetQuiz({ streetMaps }: { streetMaps: Record<StreetQuizArea, StreetMap> }) {
   const [state, dispatch] = useReducer(quizReducer, INITIAL_STATE)
+  const [area, setArea] = useState<StreetQuizArea>('blaasveld')
+  const streetMap = streetMaps[area]
   const [view, setView] = useState<ViewRequest>()
   const [record, setRecord] = useState<{ best: number, isNew: boolean }>()
   const [reviewedId, setReviewedId] = useState<string>()
@@ -48,14 +52,26 @@ export function StreetQuiz({ streetMap }: { streetMap: StreetMap }) {
   const street = currentStreet(state)
   const answer = lastAnswer(state)
   const isLastQuestion = state.index === state.questions.length - 1
+  // While playing on a phone, the game covers the whole screen: no header, footer or page to scroll.
+  const playing = state.phase === 'asking' || state.phase === 'answered'
+
+  useEffect(() => {
+    if (!playing) {
+      return
+    }
+    document.documentElement.classList.add('quiz-playing')
+    return () => document.documentElement.classList.remove('quiz-playing')
+  }, [playing])
 
   const start = () => {
     dispatch({ type: 'start', questions: drawQuestions(streetMap.streets) })
     setRecord(undefined)
     setReviewedId(undefined)
     setView({ streetIds: [] })
-    // Wait for the question to render, so the whole quiz fits under the header once scrolled.
-    requestAnimationFrame(() => sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }))
+    if (!isPhone()) {
+      // Wait for the question to render, so the whole quiz fits under the header once scrolled.
+      requestAnimationFrame(() => sectionRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }))
+    }
   }
 
   const showVerdict = (chosen?: Street) => {
@@ -80,7 +96,9 @@ export function StreetQuiz({ streetMap }: { streetMap: StreetMap }) {
       return
     }
     if (isLastQuestion) {
-      setRecord(saveRecord(state.score))
+      setRecord(saveRecord(area, state.score))
+      // On a phone the page comes back after the game: start with the results at the top.
+      requestAnimationFrame(() => sectionRef.current?.scrollIntoView({ block: 'start' }))
     }
     if (!answer?.correct) {
       setView({ streetIds: [] })
@@ -98,6 +116,11 @@ export function StreetQuiz({ streetMap }: { streetMap: StreetMap }) {
     return () => window.clearTimeout(timer)
   }, [answer])
 
+  const quit = () => {
+    dispatch({ type: 'quit' })
+    setView({ streetIds: [] })
+  }
+
   const review = (reviewed: Street) => {
     setReviewedId(reviewed.id)
     setView({ streetIds: [reviewed.id] })
@@ -105,13 +128,20 @@ export function StreetQuiz({ streetMap }: { streetMap: StreetMap }) {
   }
 
   return (
-    <section ref={sectionRef} className="container-page scroll-mb-3">
-      <div className="parchment-sheet overflow-hidden rounded-sm">
+    <section ref={sectionRef} className={`container-page scroll-mb-3 ${playing ? 'max-sm:fixed max-sm:inset-0 max-sm:z-[1100] max-sm:flex max-sm:bg-parchment max-sm:px-0' : ''}`}>
+      <div className={`parchment-sheet overflow-hidden rounded-sm ${playing ? 'max-sm:flex max-sm:min-w-0 max-sm:flex-1 max-sm:flex-col max-sm:rounded-none' : ''}`}>
         {state.phase === 'intro' && (
-          <IntroPanel streetCount={streetMap.streets.length} onStart={start} />
+          <IntroPanel area={area} streetCount={streetMap.streets.length} onAreaChange={setArea} onStart={start} />
         )}
         {street && (
-          <QuestionBar street={street} index={state.index} total={state.questions.length} score={state.score} streak={state.streak} />
+          <QuestionBar
+            street={street}
+            index={state.index}
+            total={state.questions.length}
+            score={state.score}
+            streak={state.streak}
+            onQuit={quit}
+          />
         )}
         {state.phase === 'finished' && (
           <ResultsPanel
@@ -122,10 +152,15 @@ export function StreetQuiz({ streetMap }: { streetMap: StreetMap }) {
             reviewedId={reviewedId}
             onReview={review}
             onAgain={start}
+            onOtherArea={quit}
           />
         )}
-        <div ref={mapRef} className="relative isolate h-[calc(100dvh-19rem)] max-h-[46rem] sm:h-[calc(100dvh-17rem)] min-h-72 border-y border-ink/15">
+        <div
+          ref={mapRef}
+          className={`relative isolate h-[calc(100dvh-19rem)] max-h-[46rem] min-h-72 border-y border-ink/15 sm:h-[calc(100dvh-17rem)] ${playing ? 'max-sm:h-auto max-sm:max-h-none max-sm:min-h-0 max-sm:flex-1' : ''}`}
+        >
           <QuizMap
+            key={area}
             streetMap={streetMap}
             highlights={highlightsFor(state, reviewedId)}
             view={view}
