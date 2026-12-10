@@ -1,5 +1,4 @@
 import { COPY } from '@/ui/copy'
-import { fill } from '@/ui/format'
 import type { Answer } from './quiz-state'
 
 interface ActionBarProps {
@@ -12,13 +11,10 @@ interface ActionBarProps {
   onNext: () => void
 }
 
+/** After a correct answer a word of praise; after a mistake the green street on the map says enough, so only screen readers hear it. */
 const feedback = (answer: Answer, answerCount: number) => {
-  if (answer.correct) {
-    const praise = COPY.quiz.streets.praise
-    return praise[answerCount % praise.length]
-  }
-  const first = answer.chosen ? fill(COPY.quiz.streets.wrong, { name: answer.chosen.name }) : COPY.quiz.streets.skipped
-  return `${first} ${fill(COPY.quiz.streets.shownInGreen, { name: answer.street.name })}`
+  const praise = COPY.quiz.streets.praise
+  return answer.correct ? praise[answerCount % praise.length] : COPY.quiz.streets.wrong
 }
 
 const PRIMARY = 'rounded-full px-6 py-2.5 font-semibold shadow transition disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none'
@@ -29,8 +25,8 @@ const PRIMARY = 'rounded-full px-6 py-2.5 font-semibold shadow transition disabl
 export function ActionBar({ hasSelection, answer, isLastQuestion, answerCount, onConfirm, onSkip, onNext }: ActionBarProps) {
   if (answer) {
     return (
-      <div key={answerCount} className={`flex flex-wrap items-center justify-between gap-3 border-t px-4 py-3 sm:px-5 ${answer.correct ? 'border-moss/40 bg-moss-light' : 'animate-quiz-shake border-brick/30 bg-brick/10'}`}>
-        <p className={`min-w-0 flex-1 font-medium ${answer.correct ? 'text-moss' : 'text-brick'}`} role="status">
+      <div key={answerCount} className={`flex flex-wrap items-center justify-end gap-3 border-t px-4 py-3 sm:px-5 ${answer.correct ? 'border-moss/40 bg-moss-light' : 'animate-quiz-shake border-brick/30 bg-brick/10'}`}>
+        <p className={answer.correct ? 'min-w-0 flex-1 font-medium text-moss' : 'sr-only'} role="status">
           {feedback(answer, answerCount)}
         </p>
         <button type="button" onClick={onNext} autoFocus className={`${PRIMARY} bg-ink text-parchment hover:bg-brick`}>

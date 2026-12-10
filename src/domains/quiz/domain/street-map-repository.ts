@@ -1,8 +1,8 @@
-import type { StreetMap } from './street-map'
+import type { StreetMap, StreetQuizArea } from './street-map'
 
 /**
- * Port for the map of the streets of Blaasveld.
+ * Port for the maps of the streets of the quiz areas.
  */
 export interface StreetMapRepository {
-  get(): Promise<StreetMap>
+  get(area: StreetQuizArea): Promise<StreetMap>
 }

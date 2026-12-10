@@ -80,19 +80,37 @@ export function QuizCanvas({ streetMap, highlights, view, onPick }: QuizCanvasPr
     if (!quizMap) {
       return
     }
-    for (const [id, layer] of quizMap.streets) {
-      const highlight = highlights.get(id)
+    const { map } = quizMap
+    // The map grows and shrinks with the layout, e.g. when the game fills the screen on a phone.
+    const observer = new ResizeObserver(() => map.invalidateSize())
+    observer.observe(map.getContainer())
+    return () => observer.disconnect()
+  }, [quizMap])
+
+  useEffect(() => {
+    if (!quizMap) {
+      return
+    }
+    for (const street of streetMap.streets) {
+      const layer = quizMap.streets.get(street.id)
+      const highlight = highlights.get(street.id)
+      if (!layer) {
+        continue
+      }
+      // A highlighted street is shown whole, also where it runs on beyond the boundary.
+      layer.setLatLngs((highlight && street.outline ? street.outline : street.lines) as unknown as L.LatLngExpression[][])
       layer.setStyle(streetStyle(highlight))
       if (highlight) {
         layer.bringToFront()
       }
     }
-  }, [quizMap, highlights])
+  }, [quizMap, streetMap, highlights])
 
   useEffect(() => {
     if (!quizMap || !view) {
       return
     }
+    quizMap.map.invalidateSize()
     const layers = view.streetIds.map(id => quizMap.streets.get(id)).filter(layer => layer !== undefined)
     const target = layers.length > 0 ? L.featureGroup(layers).getBounds() : quizMap.bounds
     const padding: L.PointExpression = layers.length > 0 ? [60, 60] : [8, 8]

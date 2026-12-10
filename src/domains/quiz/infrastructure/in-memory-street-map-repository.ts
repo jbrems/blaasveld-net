@@ -1,9 +1,9 @@
 import type { StreetMapRepository } from '../domain'
-import { STREET_MAP_DATA } from './street-map.data'
+import { STREET_MAPS } from './street-map.data'
 
 /**
- * Serves the street map that was downloaded from OpenStreetMap by `scripts/fetch-streets.mjs`.
+ * Serves the street maps that were downloaded from OpenStreetMap by `scripts/fetch-streets.mjs`.
  */
 export const inMemoryStreetMapRepository: StreetMapRepository = {
-  get: async () => STREET_MAP_DATA,
+  get: async area => STREET_MAPS[area],
 }

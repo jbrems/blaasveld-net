@@ -29,6 +29,7 @@ export type QuizAction =
   | { type: 'confirm' }
   | { type: 'skip' }
   | { type: 'next' }
+  | { type: 'quit' }
 
 export const INITIAL_STATE: QuizState = {
   phase: 'intro',
@@ -72,6 +73,8 @@ export const quizReducer = (state: QuizState, action: QuizAction): QuizState => 
     return state.selected ? answer(state, state.selected) : state
   case 'skip':
     return answer(state)
+  case 'quit':
+    return INITIAL_STATE
   case 'next':
     if (state.phase !== 'answered') {
       return state
