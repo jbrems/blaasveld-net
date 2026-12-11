@@ -1,6 +1,7 @@
 import { fetchFunFacts } from '@/composition/trivia'
 import { ArrowLink } from '@/ui/common/arrow-link'
 import { COPY } from '@/ui/copy'
+import { LinkedText } from '@/ui/people/linked-text'
 
 const TEASER_IDS = ['mammoths', 'bolders', 'cafe-names']
 
@@ -17,7 +18,7 @@ export async function FactTeaser() {
           {facts.map(fact => (
             <li key={fact.id} className="border-l-2 border-gold pl-4">
               <p className="font-serif text-xl font-semibold">{fact.headline}</p>
-              <p className="mt-1 text-ink-soft">{fact.detail}</p>
+              <p className="mt-1 text-ink-soft"><LinkedText text={fact.detail} /></p>
             </li>
           ))}
         </ul>

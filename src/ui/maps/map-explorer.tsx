@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import type { MentionTarget } from '@/domains/people/domain'
 import { isPresentDay, type MapView, type TileSource } from '@/domains/cartography/domain'
 import { LandmarkList } from './landmark-list'
 import { MapCanvas } from './map-canvas'
@@ -11,6 +12,7 @@ import { PeriodPicker } from './period-picker'
 interface MapExplorerProps {
   views: readonly MapView[]
   initialId: string
+  targets: readonly MentionTarget[]
 }
 
 const DEFAULT_OPACITY = 0.9
@@ -30,7 +32,7 @@ const syncAddressBar = (slug: string) => window.history.replaceState(null, '', `
 /**
  * Travel through time on the map: choose a period, blend it with today and explore its landmarks.
  */
-export function MapExplorer({ views, initialId }: MapExplorerProps) {
+export function MapExplorer({ views, initialId, targets }: MapExplorerProps) {
   const [selectedId, setSelectedId] = useState(initialId)
   const [opacity, setOpacity] = useState(DEFAULT_OPACITY)
   const [focusedId, setFocusedId] = useState<string>()
@@ -54,6 +56,7 @@ export function MapExplorer({ views, initialId }: MapExplorerProps) {
             landmarks={view.landmarks}
             focusedId={focusedId}
             onSelect={setFocusedId}
+            targets={targets}
           />
         </div>
         <aside className="parchment-sheet space-y-6 rounded-sm p-5 lg:max-h-[75vh] lg:overflow-y-auto">

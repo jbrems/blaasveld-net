@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import type { MentionTarget } from '@/domains/people/domain'
 import { filterByCategory, type FactCategory, type FunFact } from '@/domains/trivia/domain'
 import { COPY } from '@/ui/copy'
 import { fill } from '@/ui/format'
@@ -14,7 +15,7 @@ const scrollToFact = (id: string) =>
 /**
  * Browse the fun facts by category, or let chance pick one.
  */
-export function FunFactBrowser({ facts }: { facts: readonly FunFact[] }) {
+export function FunFactBrowser({ facts, targets }: { facts: readonly FunFact[], targets: readonly MentionTarget[] }) {
   const [category, setCategory] = useState<FactCategory>()
   const [highlightedId, setHighlightedId] = useState<string>()
   const visible = filterByCategory(facts, category)
@@ -41,7 +42,7 @@ export function FunFactBrowser({ facts }: { facts: readonly FunFact[] }) {
       <p className="sr-only" aria-live="polite">{fill(COPY.funFacts.shown, { count: visible.length })}</p>
       <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map(fact => (
-          <li key={fact.id}><FunFactCard fact={fact} highlighted={fact.id === highlightedId} /></li>
+          <li key={fact.id}><FunFactCard fact={fact} highlighted={fact.id === highlightedId} targets={targets} /></li>
         ))}
       </ul>
     </div>

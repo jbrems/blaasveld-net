@@ -1,0 +1,17 @@
+# Research notes
+
+Facts about Blaasveld gathered while writing content for the site, with a link to each source, so the sources don't have to be read again. One file per source; summaries, not copies.
+
+| File | Source |
+| --- | --- |
+| [900-jaar-blaasveld-deel-1.md](900-jaar-blaasveld-deel-1.md) | Gemeente Willebroek, *900 jaar Blaasveld, deel 1: Het verhaal van Blaasveld* (2025) |
+| [900-jaar-blaasveld-deel-2.md](900-jaar-blaasveld-deel-2.md) | Gemeente Willebroek, *900 jaar Blaasveld, deel 2: Kent u ze nog? Bekende en minder bekende Blaasveldenaars* (2025) |
+| [900-jaar-blaasveld-deel-3-4.md](900-jaar-blaasveld-deel-3-4.md) | Gemeente Willebroek, *900 jaar Blaasveld, deel 3 en deel 4: Oorlog en rampspoed* (2025) |
+| [vaertlinck-straatnamen.md](vaertlinck-straatnamen.md) | René Pattyn, "Straatnamen in Willebroek", *Vaertlinck* 13de jaargang nr. 1 |
+| [street-names-other.md](street-names-other.md) | Smaller web sources: heritage inventory, Willebroek wil wat, Wikipedia, Letterenhuis, ... |
+
+## Street names without an explanation yet
+
+No source found for: Bezelaerstraat, Bezelaervelden, Hinxelaar (formerly Schoolstraat), Heihoek, Elleboogstraat, Keefstraat, Geerhoek, Schotelveldstraat, Driesblokstraat, Rommekeshof, Jan Willemstraat (see deel 2: probably priest Jan Willem, not confirmed), the planet streets (Jupiter-, Mars-, Mercurius-, Neptunus-, Saturnus-, Uranus-, Venus-, Ceresstraat), the paper streets (Papyruslaan, Perkamentlaan, Kalanderlaan, Pulpstraat) and the brewing streets (Brouwerij-, Maalderij-, Tapperij-, Mout-, Gerststraat).
+
+A likely source for these: Karel De Decker, *Geschiedenis van de Willebroekse straatnamen* (CSC Vormingswerk Willebroek, 1989). The site willebroek.info, which quoted it per street, was offline in December 2026.
