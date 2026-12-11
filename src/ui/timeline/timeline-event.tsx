@@ -1,5 +1,6 @@
 import type { HistoricalEvent } from '@/domains/timeline/domain'
 import { formatYear } from '@/ui/format'
+import { LinkedText } from '@/ui/people/linked-text'
 import { EventIllustration } from './event-illustration/event-illustration'
 import { EventMap } from './event-map/event-map'
 import { StoryLink } from './story-link'
@@ -16,7 +17,7 @@ export function TimelineEvent({ event }: { event: HistoricalEvent }) {
         <div className="max-w-2xl">
           <p className="font-serif text-2xl font-semibold text-gold">{formatYear(event.year)}</p>
           <h3 className="mt-1 text-xl font-semibold">{event.title}</h3>
-          <p className="mt-2 text-ink-soft">{event.summary}</p>
+          <p className="mt-2 text-ink-soft"><LinkedText text={event.summary} /></p>
           <div className="mt-3 flex flex-wrap items-center gap-4">
             <ThemeTags themes={event.themes} />
             {event.storyId && <StoryLink storyId={event.storyId} />}

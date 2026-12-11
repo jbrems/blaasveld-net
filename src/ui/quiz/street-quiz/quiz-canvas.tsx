@@ -21,14 +21,19 @@ const SETTLE_MS = 350
 export interface ViewRequest {
   /** The streets to fit in view; none means all of Blaasveld. */
   readonly streetIds: readonly string[]
+  /** How far the map may zoom in on the streets. */
+  readonly maxZoom?: number
 }
 
 export interface QuizCanvasProps {
   streetMap: StreetMap
   highlights: ReadonlyMap<string, StreetHighlight>
   view?: ViewRequest
+  /** The streets a tap can pick. All streets when left out. */
+  pickableIds?: ReadonlySet<string>
   /** Called with the street nearest to a tap, or without one when the tap was far from every street. */
   onPick?: (street: Street | undefined) => void
+  label?: string
 }
 
 const tolerance = () => window.matchMedia('(pointer: coarse)').matches ? TOUCH_TOLERANCE : MOUSE_TOLERANCE
@@ -38,12 +43,13 @@ const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
 /**
  * The unlabelled map of Blaasveld. A tap only picks a street: answering is always a separate step.
  */
-export function QuizCanvas({ streetMap, highlights, view, onPick }: QuizCanvasProps) {
+export function QuizCanvas({ streetMap, highlights, view, pickableIds, onPick, label = COPY.quiz.streets.mapLabel }: QuizCanvasProps) {
   const { quizMap, containerRef } = useQuizMap(streetMap)
 
   const pick = useEffectEvent((point: L.Point) => {
     if (quizMap && onPick) {
-      onPick(findNearestStreet(quizMap.map, streetMap.streets, point, tolerance()))
+      const streets = pickableIds ? streetMap.streets.filter(street => pickableIds.has(street.id)) : streetMap.streets
+      onPick(findNearestStreet(quizMap.map, streets, point, tolerance()))
     }
   })
 
@@ -98,10 +104,17 @@ export function QuizCanvas({ streetMap, highlights, view, onPick }: QuizCanvasPr
         continue
       }
       // A highlighted street is shown whole, also where it runs on beyond the boundary.
-      layer.setLatLngs((highlight && street.outline ? street.outline : street.lines) as unknown as L.LatLngExpression[][])
+      const whole = highlight && highlight !== 'named' && street.outline
+      layer.setLatLngs((whole ? street.outline : street.lines) as unknown as L.LatLngExpression[][])
       layer.setStyle(streetStyle(highlight))
       if (highlight) {
         layer.bringToFront()
+      }
+    }
+    // Marked streets can be many: the selected or answered ones must still end up on top of them.
+    for (const [id, highlight] of highlights) {
+      if (highlight !== 'named') {
+        quizMap.streets.get(id)?.bringToFront()
       }
     }
   }, [quizMap, streetMap, highlights])
@@ -114,7 +127,7 @@ export function QuizCanvas({ streetMap, highlights, view, onPick }: QuizCanvasPr
     const layers = view.streetIds.map(id => quizMap.streets.get(id)).filter(layer => layer !== undefined)
     const target = layers.length > 0 ? L.featureGroup(layers).getBounds() : quizMap.bounds
     const padding: L.PointExpression = layers.length > 0 ? [60, 60] : [8, 8]
-    quizMap.map.flyToBounds(target, { padding, maxZoom: 16.5, animate: !prefersReducedMotion(), duration: 0.8 })
+    quizMap.map.flyToBounds(target, { padding, maxZoom: view.maxZoom ?? 16.5, animate: !prefersReducedMotion(), duration: 0.8 })
   }, [quizMap, view])
 
   return (
@@ -123,7 +136,7 @@ export function QuizCanvas({ streetMap, highlights, view, onPick }: QuizCanvasPr
       className="size-full"
       style={{ background: OUTSIDE_COLOUR }}
       role="application"
-      aria-label={COPY.quiz.streets.mapLabel}
+      aria-label={label}
     />
   )
 }

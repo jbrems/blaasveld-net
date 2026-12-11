@@ -26,6 +26,8 @@ Prettier is deliberately not used. Formatting is enforced by `eslint-config-jbre
 | `/kaarten`, `/kaarten/[kaart]` | Map explorer: three reconstructions, four historical surveys and today's map |
 | `/verhalen`, `/verhalen/[verhaal]` | Stories |
 | `/weetjes` | Fun facts |
+| `/straatnamen` | Street names: a map of Groot Blaasveld with the explained streets in gold. Picking one shows where its name comes from; `?straat=<id>` opens on a street |
+| `/wie-is-wie`, `/wie-is-wie/[persoon]` | The people after whom streets are named, each with their story, their streets and every page that mentions them. Their names link to these pages throughout the site |
 | `/quiz` | Quiz landing page |
 | `/quiz/straten` | Street quiz: find each street of Blaasveld or Groot Blaasveld on an unlabelled map. A tap only selects a street; the answer counts once it is confirmed, so panning and zooming never answer by accident. On a phone the game fills the screen |
 
@@ -42,7 +44,9 @@ src/
 │   ├── cartography/        Maps (reconstructions, surveys, today), landmarks, which map covers a year
 │   ├── storytelling/       Stories, reading time, chronological neighbours
 │   ├── trivia/             Fun facts and categories
-│   └── quiz/               Quizzes, the street map of Blaasveld and the street quiz scoring
+│   ├── quiz/               Quizzes, the street map of Blaasveld and the street quiz scoring
+│   ├── street-names/       Why streets are called what they are called
+│   └── people/             The people behind the street names, and finding their names in texts
 │       ├── domain/          Entities, value objects, domain logic and repository ports
 │       ├── application/     Use cases that orchestrate the domain through the ports
 │       └── infrastructure/  In-memory repositories and the curated data
@@ -81,5 +85,7 @@ To move the content to a CMS or database later, write a new repository that impl
 - Positions marked as approximate are best estimates.
 
 ## Sources
+
+Research notes, one file per source with a link to it, are kept in `docs/research/`, so sources don't have to be read again.
 
 The historical content is based mainly on the exhibition panels "900 jaar Blaasveld" (Gemeente Willebroek, 2025), with thanks to Heemkring Vaertlinck, and on the archive inventories of the State Archives in Belgium.
