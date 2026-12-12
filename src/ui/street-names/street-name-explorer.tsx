@@ -36,13 +36,17 @@ const highlightsFor = (streetNames: readonly StreetName[], selectedId?: string) 
  */
 export function StreetNameExplorer({ streetMap, streetNames, people, targets }: StreetNameExplorerProps) {
   const [selectedId, setSelectedId] = useState<string>()
+  // The street under the mouse in the index, lit up on the map so it is easy to find.
+  const [hoveredId, setHoveredId] = useState<string>()
   const [view, setView] = useState<ViewRequest>()
   const pickableIds = useMemo(() => new Set(streetNames.map(name => name.streetId)), [streetNames])
-  const highlights = useMemo(() => highlightsFor(streetNames, selectedId), [streetNames, selectedId])
+  const highlights = useMemo(() => highlightsFor(streetNames, selectedId ?? hoveredId), [streetNames, selectedId, hoveredId])
   const selected = streetNames.find(name => name.streetId === selectedId)
 
   const select = (streetId: string | undefined) => {
     setSelectedId(streetId)
+    // The index is replaced by the street's story, so the mouse never leaves the hovered button.
+    setHoveredId(undefined)
     setView({ streetIds: streetId ? [streetId] : [], maxZoom: FOCUS_ZOOM })
     writeSelectedStreet(streetId)
   }
@@ -85,7 +89,7 @@ export function StreetNameExplorer({ streetMap, streetNames, people, targets }: 
       <aside aria-live="polite" className="parchment-sheet rounded-sm p-6 lg:max-h-[75vh] lg:overflow-y-auto">
         {selected
           ? <StreetNamePanel streetName={selected} people={people} targets={targets} onBack={() => select(undefined)} />
-          : <StreetNameIndex streetNames={streetNames} onSelect={select} />}
+          : <StreetNameIndex streetNames={streetNames} onSelect={select} onHover={setHoveredId} />}
       </aside>
     </div>
   )

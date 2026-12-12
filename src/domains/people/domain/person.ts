@@ -20,7 +20,7 @@ export interface Source {
 }
 
 /**
- * Someone after whom a street in Blaasveld is named.
+ * Someone who mattered to Blaasveld, often with a street named after them.
  */
 export interface Person {
   readonly id: string

@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 }
 
 /**
- * Everyone after whom a street is named, from the earliest born to the latest.
+ * The people who mattered to Blaasveld, from the earliest born to the latest.
  */
 export default async function PeoplePage() {
   const people = await fetchPeople()
