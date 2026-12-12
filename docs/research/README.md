@@ -9,6 +9,7 @@ Facts about Blaasveld gathered while writing content for the site, with a link t
 | [900-jaar-blaasveld-deel-3-4.md](900-jaar-blaasveld-deel-3-4.md) | Gemeente Willebroek, *900 jaar Blaasveld, deel 3 en deel 4: Oorlog en rampspoed* (2025) |
 | [vaertlinck-straatnamen.md](vaertlinck-straatnamen.md) | René Pattyn, "Straatnamen in Willebroek", *Vaertlinck* 13de jaargang nr. 1 |
 | [street-names-other.md](street-names-other.md) | Smaller web sources: heritage inventory, Willebroek wil wat, Wikipedia, Letterenhuis, ... |
+| [place-names.md](place-names.md) | Place names: heritage inventory, Natuur en Bos, Wikipedia (Scheyvaertshof, Hazewinkel, Putten van Lacourt, ...) |
 
 ## Street names without an explanation yet
 

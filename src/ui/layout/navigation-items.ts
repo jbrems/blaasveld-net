@@ -6,6 +6,7 @@ export const NAVIGATION_ITEMS = [
   { href: '/verhalen', key: 'stories' },
   { href: '/weetjes', key: 'funFacts' },
   { href: '/straatnamen', key: 'streetNames' },
+  { href: '/plaatsnamen', key: 'places' },
   { href: '/wie-is-wie', key: 'people' },
   { href: '/quiz', key: 'quiz' },
 ] as const satisfies readonly { href: string, key: keyof typeof COPY.navigation }[]
