@@ -3,7 +3,7 @@ import { SectionHeading } from '@/ui/common/section-heading'
 import { NAVIGATION_ITEMS } from '@/ui/layout/navigation-items'
 import { ExploreCard } from './explore-card'
 
-const NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII']
+const NUMERALS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII']
 
 /**
  * Entry points to the four main sections.
