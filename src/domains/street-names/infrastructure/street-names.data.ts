@@ -54,6 +54,10 @@ export const STREET_NAMES: readonly StreetName[] = [
   street('jan-neutjensstraat', 'Jan Neutjensstraat', 'person', [
     'Genoemd naar Jan Neutjens (1907–1943), de verzetsstrijder uit Blaasveld die in 1943 gefusilleerd werd. Het schepencollege gaf de vroegere Groene Hoek zijn naam op 15 januari 1948.',
   ], { personIds: ['jan-neutjens'], formerName: 'Groene Hoek' }),
+  street('jan-willemstraat', 'Jan Willemstraat', 'person', [
+    'Vermoedelijk genoemd naar Jan Willem (1898–1974), de priester die godsdienstles gaf in Boom, Mechelen en Willebroek en jarenlang in Blaasveld woonde. In het dorp heette hij het "professerke".',
+    'De bronnen zeggen niet met zoveel woorden dat de straat naar hem genoemd is.',
+  ], { personIds: ['jan-willem'] }),
   street('kanunnik-arthur-boonstraat', 'Kanunnik Arthur Boonstraat', 'person', [
     'Genoemd naar Arthur Boon (1883–1938), de kosterszoon uit Blaasveld die priester, professor in Leuven en voorzitter van het Davidsfonds werd, en mee de Vlaamse radio oprichtte.',
   ], { personIds: ['arthur-boon'] }),

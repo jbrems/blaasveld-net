@@ -12,6 +12,10 @@ Facts about Blaasveld gathered while writing content for the site, with a link t
 
 ## Street names without an explanation yet
 
-No source found for: Bezelaerstraat, Bezelaervelden, Hinxelaar (formerly Schoolstraat), Heihoek, Elleboogstraat, Keefstraat, Geerhoek, Schotelveldstraat, Driesblokstraat, Rommekeshof, Jan Willemstraat (see deel 2: probably priest Jan Willem, not confirmed), the planet streets (Jupiter-, Mars-, Mercurius-, Neptunus-, Saturnus-, Uranus-, Venus-, Ceresstraat), the paper streets (Papyruslaan, Perkamentlaan, Kalanderlaan, Pulpstraat) and the brewing streets (Brouwerij-, Maalderij-, Tapperij-, Mout-, Gerststraat).
+No source found for: Bezelaerstraat, Bezelaervelden, Hinxelaar (formerly Schoolstraat), Heihoek, Elleboogstraat, Keefstraat, Geerhoek, Schotelveldstraat, Driesblokstraat, Rommekeshof, the planet streets (Jupiter-, Mars-, Mercurius-, Neptunus-, Saturnus-, Uranus-, Venus-, Ceresstraat), the paper streets (Papyruslaan, Perkamentlaan, Kalanderlaan, Pulpstraat) and the brewing streets (Brouwerij-, Maalderij-, Tapperij-, Mout-, Gerststraat).
 
 A likely source for these: Karel De Decker, *Geschiedenis van de Willebroekse straatnamen* (CSC Vormingswerk Willebroek, 1989). The site willebroek.info, which quoted it per street, was offline in December 2026.
+
+## Street names explained without a firm source
+
+- Jan Willemstraat: on the site as "vermoedelijk" named after priest Jan Willem (deel 2 profiles him but does not mention the street).
