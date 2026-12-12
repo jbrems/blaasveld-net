@@ -8,7 +8,7 @@ import { EraNav } from './era-nav'
 export function TimelineLayout({ currentEraId, children }: { currentEraId?: EraId, children: ReactNode }) {
   return (
     <div className="container-page grid gap-10 lg:grid-cols-[14rem_1fr]">
-      <aside><EraNav currentEraId={currentEraId} /></aside>
+      <aside className="hidden sm:block"><EraNav currentEraId={currentEraId} /></aside>
       <div>{children}</div>
     </div>
   )

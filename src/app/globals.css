@@ -85,6 +85,12 @@
     @apply font-serif text-balance;
   }
 
+  /* Thin scroll bars for panels that scroll inside the page, in the colours of whichever surface they sit on. */
+  body * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-ink-soft) 55%, transparent) transparent;
+  }
+
   ::selection {
     @apply bg-gold/40;
   }

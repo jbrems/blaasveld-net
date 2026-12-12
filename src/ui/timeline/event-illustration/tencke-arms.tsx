@@ -3,7 +3,7 @@ import { ARGENT, HeraldicShield, OUTLINE } from './heraldic-shield'
 // On the 1687 engraving, the only picture of the banner, the middle fish hangs lower than the other two.
 const FISH_POSITIONS = [
   { x: 58, y: 34 },
-  { x: 100, y: 62 },
+  { x: 100, y: 78 },
   { x: 142, y: 34 },
 ]
 

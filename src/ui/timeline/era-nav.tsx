@@ -20,7 +20,7 @@ function EraNavLink<Route extends string>({ href, label, current }: { href: Link
 export function EraNav({ currentEraId }: { currentEraId?: EraId }) {
   return (
     <nav aria-label={COPY.timeline.erasNavigation} className="lg:sticky lg:top-24">
-      <ul className="flex gap-1 overflow-x-auto lg:flex-col">
+      <ul className="flex flex-wrap gap-1 lg:flex-col">
         <li><EraNavLink href="/tijdlijn" label={COPY.timeline.allEras} current={!currentEraId} /></li>
         {ERAS.map(era => (
           <li key={era.id}>
