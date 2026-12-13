@@ -4,6 +4,7 @@ import { PageIntro } from '@/ui/common/page-intro'
 import { COPY } from '@/ui/copy'
 import { TimelineChapter } from '@/ui/timeline/timeline-chapter'
 import { TimelineLayout } from '@/ui/timeline/timeline-layout'
+import { RoadMapFigure } from '../../ui/timeline/road-map/road-map-figure'
 
 export const metadata: Metadata = {
   title: COPY.timeline.eyebrow,
@@ -21,6 +22,7 @@ export default async function TimelinePage() {
       <PageIntro eyebrow={COPY.timeline.eyebrow} title={COPY.timeline.title}>
         <p>{COPY.timeline.lead}</p>
       </PageIntro>
+      <RoadMapFigure />
       <TimelineLayout>
         {chapters.map(chapter => <TimelineChapter key={chapter.era.id} chapter={chapter} />)}
       </TimelineLayout>

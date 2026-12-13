@@ -72,7 +72,12 @@ export const COPY = {
   timeline: {
     eyebrow: 'Tijdlijn',
     title: 'Van veenmoeras tot deelgemeente van Willebroek',
-    lead: 'Volg Blaasveld door zes tijdperken. Heeft een moment een langer verhaal, dan kun je verder lezen.',
+    lead: 'Blaasveld groeide op de zandduinen boven het moerassige Broek, rond een driehoekige dries aan de weg van Mechelen naar Dendermonde. Hoe oud die weg is, weet niemand zeker. Op de Ferrariskaart van de jaren 1770 heet hij nog altijd de « Grand chemin de Dendermonde ». Volg het dorp van daar door zes tijdperken.',
+    roadMap: {
+      title: 'De oude weg van Mechelen naar Dendermonde',
+      onFerraris: 'zo benoemd op de Ferrariskaart (1770–1778)',
+      presumed: 'vermoedelijk verder naar Dendermonde, naar de Fricxkaart (1712)',
+    },
     description: 'Zevenenhalfduizend jaar Blaasveld, van het eerste veen tot de 900ste verjaardag.',
     erasNavigation: 'Tijdperken',
     allEras: 'Alle tijdperken',
