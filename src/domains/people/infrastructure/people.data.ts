@@ -1,31 +1,25 @@
 // Sources and the facts taken from them are kept in docs/research.
 import { slugOf } from '@/domains/shared/domain'
-import type { Person, Source } from '../domain'
+import {
+  ALIDA_PEETERSPLEIN,
+  DE_DECKER_STRAATNAMEN,
+  GRIMBERGHEPLEIN,
+  HET_VERHAAL,
+  ISABELLA_VAN_DEN_BOGAERTSTRAAT,
+  KENT_U_ZE_NOG,
+  LETTERENHUIS_BOON,
+  MOMMAERTSSTRAAT,
+  MUSEUM_DE_CUYPER,
+  OORLOG_EN_RAMPSPOED,
+  VAERTLINCK_STRAATNAMEN,
+  WIKIPEDIA_BOUDEWIJN,
+  WIKIPEDIA_DE_TAEYE,
+} from '@/domains/shared/infrastructure/sources.data'
+import type { Person } from '../domain'
 
 type PersonDraft = Omit<Person, 'slug'> & { readonly slug: string }
 
 const person = (draft: PersonDraft): Person => ({ ...draft, slug: slugOf(draft.slug) })
-
-const KENT_U_ZE_NOG: Source = {
-  label: 'Gemeente Willebroek, "900 jaar Blaasveld" deel 2: Kent u ze nog? (2025)',
-  url: 'https://www.willebroek.be/sites/default/files/public/900%20jaar%20Blaasveld%20-%20deel%202%20-%20Kent%20u%20ze%20nog_web.pdf',
-}
-const HET_VERHAAL: Source = {
-  label: 'Gemeente Willebroek, "900 jaar Blaasveld" deel 1: Het verhaal van Blaasveld (2025)',
-  url: 'https://www.willebroek.be/sites/default/files/public/900%20jaar%20Blaasveld%20-%20deel%201%20-%20Het%20verhaal%20van%20Blaasveld%2C%20een%20reis%20doorheen%20de%20tijd%20-%20website.pdf',
-}
-const OORLOG_EN_RAMPSPOED: Source = {
-  label: 'Gemeente Willebroek, "900 jaar Blaasveld" deel 4: Oorlog en rampspoed (2025)',
-  url: 'https://www.willebroek.be/sites/default/files/public/900%20jaar%20Blaasveld%20-%20deel%204%20-%20Oorlog%20en%20ramspoed_web_HR.pdf',
-}
-const VAERTLINCK_STRAATNAMEN: Source = {
-  label: 'René Pattyn, "Straatnamen in Willebroek", Vaertlinck, 13de jaargang nr. 1',
-  url: 'https://vaertlinck.be/Boekje/13_de_jaargang_nr1.pdf',
-}
-const GRIMBERGHEPLEIN: Source = {
-  label: 'Inventaris Onroerend Erfgoed: Edmond de Grimbergheplein',
-  url: 'https://inventaris.onroerenderfgoed.be/themas/501',
-}
 
 export const PEOPLE: readonly Person[] = [
   person({
@@ -71,7 +65,7 @@ export const PEOPLE: readonly Person[] = [
     ],
     aliases: ['Isabella Van den Bogaert', 'Isabella Van Den Bogaert'],
     sources: [
-      { label: 'Willebroek wil wat: Meer vrouw op straat, Isabella Van den Bogaertstraat (2022)', url: 'https://willebroekwilwat.be/news_items/2604' },
+      ISABELLA_VAN_DEN_BOGAERTSTRAAT,
       VAERTLINCK_STRAATNAMEN,
     ],
   }),
@@ -134,7 +128,7 @@ export const PEOPLE: readonly Person[] = [
       'Het Alida Peetersplein, op de vroegere fabriekssite De Naeyer, was lange tijd de enige straat in Willebroek met de naam van een vrouw. Op Internationale Vrouwendag 2021 werd er een infobord over haar leven onthuld.',
     ],
     aliases: ['Alida Peeters'],
-    sources: [VAERTLINCK_STRAATNAMEN, { label: 'Willebroek wil wat: Alida Peetersplein in de bloemetjes (2021)', url: 'https://willebroekwilwat.be/straatnaam/news_items/964' }],
+    sources: [VAERTLINCK_STRAATNAMEN, ALIDA_PEETERSPLEIN],
   }),
   person({
     id: 'thomas-vincotte',
@@ -180,8 +174,8 @@ export const PEOPLE: readonly Person[] = [
     ],
     aliases: ['Louis Mommaerts'],
     sources: [
-      { label: 'K. De Decker, Geschiedenis van de Willebroekse straatnamen (1989), via willebroek.info' },
-      { label: 'Inventaris Onroerend Erfgoed: Louis Mommaertsstraat', url: 'https://inventaris.onroerenderfgoed.be/themas/16410' },
+      DE_DECKER_STRAATNAMEN,
+      MOMMAERTSSTRAAT,
     ],
   }),
   person({
@@ -228,7 +222,7 @@ export const PEOPLE: readonly Person[] = [
       'De Victor Dumonlaan langs de vaart, ooit een deel van de Heindonksesteenweg, en de Victor Dumonbrug uit 2000 zijn naar hem genoemd.',
     ],
     aliases: ['Victor Dumon'],
-    sources: [{ label: 'K. De Decker, Geschiedenis van de Willebroekse straatnamen (1989), via willebroek.info' }],
+    sources: [DE_DECKER_STRAATNAMEN],
   }),
   person({
     id: 'edmond-de-grimberghe',
@@ -258,7 +252,7 @@ export const PEOPLE: readonly Person[] = [
       'Na zijn dood hielden studenten dag en nacht de wacht bij zijn lichaam. In 1947 richtte het Davidsfonds een grafmonument voor hem op het kerkhof van Blaasveld op. Zijn neef Xavier De Win, ook priester en de vertaler van Plato, zag hem zijn hele leven als zijn grote voorbeeld.',
     ],
     aliases: ['Kanunnik Arthur Boon', 'Arthur Boon'],
-    sources: [KENT_U_ZE_NOG, { label: 'Letterenhuis Antwerpen: Arthur Boon', url: 'https://collectie.letterenhuis.be/doc/au::2358' }],
+    sources: [KENT_U_ZE_NOG, LETTERENHUIS_BOON],
   }),
   person({
     id: 'herman-de-cuyper',
@@ -274,7 +268,7 @@ export const PEOPLE: readonly Person[] = [
       'In Blaasveld staat zijn werk overal: het Heilig Hartbeeld van het oorlogsmonument bij de kerk (1929), het bronzen borstbeeld van Jan Neutjens bij Bel-Air (1980) en tal van grafmonumenten op het kerkhof. Daar ligt hij zelf begraven onder een beuk, met op zijn graf een verrijzenisbeeld dat hij oorspronkelijk voor zijn moeder kapte. Zijn woonhuis aan de Mechelsesteenweg is nu een museum.',
     ],
     aliases: ['Herman De Cuyper'],
-    sources: [KENT_U_ZE_NOG, { label: 'Museum Herman De Cuyper, Blaasveld', url: 'https://whichmuseum.com/museum/museum-herman-de-cuyper-blaasveld-2033' }],
+    sources: [KENT_U_ZE_NOG, MUSEUM_DE_CUYPER],
   }),
   person({
     id: 'alfred-de-taeye',
@@ -289,7 +283,7 @@ export const PEOPLE: readonly Person[] = [
       'Zijn naam leeft voort in de wet-De Taeye van 29 mei 1948, die gewone gezinnen met premies en goedkope leningen hielp om een eigen woning te bouwen of te kopen. Na de oorlog verrezen zo in heel Vlaanderen nieuwe woonwijken.',
     ],
     aliases: ['Alfred De Taeye'],
-    sources: [{ label: 'Wikipedia: Alfred De Taeye', url: 'https://en.wikipedia.org/wiki/Alfred_De_Taeye' }],
+    sources: [WIKIPEDIA_DE_TAEYE],
   }),
   person({
     id: 'jan-neutjens',
@@ -423,6 +417,6 @@ export const PEOPLE: readonly Person[] = [
       'Zoals in veel Belgische gemeenten draagt ook in Willebroek een brede laan zijn naam. De Koning Boudewijnlaan vormt de zuidelijke grens van Groot Blaasveld.',
     ],
     aliases: ['Koning Boudewijn'],
-    sources: [{ label: 'Wikipedia: Boudewijn van België', url: 'https://nl.wikipedia.org/wiki/Boudewijn_van_Belgi%C3%AB' }],
+    sources: [WIKIPEDIA_BOUDEWIJN],
   }),
 ]

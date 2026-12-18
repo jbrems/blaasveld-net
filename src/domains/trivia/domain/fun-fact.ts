@@ -1,3 +1,5 @@
+import type { Source } from '@/domains/shared/domain'
+
 export const FACT_CATEGORIES = ['numbers', 'nature', 'people', 'quirky', 'names'] as const
 
 export type FactCategory = typeof FACT_CATEGORIES[number]
@@ -10,6 +12,7 @@ export interface FunFact {
   readonly category: FactCategory
   readonly headline: string
   readonly detail: string
+  readonly sources: readonly Source[]
 }
 
 /**

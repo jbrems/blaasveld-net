@@ -1,6 +1,7 @@
 import type { MentionTarget } from '@/domains/people/domain'
 import type { NameOrigin, NamedPlace } from '@/domains/places/domain'
 import { ArrowLink } from '@/ui/common/arrow-link'
+import { SourceLinks } from '@/ui/common/source-links'
 import { COPY } from '@/ui/copy'
 import { fill } from '@/ui/format'
 import { MentionText } from '@/ui/people/mention-text'
@@ -35,6 +36,7 @@ export function PlacePanel({ place, streets, targets, onBack }: PlacePanelProps)
       </div>
       <NameOriginNote origin={place.nameOrigin} />
       {place.approximatePosition && <p className="mt-3 text-xs text-ink-soft">{COPY.places.approximate}</p>}
+      <SourceLinks sources={place.sources} className="mt-3" />
       {namesakeStreets.length > 0 && (
         <ul className="mt-5 space-y-1">
           {namesakeStreets.map(street => (

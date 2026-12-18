@@ -1,4 +1,4 @@
-import type { Coordinates } from '@/domains/shared/domain'
+import type { Coordinates, Source } from '@/domains/shared/domain'
 
 /**
  * What kind of spot a place is.
@@ -36,6 +36,7 @@ export interface NamedPlace {
   readonly oldestTrace?: string
   /** Streets named after the place, by the id of the street on the street map. */
   readonly streetIds: readonly string[]
+  readonly sources: readonly Source[]
 }
 
 /**

@@ -11,7 +11,7 @@ const MAX_FRAME_HEIGHT = 260
 export function EventPicture({ picture }: { picture: Picture }) {
   return (
     <figure className="w-80 shrink-0">
-      <div className="overflow-hidden rounded-xl border border-ink/15 bg-parchment-deep shadow-sm">
+      <div className={`overflow-hidden rounded-xl border border-ink/15 shadow-sm ${picture.whiteBackground ? 'bg-white' : 'bg-parchment-deep'}`}>
         {picture.crop ? <CroppedImage picture={picture} crop={picture.crop} /> : <FramedImage picture={picture} />}
       </div>
       <figcaption className="mt-1.5 text-xs text-ink-soft">

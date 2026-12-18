@@ -5,6 +5,7 @@ import type { Story } from '@/domains/storytelling/domain'
 import type { HistoricalEvent } from '@/domains/timeline/domain'
 import type { FunFact } from '@/domains/trivia/domain'
 import { ArrowLink } from '@/ui/common/arrow-link'
+import { SourceLinks } from '@/ui/common/source-links'
 import { COPY } from '@/ui/copy'
 import { formatYear } from '@/ui/format'
 import { describeLifeEvent } from './life-dates'
@@ -38,7 +39,7 @@ export function PersonArticle({ person, streets, mentioned }: PersonArticleProps
         </div>
         <PersonStreets streets={streets} />
         <PersonMentions {...mentioned} />
-        <PersonSources person={person} />
+        <SourceLinks sources={person.sources} className="mt-8" />
       </div>
       <nav className="mt-10"><ArrowLink href="/wie-is-wie">{COPY.people.allPeople}</ArrowLink></nav>
     </article>
@@ -127,21 +128,6 @@ function MentionGroup({ title, items }: { title: string, items: readonly Mention
           <li key={item.key}>
             {/* Typed routes cannot check hrefs that are built from data. */}
             <Link href={item.href as never} className="hover:text-brick hover:underline">{item.label}</Link>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )
-}
-
-function PersonSources({ person }: { person: Person }) {
-  return (
-    <section className="mt-8 text-sm text-ink-soft">
-      <h2 className="font-semibold">{COPY.people.sources}</h2>
-      <ul className="mt-1 list-disc space-y-1 pl-5">
-        {person.sources.map(source => (
-          <li key={source.label}>
-            {source.url ? <a href={source.url} className="underline hover:text-brick" rel="noreferrer">{source.label}</a> : source.label}
           </li>
         ))}
       </ul>

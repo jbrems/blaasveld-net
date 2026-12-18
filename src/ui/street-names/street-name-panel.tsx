@@ -1,6 +1,7 @@
 import type { MentionTarget } from '@/domains/people/domain'
 import type { StreetName } from '@/domains/street-names/domain'
 import { ArrowLink } from '@/ui/common/arrow-link'
+import { SourceLinks } from '@/ui/common/source-links'
 import { COPY } from '@/ui/copy'
 import { fill } from '@/ui/format'
 import { MentionText } from '@/ui/people/mention-text'
@@ -34,6 +35,7 @@ export function StreetNamePanel({ streetName, people, targets, onBack }: StreetN
           <p key={paragraph.slice(0, 32)}><MentionText text={paragraph} targets={targets.filter(target => !namesakes.some(person => person.slug === target.slug))} /></p>
         ))}
       </div>
+      <SourceLinks sources={streetName.sources} className="mt-3" />
       {namesakes.length > 0 && (
         <ul className="mt-5 space-y-1">
           {namesakes.map(person => (

@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import { fetchStories, fetchStory } from '@/composition/storytelling'
 import { fetchEventsForStory } from '@/composition/timeline'
+import { SourceLinks } from '@/ui/common/source-links'
 import { SectionPlaceholder } from '@/ui/layout/section-placeholder'
 import { StoryBody } from '@/ui/stories/story-body'
 import { StoryEvents } from '@/ui/stories/story-events'
@@ -39,6 +40,7 @@ async function StoryContent({ params }: Props) {
       <div className="parchment-scroll rounded-sm px-6 py-12 sm:px-12">
         <StoryHeader story={result.story} />
         <StoryBody paragraphs={result.story.paragraphs} />
+        <SourceLinks sources={result.story.sources} className="mt-8" />
         <StoryEvents events={events} />
       </div>
       <StoryPager previous={result.previous} next={result.next} />

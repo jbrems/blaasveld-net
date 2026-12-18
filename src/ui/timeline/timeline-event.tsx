@@ -1,4 +1,5 @@
 import type { HistoricalEvent } from '@/domains/timeline/domain'
+import { SourceLinks } from '@/ui/common/source-links'
 import { formatYear } from '@/ui/format'
 import { LinkedText } from '@/ui/people/linked-text'
 import { EventIllustration } from './event-illustration/event-illustration'
@@ -22,6 +23,7 @@ export function TimelineEvent({ event }: { event: HistoricalEvent }) {
             <ThemeTags themes={event.themes} />
             {event.storyId && <StoryLink storyId={event.storyId} />}
           </div>
+          <SourceLinks sources={event.sources} className="mt-3" />
         </div>
         <EventVisual event={event} />
       </div>

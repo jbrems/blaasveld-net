@@ -1,4 +1,10 @@
 import { circaYear, slugOf, yearOf } from '@/domains/shared/domain'
+import {
+  HET_LEVEN_ZOALS_HET_WAS as D3,
+  HET_VERHAAL as D1,
+  KENT_U_ZE_NOG as D2,
+  OORLOG_EN_RAMPSPOED as D4,
+} from '@/domains/shared/infrastructure/sources.data'
 import type { Story } from '../domain'
 
 type StoryDraft = Omit<Story, 'slug'> & { readonly slug: string }
@@ -23,6 +29,7 @@ export const STORIES: readonly Story[] = [
       'In de eeuwen daarna maakte de houten toren plaats voor een stenen donjon met ophaalbruggen en grachten. Bij de heerlijkheid hoorden hoge, middelbare en lage rechtsmacht, jacht- en visrecht, een schepenbank en negentien achterlenen. In oorlogstijd moest Blaasveld zijn leenheer drie soldaten te paard en drie te voet leveren.',
       'Negenhonderd jaar later, in maart 2025, brachten de dorpelingen de ridder opnieuw tot leven. Een middeleeuwse stoet trok door de straten, en in de Sint-Amanduskerk werd het spektakel "Blaersfelt 1125" opgevoerd.',
     ],
+    sources: [D1, D3],
   }),
   story({
     id: 'the-general-with-the-golden-sabre',
@@ -38,6 +45,7 @@ export const STORIES: readonly Story[] = [
       'De slag was kort en hevig. De Spanjaarden braken en vluchtten naar de Rupeldijk, waar ze probeerden stand te houden in het fort van Stenderen en later in Klein-Willebroek. De gevechten verspreidden zich tot in Heindonk, en dorpelingen zouden vluchtende soldaten in een hinderlaag gelokt hebben. Veel doden werden begraven waar ze vielen; er liggen dus waarschijnlijk nog altijd ongemarkeerde graven onder de velden.',
       'Volgens de plaatselijke overlevering sneuvelde de Recourt zelf en werd hij begraven in de kerk van Blaasveld, waar men hem herinnert als "de generaal met de gouden sabel". Andere bronnen zeggen dat hij het overleefde, trouwde en heer van Wissekerke werd. Omdat zijn nakomelingen dezelfde naam droegen, is de waarheid moeilijk te ontwarren. Misschien leeft de legende daarom net zo hardnekkig voort.',
     ],
+    sources: [D4],
   }),
   story({
     id: 'a-church-built-on-beer',
@@ -53,6 +61,7 @@ export const STORIES: readonly Story[] = [
       'Samen met zijn vrouw Margaretha de Hornes liet Cosmas de kerk in 1631 opnieuw herstellen, en ze bereidden hun grafkelder onder het koor voor. In 1635 schonk Margaretha een relikwiekruis met drie splinters van het Ware Kruis, en een jaar later werd een Broederschap van het Heilig Kruis opgericht met driehonderd leden: edelen, geestelijken, gildeleden en gewone parochianen zij aan zij.',
       'Onder Cosmas werd de heerlijkheid in 1647 tot baronie verheven. Hij stierf kinderloos in 1650. Margaretha leefde nog bijna twintig jaar verder en zette het domein in voor liefdadigheid. Haar grafschrift noemt haar een "moeder van de armen".',
     ],
+    sources: [D1, D4],
   }),
   story({
     id: 'the-pond-that-never-froze',
@@ -68,6 +77,7 @@ export const STORIES: readonly Story[] = [
       'Aan de Veertienbunders werd een kapel gebouwd, en die werd een bedevaartsoord. Mensen kwamen er bidden voor genezing van oogziekten, koorts en andere kwalen. Toen het oorspronkelijke beeld bij een brand verloren ging, sneed een plaatselijke ambachtsman, Bernaerts, een nieuw.',
       'Veel later vond iemand een nuchterder verklaring: een ondergrondse bron, gevoed vanuit de hoger gelegen Kebbingen, hield het water net warm genoeg om niet te bevriezen. Of je nu in het mirakel gelooft of in de bron, het verhaal vertelt iets wat klopt: het Broek zit vol verborgen water.',
     ],
+    sources: [D1],
   }),
   story({
     id: 'brigands-at-the-brewery',
@@ -83,6 +93,7 @@ export const STORIES: readonly Story[] = [
       'De Franse kanonnen beslisten de strijd. De brouwerij vatte vuur en de mannen binnen dreigden levend te verbranden, tot Rumold Van Win een raam insloeg en ze via de boomgaard konden ontsnappen. Ze vochten verder vanuit de herbergen, molens en hoeven rond het dorp, maar het was hopeloos.',
       'De Boerenkrijg duurde amper 55 dagen en kostte duizenden levens. Opstandelingen uit de streek werden terechtgesteld. Rollier ontsnapte keer op keer; volgens de legende verstopte hij zich in het Arkenbos in het Broek. Later keerde hij terug naar Willebroek en werd hij belastingontvanger, maar hij werd nooit volledig in ere hersteld.',
     ],
+    sources: [D4, D2],
   }),
   story({
     id: 'the-tower-that-fell',
@@ -98,6 +109,7 @@ export const STORIES: readonly Story[] = [
       'In het puin vond iemand het oude kruisbeeld van het Heilig Kruis. Er was een hand afgebroken en de linkerarm was door granaatscherven beschadigd. Van Baelen bewaarde de hand.',
       'Pastoor Anthonis richtte het gebouw van de jongenspatronage in als noodkapel en schreef alles nauwkeurig op. In 1921 begon de heropbouw, en op 22 november 1922 werd de herstelde kerk opnieuw ingewijd. In 1929 werd een oorlogsmonument onthuld voor de soldaten en burgers van Blaasveld die niet terugkwamen.',
     ],
+    sources: [D4, D2],
   }),
   story({
     id: 'seventeen-to-france',
@@ -113,6 +125,7 @@ export const STORIES: readonly Story[] = [
       'Het leven in Bellegarde was vreemd: geen opleiding, geen oorlog, alleen wachten. Xaveer speelde harmonium tijdens de mis in de plaatselijke kerk en een paar jongens vormden een klein koor. In juli besloten ze naar huis te gaan. Na een lange treinreis vol omwegen kwamen ze op 4 augustus 1940 terug in Blaasveld aan.',
       'Xaveer Verbruggen werd later priester en was pastoor in Mechelen en Vilvoorde. Zijn dagboek is een van de weinige ooggetuigenverslagen van de uittocht uit Blaasveld.',
     ],
+    sources: [D4],
   }),
   story({
     id: 'the-partisan-of-the-broek',
@@ -128,6 +141,7 @@ export const STORIES: readonly Story[] = [
       'Hij werd overgebracht naar het Fort van Breendonk, amper enkele kilometers verderop, waar hij gefolterd werd, en daarna naar Antwerpen. Op 8 september werd hij ter dood veroordeeld. Op 27 september 1943 werd hij gefusilleerd.',
       'Na de oorlog werd zijn lichaam naar huis gebracht en naast de kerk begraven, bij drie andere soldaten uit beide wereldoorlogen. Een straat draagt zijn naam, en bij Kasteel Bel-Air staat een bronzen borstbeeld van hem. Zijn broer Corneel baatte café Op den Hoek in de Dorpsstraat uit.',
     ],
+    sources: [D4, D2, D3],
   }),
   story({
     id: 'a-village-of-sixty-seven-inns',
@@ -143,5 +157,6 @@ export const STORIES: readonly Story[] = [
       'Cafés kwamen en gingen, en sommige leefden meerdere levens. Het Nuchtere Kalf, uitgebaat door een man die ook in nuchtere kalveren handelde, werd later DO-RE-MI, In De Kaberdoes, \'t Pallieterke, Hof van Blaesvelt en ten slotte De Plezante Hoek. De uitbater van feestzaal de Rubenszaal was ooit dierentemmer geweest op de Vlaamse kermissen.',
       'Rond de cafés draaide het jaar: de kermissen in mei en september, de Sacramentsprocessie tot 1964, de oogstfeesten in de jaren 1970 en de wielerkoersen door de Dorpsstraat. Veel van die gebouwen zijn nu woningen of winkels, maar op sommige gevels staan de namen nog geschilderd.',
     ],
+    sources: [D3, D1],
   }),
 ]

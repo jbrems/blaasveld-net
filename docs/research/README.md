@@ -2,6 +2,8 @@
 
 Facts about Blaasveld gathered while writing content for the site, with a link to each source, so the sources don't have to be read again. One file per source; summaries, not copies.
 
+Every story, fun fact, timeline event, street name, place and person on the site shows its sources. They are kept with the content in the data files; sources used more than once live in `src/domains/shared/infrastructure/sources.data.ts`. A new source gets a note here too.
+
 | File | Source |
 | --- | --- |
 | [900-jaar-blaasveld-deel-1.md](900-jaar-blaasveld-deel-1.md) | Gemeente Willebroek, *900 jaar Blaasveld, deel 1: Het verhaal van Blaasveld* (2025) |
@@ -11,6 +13,7 @@ Facts about Blaasveld gathered while writing content for the site, with a link t
 | [street-names-other.md](street-names-other.md) | Smaller web sources: heritage inventory, Willebroek wil wat, Wikipedia, Letterenhuis, ... |
 | [road-mechelen-dendermonde.md](road-mechelen-dendermonde.md) | The old road Mechelen – Dendermonde on the Fricx and Ferraris maps (HISTCART) |
 | [place-names.md](place-names.md) | Place names: heritage inventory, Natuur en Bos, Wikipedia (Scheyvaertshof, Hazewinkel, Putten van Lacourt, ...) |
+| [other-sources.md](other-sources.md) | Single sources: VRT NWS on Bel-Air (2024), the Ferraris map catalogue page |
 | [chiro.md](chiro.md) | Chiro Instuif and Chiro Vita (the site's author, *Het Nieuwsblad* 2010); the old chi-rho sign (Wikipedia, Commons, Immaterieel Erfgoed) |
 
 ## Street names without an explanation yet

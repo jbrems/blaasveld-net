@@ -1,3 +1,5 @@
+import type { Source } from '@/domains/shared/domain'
+
 /**
  * What a street name refers to.
  */
@@ -18,6 +20,7 @@ export interface StreetName {
   readonly personIds: readonly string[]
   /** What the street was called before, if it was renamed. */
   readonly formerName?: string
+  readonly sources: readonly Source[]
 }
 
 /**
