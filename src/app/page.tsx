@@ -1,4 +1,3 @@
-import { ExploreGrid } from '@/ui/home/explore-grid'
 import { FactTeaser } from '@/ui/home/fact-teaser'
 import { FeaturedStories } from '@/ui/home/featured-stories'
 import { Hero } from '@/ui/home/hero'
@@ -12,7 +11,6 @@ export default function HomePage() {
     <>
       <Hero />
       <KeyFigures />
-      <ExploreGrid />
       <FeaturedStories />
       <FactTeaser />
     </>
