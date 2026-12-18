@@ -11,6 +11,7 @@ Facts about Blaasveld gathered while writing content for the site, with a link t
 | [street-names-other.md](street-names-other.md) | Smaller web sources: heritage inventory, Willebroek wil wat, Wikipedia, Letterenhuis, ... |
 | [road-mechelen-dendermonde.md](road-mechelen-dendermonde.md) | The old road Mechelen – Dendermonde on the Fricx and Ferraris maps (HISTCART) |
 | [place-names.md](place-names.md) | Place names: heritage inventory, Natuur en Bos, Wikipedia (Scheyvaertshof, Hazewinkel, Putten van Lacourt, ...) |
+| [chiro.md](chiro.md) | Chiro Instuif and Chiro Vita (the site's author, *Het Nieuwsblad* 2010); the old chi-rho sign (Wikipedia, Commons, Immaterieel Erfgoed) |
 
 ## Street names without an explanation yet
 

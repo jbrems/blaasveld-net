@@ -1,7 +1,7 @@
 /**
- * A coat of arms the site draws itself, so it can follow the blazon from the sources.
+ * A coat of arms or badge the site draws itself, so it can follow the description in the sources.
  */
-export type CoatOfArms = 'pipenpoy' | 'tencke'
+export type DrawnEmblem = 'pipenpoy' | 'tencke' | 'chiro'
 
 /**
  * The part of a picture to show, in pixels of the source image.
@@ -14,7 +14,7 @@ export interface PictureCrop {
 }
 
 /**
- * An existing picture, such as an old engraving or a photo, with the credit its license asks for.
+ * An existing picture, such as an old engraving or a photo, with the credit its license asks for. Our own photos have no license or source link.
  */
 export interface Picture {
   readonly src: string
@@ -23,8 +23,8 @@ export interface Picture {
   readonly alt: string
   readonly caption: string
   readonly credit: string
-  readonly license: string
-  readonly sourceUrl: string
+  readonly license?: string
+  readonly sourceUrl?: string
   readonly crop?: PictureCrop
   /** CSS object-position for pictures taller than the frame, e.g. 'center 30%'. */
   readonly focus?: string
@@ -34,5 +34,5 @@ export interface Picture {
  * A picture that tells an event better than a map of where it happened.
  */
 export type EventIllustration =
-  | { readonly kind: 'coat-of-arms', readonly arms: CoatOfArms }
+  | { readonly kind: 'drawn', readonly emblem: DrawnEmblem }
   | { readonly kind: 'picture', readonly picture: Picture }

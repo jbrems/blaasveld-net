@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { eraOfEvent, type HistoricalEvent } from '@/domains/timeline/domain'
+import type { HistoricalEvent } from '@/domains/timeline/domain'
 import { COPY } from '@/ui/copy'
 import { formatYear } from '@/ui/format'
 
@@ -16,7 +16,7 @@ export function StoryEvents({ events }: { events: readonly HistoricalEvent[] }) 
       <ul className="mt-3 space-y-2">
         {events.map(event => (
           <li key={event.id}>
-            <Link href={`/tijdlijn/${COPY.eras[eraOfEvent(event)].slug}#${event.id}`} className="hover:text-brick hover:underline">
+            <Link href={`/tijdlijn#${event.id}`} className="hover:text-brick hover:underline">
               <span className="font-semibold">{formatYear(event.year)}</span> — {event.title}
             </Link>
           </li>

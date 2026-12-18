@@ -1,4 +1,3 @@
-import { EraRibbon } from '@/ui/home/era-ribbon'
 import { ExploreGrid } from '@/ui/home/explore-grid'
 import { FactTeaser } from '@/ui/home/fact-teaser'
 import { FeaturedStories } from '@/ui/home/featured-stories'
@@ -14,7 +13,6 @@ export default function HomePage() {
       <Hero />
       <KeyFigures />
       <ExploreGrid />
-      <EraRibbon />
       <FeaturedStories />
       <FactTeaser />
     </>

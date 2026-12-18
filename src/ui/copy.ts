@@ -28,14 +28,6 @@ export const COPY = {
     historicalMaps: 'Historische kaarten: Digitaal Vlaanderen (HISTCART)',
     presentDayMap: 'Hedendaagse kaart en straten: bijdragers van OpenStreetMap',
   },
-  eras: {
-    'origins': { slug: 'oorsprong', name: 'Oorsprong', tagline: 'Veen, duinen en de eerste boeren' },
-    'lordship': { slug: 'heerlijkheid', name: 'De middeleeuwse heerlijkheid', tagline: 'Ridders, mottes en een eigen kerk' },
-    'barony': { slug: 'baronie', name: 'Oorlog en baronie', tagline: 'Beeldenstorm, legers en de heren de Prant' },
-    'village-life': { slug: 'dorpsleven', name: 'Revolutie en dorpsleven', tagline: 'Brigands, burgemeesters, fanfares en de melkerij' },
-    'world-wars': { slug: 'wereldoorlogen', name: 'De wereldoorlogen', tagline: 'Een dorp in puin, en de mensen die het heropbouwden' },
-    'modern': { slug: 'hedendaags', name: 'Het hedendaagse Blaasveld', tagline: 'Verenigingen, de fusie en 900 jaar' },
-  },
   home: {
     eyebrow: 'Blaresfelde · Blaersvelt · Blaasveld',
     title: 'Negen eeuwen van een dorp tussen moeras en rivier',
@@ -52,7 +44,7 @@ export const COPY = {
     exploreTitle: 'Ontdek',
     exploreLead: 'Zeven wegen naar het verleden van Blaasveld, en een quiz om het dorp van vandaag te leren kennen.',
     sections: {
-      timeline: 'Van het veen van 5500 v.Chr. tot de 900ste verjaardag, tijdperk na tijdperk.',
+      timeline: 'Van het veen van 5500 v.Chr. tot de 900ste verjaardag, jaar na jaar.',
       maps: 'Leg de kaarten van 1712, 1777, 1850 en 1865 over het dorp van vandaag.',
       stories: 'Ridders, brigands, een wondere vijver en een verzetsheld.',
       funFacts: 'Mammoeten, bolhoeden en een café met zes namen.',
@@ -61,8 +53,6 @@ export const COPY = {
       people: 'Burgemeesters, pastoors, brigands en een beeldhouwer: de mensen die het dorp vormden.',
       quiz: 'Vind de straten van het dorp op een kaart zonder namen.',
     },
-    erasTitle: 'Zes hoofdstukken',
-    erasLead: 'De geschiedenis van Blaasveld, verteld in zes tijdperken.',
     storiesTitle: 'Verhalen uit het dorp',
     storiesLead: 'De meeste zijn geschiedenis, een enkele is legende.',
     allStories: 'Alle verhalen',
@@ -72,21 +62,19 @@ export const COPY = {
   timeline: {
     eyebrow: 'Tijdlijn',
     title: 'Van veenmoeras tot deelgemeente van Willebroek',
-    lead: 'Blaasveld groeide op de zandduinen boven het moerassige Broek, rond een driehoekige dries aan de weg van Mechelen naar Dendermonde. Hoe oud die weg is, weet niemand zeker. Op de Ferrariskaart van de jaren 1770 heet hij nog altijd de « Grand chemin de Dendermonde ». Volg het dorp van daar door zes tijdperken.',
+    lead: 'Blaasveld groeide op de zandduinen boven het moerassige Broek, rond een driehoekige dries aan de weg van Mechelen naar Dendermonde. Hoe oud die weg is, weet niemand zeker. Op de Ferrariskaart van de jaren 1770 heet hij nog altijd de « Grand chemin de Dendermonde ». Volg het dorp van daar door de eeuwen heen.',
     roadMap: {
       title: 'De oude weg van Mechelen naar Dendermonde',
       onFerraris: 'zo benoemd op de Ferrariskaart (1770–1778)',
       presumed: 'vermoedelijk verder naar Dendermonde, naar de Fricxkaart (1712)',
     },
     description: 'Zevenenhalfduizend jaar Blaasveld, van het eerste veen tot de 900ste verjaardag.',
-    erasNavigation: 'Tijdperken',
-    allEras: 'Alle tijdperken',
     readStory: 'Lees het verhaal',
     mapLabel: 'Kaart van {place} op de {map}',
     reconstructionNote: 'eigen reconstructie',
     approximate: 'locatie bij benadering',
     openMap: 'Open de grote kaart',
-    arms: {
+    emblems: {
       pipenpoy: {
         label: 'Wapenschild van de familie Pipenpoy: drie afgeknotte zilveren lelies op een blauw veld',
         title: 'Het wapen van Pipenpoy',
@@ -96,6 +84,11 @@ export const COPY = {
         label: 'Wapenschild van de familie Tencke: drie staande zilveren vissen op een blauw veld',
         title: 'Het wapen van Tencke',
         caption: 'Van lazuur met drie staande vissen van zilver, naar het zegel op het vaandel van de gravure uit 1687',
+      },
+      chiro: {
+        label: 'Chiroteken: een goudgeel Christusmonogram op een zwart ruitvormig schild',
+        title: 'Het oude Chiroteken',
+        caption: 'Het Christusmonogram, de Griekse letters chi en rho, op een zwart ruitvormig schild zoals op het oude beloftekenteken',
       },
     },
     pictureSource: 'Bron',

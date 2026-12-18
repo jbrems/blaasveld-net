@@ -1,12 +1,11 @@
-import { circaYear, eraOfYear, slugOf, yearOf } from '@/domains/shared/domain'
+import { circaYear, slugOf, yearOf } from '@/domains/shared/domain'
 import type { Story } from '../domain'
 
-type StoryDraft = Omit<Story, 'slug' | 'eraId'> & { readonly slug: string }
+type StoryDraft = Omit<Story, 'slug'> & { readonly slug: string }
 
 const story = (draft: StoryDraft): Story => ({
   ...draft,
   slug: slugOf(draft.slug),
-  eraId: eraOfYear(draft.year.value).id,
 })
 
 export const STORIES: readonly Story[] = [

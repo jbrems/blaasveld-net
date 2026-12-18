@@ -1,4 +1,4 @@
-import type { EraId, Slug, Year } from '@/domains/shared/domain'
+import type { Slug, Year } from '@/domains/shared/domain'
 
 export type StoryKind = 'history' | 'legend'
 
@@ -13,7 +13,6 @@ export interface Story {
   readonly teaser: string
   readonly kind: StoryKind
   readonly year: Year
-  readonly eraId: EraId
   readonly paragraphs: readonly string[]
 }
 
