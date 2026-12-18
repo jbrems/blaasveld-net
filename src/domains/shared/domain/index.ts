@@ -1,5 +1,6 @@
 export * from './coordinates'
 export * from './place'
 export * from './slug'
+export * from './source'
 export * from './year'
 export * from './year-range'

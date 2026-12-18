@@ -1,4 +1,4 @@
-import type { Slug } from '@/domains/shared/domain'
+import type { Slug, Source } from '@/domains/shared/domain'
 
 /**
  * A birth or a death: the year, and where known the full date and the place.
@@ -9,14 +9,6 @@ export interface LifeEvent {
   readonly approximate?: boolean
   readonly date?: string
   readonly place?: string
-}
-
-/**
- * Where a fact about a person comes from.
- */
-export interface Source {
-  readonly label: string
-  readonly url?: string
 }
 
 /**

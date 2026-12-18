@@ -1,4 +1,4 @@
-import type { Slug, Year } from '@/domains/shared/domain'
+import type { Slug, Source, Year } from '@/domains/shared/domain'
 
 export type StoryKind = 'history' | 'legend'
 
@@ -14,6 +14,7 @@ export interface Story {
   readonly kind: StoryKind
   readonly year: Year
   readonly paragraphs: readonly string[]
+  readonly sources: readonly Source[]
 }
 
 const WORDS_PER_MINUTE = 200

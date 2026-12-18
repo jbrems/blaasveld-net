@@ -82,6 +82,16 @@ export const EVENT_ILLUSTRATIONS: Readonly<Record<string, EventIllustration>> = 
     credit: 'Jacobus Harrewijns, ingekleurd; uit de brochure "900 jaar Blaasveld" (Gemeente Willebroek, 2025)',
   }),
   'chiro': { kind: 'drawn', emblem: 'chiro' },
+  'fc-blaasveld': picture({
+    src: '/images/fc-blaasveld-logo.png',
+    width: 400,
+    height: 400,
+    whiteBackground: true,
+    alt: 'Blauw logo van FC Blaasveld met de letters FB boven het woord blaasveld en het nummer 7325',
+    caption: 'Het logo van FC Blaasveld uit 2002',
+    credit: 'FC Blaasveld',
+    sourceUrl: 'https://toppng.com/uploads/preview/fc-blaasveld-vector-logo-11573864512kfieno3bpd.png',
+  }),
   'chestnut-protected': picture({
     src: `${COMMONS}/thumb/c/c2/Willebroek_Broekstraat_Indrukwekkende_tamme_kastanje_in_het_voormalige_kasteeldomein_Blaasveld_-_229165_-_onroerenderfgoed.jpg/960px-Willebroek_Broekstraat_Indrukwekkende_tamme_kastanje_in_het_voormalige_kasteeldomein_Blaasveld_-_229165_-_onroerenderfgoed.jpg`,
     width: 960,

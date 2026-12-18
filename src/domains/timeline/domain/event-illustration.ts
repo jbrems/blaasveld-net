@@ -28,6 +28,8 @@ export interface Picture {
   readonly crop?: PictureCrop
   /** CSS object-position for pictures taller than the frame, e.g. 'center 30%'. */
   readonly focus?: string
+  /** A logo with a transparent background needs a white frame to stay readable on the dark theme. */
+  readonly whiteBackground?: boolean
 }
 
 /**

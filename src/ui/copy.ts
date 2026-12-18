@@ -249,8 +249,11 @@ export const COPY = {
     timeline: 'Tijdlijn',
     funFacts: 'Weetjes',
     people: 'Wie is wie',
-    sources: 'Bronnen',
     allPeople: 'Iedereen',
+  },
+  sources: {
+    one: 'Bron:',
+    many: 'Bronnen:',
   },
   notFound: {
     eyebrow: '404',

@@ -38,3 +38,11 @@
 ## Wouters-Lefebvreplein
 
 - willebroek.info (offline): the square was formerly called Guido Gezellestraat. The name honours the mayors Wouters de Jauche and Lefebvre (see deel 2).
+
+## Koning Boudewijnlaan
+
+- https://nl.wikipedia.org/wiki/Boudewijn_van_Belgi%C3%AB: Boudewijn (1930–1993), King of the Belgians 1951–1993.
+
+## Emmanuel Rollierstraat
+
+- The site says the college named the street between the Mechelsesteenweg and the Molenstraat in 1954. Where that date was read was not recorded; it is cited as De Decker (1989) via willebroek.info, which was offline in December 2026. Still to be confirmed.

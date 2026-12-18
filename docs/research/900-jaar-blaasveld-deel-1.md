@@ -11,3 +11,11 @@ Only the parts used for street names are noted here; most of the rest is already
 - **Castle**: 12th century, on the former motte; 18th-century park and chestnut tree; "Neerhof" farm with tithe barn; dreven laid out in a star shape connected the castle with the surrounding roads (cf. Kasteeldreef). Demolished 1946.
 - Town hall 1835 (Wouters de Jauche), destroyed 1914, new one 1921.
 - Heihoek chapel 1901 by Petrus Johannes Bernaerts; protected 1998.
+
+## Used for the timeline, stories and fun facts
+
+Checked against the text of the PDF in December 2026. The site cites this booklet for:
+
+- **Timeline**: the Broek and the Rupelzee, the first settlers, the Iron Age farm, the Roman roads, the silting up, the Krekelenberg, 1125 (Sigerius), Pipenpoy (1290, Woeringen), the Blasius chapel, the first church (1323), the toll road (1328), the Tencke arms (1371), the floods of 1570, the church of 1618, the Holy Cross relic and confraternity (1635–1636), the barony (1647), the windmill (1656), the census of 1686, the Harrewijns engraving (1687), the Ferraris map, the frozen winter (1760), Bel-Air (1810), the mayors from 1830, the school of 1846 (77 boys, 49 girls), the church of 1865 (Schadde), the sale of the castle (1883, d'Overschie), the chapel OLV ten Berg (1887), the Heihoek chapel (1901), the 1907 figures (59 bicycles, 1 motorbike, 2 petroleum lanterns), electricity (1910), the rebuilding (1921), the demolition of the castle (1946), the merger (1977) and the chestnut tree (1978; girth 8.42 m).
+- **Fun facts**: mammoth, aurochs and woolly rhino; 5 to 6 m above sea level; the stepped peat pits; the chestnut tree; the name; the Tencke arms; the 1686 census; the 67 inns; the 1907 figures; the school of 1846; three horsemen and three foot soldiers; the mayors; jenever; the toll road.
+- **Stories**: the knight of Blaresfelde (motte, Berthout, Sigerius' children, Enghelberna in Averbode, the rear-fiefs), a church built on beer (Cosmas de Prant, Margaretha de Hornes, "moeder voor de armen"), the pond that never froze.
