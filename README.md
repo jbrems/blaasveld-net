@@ -22,7 +22,7 @@ Prettier is deliberately not used. Formatting is enforced by `eslint-config-jbre
 | URL | Content |
 | --- | --- |
 | `/` | Home |
-| `/tijdlijn`, `/tijdlijn/[tijdperk]` | Timeline, per era, with a coat of arms or an old picture (from Wikimedia Commons) where that tells an event better, and otherwise a mini map wherever the place is known |
+| `/tijdlijn` | Timeline, one chronological line, with a coat of arms or an old picture (from Wikimedia Commons) where that tells an event better, and otherwise a mini map wherever the place is known |
 | `/kaarten`, `/kaarten/[kaart]` | Map explorer: three reconstructions, four historical surveys and today's map |
 | `/verhalen`, `/verhalen/[verhaal]` | Stories |
 | `/weetjes` | Fun facts |
@@ -40,7 +40,7 @@ src/
 ├── domains/
 │   ├── shared/             Shared kernel: Year, YearRange, Era, Place, Slug, Coordinates
 │   │                       + the gazetteer: the single source of coordinates
-│   ├── timeline/           Historical events (with an optional place) grouped into eras
+│   ├── timeline/           Historical events (with an optional place) in chronological order
 │   ├── cartography/        Maps (reconstructions, surveys, today), landmarks, which map covers a year
 │   ├── storytelling/       Stories, reading time, chronological neighbours
 │   ├── trivia/             Fun facts and categories

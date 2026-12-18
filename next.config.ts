@@ -5,6 +5,8 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   reactCompiler: true,
   typedRoutes: true,
+  // The timeline used to be split into six eras, each on its own page; old links land on the single timeline.
+  redirects: async () => [{ source: '/tijdlijn/:tijdperk', destination: '/tijdlijn', permanent: true }],
   images: {
     formats: ['image/avif', 'image/webp'],
     // Old engravings and photos on the timeline are shown straight from Wikimedia Commons, with their credits.

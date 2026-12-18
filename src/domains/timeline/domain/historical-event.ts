@@ -1,4 +1,4 @@
-import { eraOfYear, type EraId, type Place, type Year } from '@/domains/shared/domain'
+import type { Place, Year } from '@/domains/shared/domain'
 import type { EventIllustration } from './event-illustration'
 
 export type EventTheme = 'nobility' | 'faith' | 'war' | 'nature' | 'society' | 'economy' | 'archaeology'
@@ -17,8 +17,3 @@ export interface HistoricalEvent {
   readonly illustration?: EventIllustration
 }
 
-/**
- * Returns the era an event belongs to.
- * @param event - The historical event.
- */
-export const eraOfEvent = (event: HistoricalEvent): EraId => eraOfYear(event.year.value).id

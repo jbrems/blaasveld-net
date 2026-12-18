@@ -37,7 +37,7 @@ const findMentionsOf = async (person: Person) => {
   const [stories, timeline, facts, people] = await Promise.all([fetchStories(), fetchTimeline(), fetchFunFacts(), fetchPeople()])
   return {
     stories: stories.filter(story => named(story.title, story.teaser, ...story.paragraphs)),
-    events: timeline.flatMap(chapter => chapter.events).filter(event => named(event.title, event.summary)),
+    events: timeline.filter(event => named(event.title, event.summary)),
     facts: facts.filter(fact => named(fact.headline, fact.detail)),
     people: people.filter(other => other.id !== person.id && named(...other.paragraphs)),
   }

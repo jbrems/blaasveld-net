@@ -1,8 +1,8 @@
-import { buildTimeline, type HistoricalEventRepository } from '../domain'
+import { sortChronologically, type HistoricalEventRepository } from '../domain'
 
 /**
- * Use case: show the complete timeline, chapter by chapter.
+ * Use case: show the complete timeline, every event in chronological order.
  * @param repository - Source of historical events.
  */
 export const getTimeline = async (repository: HistoricalEventRepository) =>
-  buildTimeline(await repository.findAll())
+  sortChronologically(await repository.findAll())

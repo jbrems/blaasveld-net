@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { Person } from '@/domains/people/domain'
 import type { StreetName } from '@/domains/street-names/domain'
 import type { Story } from '@/domains/storytelling/domain'
-import { eraOfEvent, type HistoricalEvent } from '@/domains/timeline/domain'
+import type { HistoricalEvent } from '@/domains/timeline/domain'
 import type { FunFact } from '@/domains/trivia/domain'
 import { ArrowLink } from '@/ui/common/arrow-link'
 import { COPY } from '@/ui/copy'
@@ -99,7 +99,7 @@ function PersonMentions({ stories, events, facts, people }: PersonArticleProps['
         title={COPY.people.timeline}
         items={events.map(event => ({
           key: event.id,
-          href: `/tijdlijn/${COPY.eras[eraOfEvent(event)].slug}#${event.id}`,
+          href: `/tijdlijn#${event.id}`,
           label: `${formatYear(event.year)} — ${event.title}`,
         }))}
       />

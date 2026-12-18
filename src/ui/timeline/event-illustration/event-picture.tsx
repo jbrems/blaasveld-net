@@ -17,7 +17,9 @@ export function EventPicture({ picture }: { picture: Picture }) {
       <figcaption className="mt-1.5 text-xs text-ink-soft">
         <span className="block text-ink">{picture.caption}</span>
         <span className="block">
-          {picture.credit} · {picture.license} · <a href={picture.sourceUrl} className="text-brick hover:underline">{COPY.timeline.pictureSource}</a>
+          {picture.credit}
+          {picture.license && ` · ${picture.license}`}
+          {picture.sourceUrl && <> · <a href={picture.sourceUrl} className="text-brick hover:underline">{COPY.timeline.pictureSource}</a></>}
         </span>
       </figcaption>
     </figure>

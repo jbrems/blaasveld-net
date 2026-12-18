@@ -2,6 +2,8 @@ import type { EventIllustration, Picture } from '../domain'
 
 const COMMONS = 'https://upload.wikimedia.org/wikipedia/commons'
 const COMMONS_FILE = 'https://commons.wikimedia.org/wiki/File:'
+// A hand-coloured copy of the Harrewijns engraving, as printed in the brochure "900 jaar Blaasveld".
+const CASTLE_IN_COLOUR = '/images/kasteel-van-blaasveld-ingekleurd.png'
 
 const picture = (value: Picture): EventIllustration => ({ kind: 'picture', picture: value })
 
@@ -9,8 +11,16 @@ const picture = (value: Picture): EventIllustration => ({ kind: 'picture', pictu
  * Pictures and coats of arms that tell an event better than its spot on a map, by event id.
  */
 export const EVENT_ILLUSTRATIONS: Readonly<Record<string, EventIllustration>> = {
-  'pipenpoy': { kind: 'coat-of-arms', arms: 'pipenpoy' },
-  'tencke': { kind: 'coat-of-arms', arms: 'tencke' },
+  'pipenpoy': { kind: 'drawn', emblem: 'pipenpoy' },
+  'tencke': { kind: 'drawn', emblem: 'tencke' },
+  'first-church': picture({
+    src: '/images/sint-amandus-beeld.png',
+    width: 340,
+    height: 293,
+    alt: 'Wit beeld van de heilige Amandus als bisschop met mijter, met in zijn hand een klein, gekleurd model van een kerk',
+    caption: 'Sint-Amandus in de kerk van Blaasveld, met in zijn hand wat de oorspronkelijke kerk zou zijn',
+    credit: 'Beeld in de Sint-Amanduskerk',
+  }),
   'church-rebuilt': picture({
     src: `${COMMONS}/thumb/e/ec/Kerk%2C_reproductie_uit_schetsboek_D.Verrijk_-_Blaasveld_-_20318346_-_RCE.jpg/960px-Kerk%2C_reproductie_uit_schetsboek_D.Verrijk_-_Blaasveld_-_20318346_-_RCE.jpg`,
     width: 960,
@@ -64,15 +74,14 @@ export const EVENT_ILLUSTRATIONS: Readonly<Record<string, EventIllustration>> = 
     sourceUrl: `${COMMONS_FILE}Willebroek_Mechelsesteenweg_129_-_264068_-_onroerenderfgoed.jpg`,
   }),
   'castle-demolished': picture({
-    src: `${COMMONS}/6/64/Kasteel_van_Blaasveld.jpg`,
-    width: 999,
-    height: 538,
+    src: CASTLE_IN_COLOUR,
+    width: 631,
+    height: 316,
     alt: 'Gravure van het omgrachte kasteel van Blaasveld met toren, slotbrug en poortgebouw',
-    caption: 'Wat verdween: het kasteel op de gravure van Jacobus Harrewijns uit 1687',
-    credit: 'Jacobus Harrewijns',
-    license: 'Publiek domein',
-    sourceUrl: `${COMMONS_FILE}Kasteel_van_Blaasveld.jpg`,
+    caption: 'Wat verdween: het kasteel op een met de hand ingekleurde versie van de gravure van Jacobus Harrewijns uit 1687',
+    credit: 'Jacobus Harrewijns, ingekleurd; uit de brochure "900 jaar Blaasveld" (Gemeente Willebroek, 2025)',
   }),
+  'chiro': { kind: 'drawn', emblem: 'chiro' },
   'chestnut-protected': picture({
     src: `${COMMONS}/thumb/c/c2/Willebroek_Broekstraat_Indrukwekkende_tamme_kastanje_in_het_voormalige_kasteeldomein_Blaasveld_-_229165_-_onroerenderfgoed.jpg/960px-Willebroek_Broekstraat_Indrukwekkende_tamme_kastanje_in_het_voormalige_kasteeldomein_Blaasveld_-_229165_-_onroerenderfgoed.jpg`,
     width: 960,

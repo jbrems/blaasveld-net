@@ -1,4 +1,4 @@
-import { rangeContains, type EraId, type Slug, type YearRange } from '@/domains/shared/domain'
+import { rangeContains, type Slug, type YearRange } from '@/domains/shared/domain'
 import type { MapImagery } from './map-imagery'
 
 export type MapKind = 'reconstruction' | 'survey' | 'present'
@@ -15,7 +15,6 @@ export interface HistoricalMap {
   readonly referenceYear: number
   readonly surveyed?: YearRange
   readonly coverage: YearRange
-  readonly eraId: EraId
   readonly description: string
   readonly lookFor: readonly string[]
   readonly imagery: MapImagery

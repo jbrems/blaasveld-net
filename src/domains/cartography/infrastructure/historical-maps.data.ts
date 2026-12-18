@@ -15,7 +15,6 @@ export const HISTORICAL_MAPS: readonly HistoricalMap[] = [
     title: 'Het oerlandschap',
     referenceYear: -800,
     coverage: { from: circaYear(-6000), until: yearOf(449) },
-    eraId: 'origins',
     description: 'Een reconstructie van de streek in de prehistorie en de Romeinse tijd, getekend voor deze site. De Rupel was een brede getijdenrivier met slikken en schorren, het Broek een veenmoeras. Mensen woonden op de zandruggen erboven.',
     lookFor: [
       'De zandrug waarop later de kerk en de dries zouden komen',
@@ -32,7 +31,6 @@ export const HISTORICAL_MAPS: readonly HistoricalMap[] = [
     title: 'De vroege middeleeuwen',
     referenceYear: 750,
     coverage: { from: yearOf(450), until: yearOf(1124) },
-    eraId: 'origins',
     description: 'Een reconstructie van de eeuwen vóór de eerste vermelding, getekend voor deze site. De zee had zich teruggetrokken en op de duinen ontstonden de eerste gehuchten.',
     lookFor: [
       'Het gehucht op de Krekelenberg',
@@ -49,7 +47,6 @@ export const HISTORICAL_MAPS: readonly HistoricalMap[] = [
     title: 'De heerlijkheid Blaersvelt',
     referenceYear: 1400,
     coverage: { from: yearOf(1125), until: yearOf(1711) },
-    eraId: 'lordship',
     description: 'Een reconstructie van het dorp in de tijd van de heren en baronnen, vóór de eerste gedetailleerde kaarten, getekend voor deze site. Kasteel, kerk en wegen liggen waar latere kaarten ze tonen; de rest is een benadering.',
     lookFor: [
       'Het omgrachte kasteel ten oosten van de kerk',
@@ -68,7 +65,6 @@ export const HISTORICAL_MAPS: readonly HistoricalMap[] = [
     referenceYear: 1712,
     surveyed: { from: yearOf(1712), until: yearOf(1712) },
     coverage: { from: yearOf(1712), until: yearOf(1770) },
-    eraId: 'barony',
     description: 'Deze kaart van de Zuidelijke Nederlanden werd in Brussel uitgegeven door Eugène Henri Fricx en getekend voor legers op mars. Ze toont wegen, dorpen en rivieren, geen afzonderlijke huizen.',
     lookFor: [
       'De weg van Mechelen naar de Rupel die door het dorp loopt',
@@ -85,7 +81,6 @@ export const HISTORICAL_MAPS: readonly HistoricalMap[] = [
     referenceYear: 1777,
     surveyed: { from: yearOf(1771), until: yearOf(1778) },
     coverage: { from: yearOf(1771), until: yearOf(1845) },
-    eraId: 'barony',
     description: 'Graaf de Ferraris liet de Oostenrijkse Nederlanden opmeten voor de keizerin. Zijn met de hand ingekleurde bladen zijn verbluffend gedetailleerd: elk veld, elke haag, dreef en vijver.',
     lookFor: [
       'Het omgrachte kasteel van de baronnen, ten oosten van de kerk',
@@ -103,7 +98,6 @@ export const HISTORICAL_MAPS: readonly HistoricalMap[] = [
     referenceYear: 1850,
     surveyed: { from: yearOf(1846), until: yearOf(1854) },
     coverage: { from: yearOf(1846), until: yearOf(1859) },
-    eraId: 'village-life',
     description: 'Philippe Vandermaelen leidde in Brussel een privé geografisch instituut. Zijn topografische kaart toont het jonge België, met zijn nieuwe wegen en kanalen.',
     lookFor: [
       'Kasteel Bel-Air aan de Mechelsesteenweg, gebouwd in 1810',
@@ -120,7 +114,6 @@ export const HISTORICAL_MAPS: readonly HistoricalMap[] = [
     referenceYear: 1865,
     surveyed: { from: yearOf(1842), until: yearOf(1879) },
     coverage: { from: yearOf(1860), until: yearOf(1945) },
-    eraId: 'village-life',
     description: 'Philippe-Christian Popp gaf voor elke Belgische gemeente kadasterplannen uit, met elk perceel genummerd. Eigenaars konden er precies op nakijken wat ze bezaten.',
     lookFor: [
       'Afzonderlijke percelen en hoeves langs de Dorpsstraat',
@@ -136,7 +129,6 @@ export const HISTORICAL_MAPS: readonly HistoricalMap[] = [
     title: 'Blaasveld vandaag',
     referenceYear: 2025,
     coverage: { from: yearOf(1946) },
-    eraId: 'modern',
     description: 'Het dorp zoals vrijwilligers van OpenStreetMap het in kaart brengen. Vergelijk met de oudere kaarten: veel wegen volgen nog dezelfde lijnen als eeuwen geleden.',
     lookFor: [
       'Het Broek, nu een natuurgebied vol vijvers',
