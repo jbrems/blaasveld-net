@@ -33,6 +33,14 @@ export const EVENT_ILLUSTRATIONS: Readonly<Record<string, EventIllustration>> = 
     license: 'CC BY-SA 4.0',
     sourceUrl: `${COMMONS_FILE}Kerk,_reproductie_uit_schetsboek_D.Verrijk_-_Blaasveld_-_20318346_-_RCE.jpg`,
   }),
+  'storm-2024': picture({
+    src: '/images/onweer-broek.jpg',
+    width: 1268,
+    height: 951,
+    alt: 'Een grote boom ligt geveld en gespleten over een wandelpad in het Broek, tussen wegwijzers en een infobord',
+    caption: 'Een omgewaaide boom versperde het pad in het Broek na het noodweer van 9 juli 2024',
+    credit: 'Eigen foto, juli 2024',
+  }),
   'harrewijns': picture({
     src: `${COMMONS}/6/64/Kasteel_van_Blaasveld.jpg`,
     width: 999,
@@ -62,6 +70,16 @@ export const EVENT_ILLUSTRATIONS: Readonly<Record<string, EventIllustration>> = 
     credit: 'Funkyxian',
     license: 'CC BY-SA 4.0',
     sourceUrl: `${COMMONS_FILE}Kasteel_Bel_Air,_Blaasveld.jpg`,
+  }),
+  'new-uses': picture({
+    src: `${COMMONS}/thumb/3/3b/Willebroek_Mechelsesteenweg_120-118_-_264067_-_onroerenderfgoed.jpg/960px-Willebroek_Mechelsesteenweg_120-118_-_264067_-_onroerenderfgoed.jpg`,
+    width: 960,
+    height: 610,
+    alt: 'Zwart-witfoto van de pastorie en het oude gemeentehuis naast elkaar aan de Mechelsesteenweg, twee bakstenen gebouwen met een puntgevel',
+    caption: 'De pastorie (links) en het oude gemeentehuis (rechts) aan de Mechelsesteenweg in 1993, allebei uit 1922',
+    credit: 'Onroerend Erfgoed, Vlaamse Gemeenschap',
+    license: 'CC BY 4.0',
+    sourceUrl: `${COMMONS_FILE}Willebroek_Mechelsesteenweg_120-118_-_264067_-_onroerenderfgoed.jpg`,
   }),
   'church-consecrated': picture({
     src: `${COMMONS}/thumb/3/3b/Willebroek_Mechelsesteenweg_129_-_264068_-_onroerenderfgoed.jpg/960px-Willebroek_Mechelsesteenweg_129_-_264068_-_onroerenderfgoed.jpg`,

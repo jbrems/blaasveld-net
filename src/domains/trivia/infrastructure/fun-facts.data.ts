@@ -5,6 +5,8 @@ import {
   HET_VERHAAL as D1,
   KENT_U_ZE_NOG as D2,
   OORLOG_EN_RAMPSPOED as D4,
+  STAATSBLAD_POSTCODES_1969,
+  WIKIPEDIA_POSTNUMMERS,
 } from '@/domains/shared/infrastructure/sources.data'
 import type { FactCategory, FunFact } from '../domain'
 
@@ -39,6 +41,9 @@ export const FUN_FACTS: readonly FunFact[] = [
   fact('msiks', 'names',
     'Een volleybalclub met een Latijnse naam',
     'Volleybalclub M.Siks haalde zijn naam uit "Mens Sana in Corpore Sano": een gezonde geest in een gezond lichaam.', [D3]),
+  fact('postcode', 'numbers',
+    'Blaasveld had een eigen postnummer: 2662',
+    'Toen de Post in 1969 postnummers invoerde, kreeg Blaasveld 2662. Het hield dat nummer ook na de fusie van 1977, tot de hervorming van 1 oktober 1990 het dorp onder 2830 bracht, samen met de rest van Willebroek.', [STAATSBLAD_POSTCODES_1969, WIKIPEDIA_POSTNUMMERS]),
   fact('census-1686', 'numbers',
     'Drie herbergen per winkel',
     'In 1686 telde Blaasveld 18 hutten, 1 brouwerij, 6 herbergen, 2 winkels en 1 kasteel.', [D1]),
