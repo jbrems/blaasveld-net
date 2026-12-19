@@ -12,7 +12,13 @@ export type Village = {
   labelOffset: readonly [number, number]
 }
 
-export const BOUNDS = { south: 50.990, west: 4.062, north: 51.100, east: 4.522 }
+export type Bounds = { south: number, west: number, north: number, east: number }
+
+// The whole road, from Mechelen to Dendermonde.
+export const BOUNDS: Bounds = { south: 50.990, west: 4.062, north: 51.100, east: 4.522 }
+
+// Only the stretch named on the Ferraris map, from Mechelen to the bridge at Willebroek.
+export const FERRARIS_BOUNDS: Bounds = { south: 51.006, west: 4.334, north: 51.086, east: 4.508 }
 
 export const RIVERS: readonly { width: number, points: readonly LatLng[] }[] = [
   { width: 10, points: [[51.012, 4.080], [51.026, 4.092], [51.036, 4.104], [51.040, 4.130], [51.042, 4.160], [51.048, 4.185], [51.058, 4.205], [51.072, 4.222], [51.086, 4.240], [51.100, 4.252]] },
