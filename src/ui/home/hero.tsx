@@ -13,8 +13,8 @@ export function Hero() {
         <h1 className="mt-4 max-w-3xl text-5xl leading-[1.05] font-semibold sm:text-7xl">{COPY.home.title}</h1>
         <p className="mt-6 max-w-2xl text-lg text-ink-soft">{COPY.home.lead}</p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <Link href="/kaarten" className="rounded-full bg-gold px-6 py-3 font-semibold text-parchment hover:bg-ink">{COPY.home.exploreMaps}</Link>
-          <Link href="/tijdlijn" className="rounded-full border border-ink/30 px-6 py-3 font-semibold hover:border-brick hover:text-brick">{COPY.home.followTimeline}</Link>
+          <Link href="/tijdlijn" className="rounded-full bg-gold px-6 py-3 font-semibold text-parchment hover:bg-ink">{COPY.home.followTimeline}</Link>
+          <Link href="/kaarten" className="rounded-full border border-ink/30 px-6 py-3 font-semibold hover:border-brick hover:text-brick">{COPY.home.exploreMaps}</Link>
         </div>
       </div>
     </section>
