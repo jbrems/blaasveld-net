@@ -132,3 +132,21 @@ export const MUSEUM_DE_CUYPER: Source = {
   short: 'Museum Herman De Cuyper',
   url: 'https://whichmuseum.com/museum/museum-herman-de-cuyper-blaasveld-2033',
 }
+
+export const STAATSBLAD_POSTCODES_1969: Source = {
+  label: 'Belgisch Staatsblad, 5 september 1969, p. 8309: lijst van de postnummers (pp. 8309–8316)',
+  short: 'Belgisch Staatsblad, 1969',
+  url: 'https://www.ejustice.just.fgov.be/mopdf/1969/09/05_1.pdf#page=49',
+}
+
+export const WIKIPEDIA_POSTNUMMERS: Source = {
+  label: 'Wikipedia: Postnummers in België',
+  short: 'Wikipedia',
+  url: 'https://nl.wikipedia.org/wiki/Postnummers_in_Belgi%C3%AB',
+}
+
+export const NOODWEER_RTV: Source = {
+  label: 'RTV, "Crisiscel brengt schade in Willebroek in kaart: Fonteinstraat hard getroffen" (11 juli 2024)',
+  short: 'RTV, 2024',
+  url: 'https://www.rtv.be/actualiteit-en-nieuws/crisiscel-brengt-schade-willebroek-kaart-fonteinstraat-hard-getroffen',
+}
