@@ -5,6 +5,8 @@ const COMMONS_FILE = 'https://commons.wikimedia.org/wiki/File:'
 // A hand-coloured copy of the Harrewijns engraving, as printed in the brochure "900 jaar Blaasveld".
 const CASTLE_IN_COLOUR = '/images/kasteel-van-blaasveld-ingekleurd.png'
 
+const BLAASVELD_MIJN_DORP = 'Uit het boek "Blaasveld mijn dorp" van Freddie Moeremans'
+
 const picture = (value: Picture): EventIllustration => ({ kind: 'picture', picture: value })
 
 /**
@@ -80,6 +82,32 @@ export const EVENT_ILLUSTRATIONS: Readonly<Record<string, EventIllustration>> = 
     credit: 'Onroerend Erfgoed, Vlaamse Gemeenschap',
     license: 'CC BY 4.0',
     sourceUrl: `${COMMONS_FILE}Willebroek_Mechelsesteenweg_120-118_-_264067_-_onroerenderfgoed.jpg`,
+  }),
+  'windmill': picture({
+    src: '/images/windmolen.jpg',
+    width: 653,
+    height: 951,
+    focus: 'center 40%',
+    alt: 'Zwart-witfoto van een houten standaardmolen met vier wieken op een bok van balken',
+    caption: 'De standaardmolen van Blaasveld',
+    credit: BLAASVELD_MIJN_DORP,
+  }),
+  'new-bell': picture({
+    src: '/images/nieuwe-klok.jpg',
+    width: 657,
+    height: 951,
+    focus: 'center 75%',
+    alt: 'Zwart-witfoto van een grote klok met bloemen versierd in de kerk, met een priester in koorkleed en enkele misdienaars ernaast',
+    caption: 'De nieuwe klok Amandus in de kerk, klaar om ingezegend te worden in 1950',
+    credit: BLAASVELD_MIJN_DORP,
+  }),
+  'lustige-bolders': picture({
+    src: '/images/lustige-bolders-1966.jpg',
+    width: 801,
+    height: 577,
+    alt: 'Zwart-witte groepsfoto van een dertigtal mannen en vrouwen in drie rijen in een tuin, de mannen achteraan met een bolhoed op',
+    caption: 'De laatste bolders, met hun bolhoeden, bij het 75-jarig bestaan van de vereniging in 1966',
+    credit: 'Uit de brochure "900 jaar Blaasveld", deel 3 (Gemeente Willebroek, 2025)',
   }),
   'church-consecrated': picture({
     src: `${COMMONS}/thumb/3/3b/Willebroek_Mechelsesteenweg_129_-_264068_-_onroerenderfgoed.jpg/960px-Willebroek_Mechelsesteenweg_129_-_264068_-_onroerenderfgoed.jpg`,
