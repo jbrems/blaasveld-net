@@ -99,7 +99,7 @@ export const HISTORICAL_EVENTS: readonly HistoricalEvent[] = [
     'De Spaanse koning verheft de heerlijkheid tot baronie.', [D1]),
   event('windmill', yearOf(1656), ['economy'],
     'Een windmolen op de heide',
-    'Op de heide bij de galg verrijst een windmolen. De familie Van Breedam zou er generaties lang molenaar zijn, en graan van het domein werd tot jenever gestookt.', [D1]),
+    'Op de heide bij de galg verrijst een windmolen. De molenaar had recht op de wind, dus huizen moesten enkele meters van de molen wegblijven. Het Elleboogstraatje, vlak voor de plek waar de molen stond, is daar nog een spoor van. De familie Van Breedam zou er generaties lang molenaar zijn, en graan van het domein werd tot jenever gestookt.', [D1]),
   event('census-1686', yearOf(1686), ['society'],
     'Achttien hutten en zes herbergen',
     'Een telling vermeldt 18 hutten, 1 brouwerij, 6 herbergen, 2 winkels en 1 kasteel.', [D1]),
