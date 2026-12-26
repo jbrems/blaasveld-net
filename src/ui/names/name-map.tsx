@@ -4,9 +4,9 @@ import dynamic from 'next/dynamic'
 import { COPY } from '@/ui/copy'
 
 /**
- * Leaflet needs the browser, so the place map is only loaded on the client.
+ * Leaflet needs the browser, so the names map is only loaded on the client.
  */
-export const PlaceMap = dynamic(() => import('./place-canvas').then(module => module.PlaceCanvas), {
+export const NameMap = dynamic(() => import('./name-canvas').then(module => module.NameCanvas), {
   ssr: false,
   loading: MapPlaceholder,
 })

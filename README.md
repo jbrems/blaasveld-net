@@ -23,10 +23,10 @@ Prettier is deliberately not used. Formatting is enforced by `eslint-config-jbre
 | --- | --- |
 | `/` | Home |
 | `/tijdlijn` | Timeline, one chronological line, with a coat of arms or an old picture (from Wikimedia Commons) where that tells an event better, and otherwise a mini map wherever the place is known |
-| `/kaarten`, `/kaarten/[kaart]` | Map explorer: three reconstructions, four historical surveys and today's map |
+| `/kaarten`, `/kaarten/[kaart]` | Oude kaarten, the map explorer: three reconstructions, four historical surveys and today's map |
 | `/verhalen`, `/verhalen/[verhaal]` | Stories |
 | `/weetjes` | Fun facts |
-| `/straatnamen` | Street names: a map of Groot Blaasveld with the explained streets in gold. Picking one shows where its name comes from; `?straat=<id>` opens on a street |
+| `/kaart` | Kaart: one map of Groot Blaasveld with the explained streets in gold and the notable places, buildings, monuments and sports grounds as dots. Picking one shows its story and where its name comes from; `?straat=<id>` or `?plek=<id>` opens on a street or place. `/straatnamen` and `/plaatsnamen` redirect here |
 | `/wie-is-wie`, `/wie-is-wie/[persoon]` | The people after whom streets are named, each with their story, their streets and every page that mentions them. Their names link to these pages throughout the site |
 | `/quiz` | Quiz landing page |
 | `/quiz/straten` | Street quiz: find each street of Blaasveld or Groot Blaasveld on an unlabelled map. A tap only selects a street; the answer counts once it is confirmed, so panning and zooming never answer by accident. On a phone the game fills the screen |

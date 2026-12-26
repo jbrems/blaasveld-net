@@ -1,6 +1,6 @@
 import type { MentionTarget } from '@/domains/people/domain'
 import type { NameOrigin, NamedPlace } from '@/domains/places/domain'
-import { ArrowLink } from '@/ui/common/arrow-link'
+import { ArrowButton } from '@/ui/common/arrow-button'
 import { SourceLinks } from '@/ui/common/source-links'
 import { COPY } from '@/ui/copy'
 import { fill } from '@/ui/format'
@@ -12,12 +12,14 @@ interface PlacePanelProps {
   streets: readonly StreetLink[]
   targets: readonly MentionTarget[]
   onBack: () => void
+  /** Shows a street named after the place on the same map. */
+  onSelectStreet: (streetId: string) => void
 }
 
 /**
  * The story of one place and where its name comes from.
  */
-export function PlacePanel({ place, streets, targets, onBack }: PlacePanelProps) {
+export function PlacePanel({ place, streets, targets, onBack, onSelectStreet }: PlacePanelProps) {
   const namesakeStreets = streets.filter(street => place.streetIds.includes(street.streetId))
   return (
     <article key={place.id} className="animate-quiz-enter">
@@ -34,14 +36,14 @@ export function PlacePanel({ place, streets, targets, onBack }: PlacePanelProps)
           <p key={paragraph.slice(0, 32)}><MentionText text={paragraph} targets={targets} /></p>
         ))}
       </div>
-      <NameOriginNote origin={place.nameOrigin} />
+      {place.nameOrigin && <NameOriginNote origin={place.nameOrigin} />}
       {place.approximatePosition && <p className="mt-3 text-xs text-ink-soft">{COPY.places.approximate}</p>}
       <SourceLinks sources={place.sources} className="mt-3" />
       {namesakeStreets.length > 0 && (
         <ul className="mt-5 space-y-1">
           {namesakeStreets.map(street => (
             <li key={street.streetId}>
-              <ArrowLink href={`/straatnamen?straat=${street.streetId}`}>{fill(COPY.places.aboutStreet, { name: street.name })}</ArrowLink>
+              <ArrowButton onClick={() => onSelectStreet(street.streetId)}>{fill(COPY.places.aboutStreet, { name: street.name })}</ArrowButton>
             </li>
           ))}
         </ul>

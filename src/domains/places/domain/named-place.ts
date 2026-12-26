@@ -3,9 +3,9 @@ import type { Coordinates, Source } from '@/domains/shared/domain'
 /**
  * What kind of spot a place is.
  */
-export type PlaceKind = 'estate' | 'wetland' | 'upland'
+export type PlaceKind = 'building' | 'monument' | 'trade' | 'estate' | 'wetland' | 'upland' | 'sport'
 
-export const PLACE_KINDS: readonly PlaceKind[] = ['estate', 'wetland', 'upland']
+export const PLACE_KINDS: readonly PlaceKind[] = ['building', 'monument', 'trade', 'estate', 'wetland', 'upland', 'sport']
 
 /**
  * How sure the sources are about where a name comes from.
@@ -21,7 +21,7 @@ export interface NameOrigin {
 }
 
 /**
- * A notable place in Blaasveld, or one with a curious name, and its story.
+ * A notable place or building in Blaasveld, or one with a curious name, and its story.
  */
 export interface NamedPlace {
   readonly id: string
@@ -30,7 +30,8 @@ export interface NamedPlace {
   readonly position: Coordinates
   /** Whether the position is only roughly known. */
   readonly approximatePosition: boolean
-  readonly nameOrigin: NameOrigin
+  /** Where the name comes from; left out when there is nothing to tell, as for a town hall. */
+  readonly nameOrigin?: NameOrigin
   readonly story: readonly string[]
   /** The oldest trace of the place in the sources, e.g. an old map. */
   readonly oldestTrace?: string

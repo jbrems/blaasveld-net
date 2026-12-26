@@ -6,7 +6,12 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   typedRoutes: true,
   // The timeline used to be split into six eras, each on its own page; old links land on the single timeline.
-  redirects: async () => [{ source: '/tijdlijn/:tijdperk', destination: '/tijdlijn', permanent: true }],
+  // Street names and place names used to have a page each; both now share one map. The query (?straat=, ?plek=) is kept.
+  redirects: async () => [
+    { source: '/tijdlijn/:tijdperk', destination: '/tijdlijn', permanent: true },
+    { source: '/straatnamen', destination: '/kaart', permanent: true },
+    { source: '/plaatsnamen', destination: '/kaart', permanent: true },
+  ],
   images: {
     formats: ['image/avif', 'image/webp'],
     // Old engravings and photos on the timeline are shown straight from Wikimedia Commons, with their credits.

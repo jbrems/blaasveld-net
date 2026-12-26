@@ -164,7 +164,7 @@ export function StreetQuiz({ streetMaps }: { streetMaps: Record<StreetQuizArea, 
             streetMap={streetMap}
             highlights={highlightsFor(state, reviewedId)}
             view={view}
-            onPick={selected => dispatch({ type: 'select', street: selected })}
+            onPick={state.phase === 'asking' ? selected => dispatch({ type: 'select', street: selected }) : undefined}
           />
           {answer?.correct && <Celebration key={state.answers.length} points={answer.points} />}
         </div>

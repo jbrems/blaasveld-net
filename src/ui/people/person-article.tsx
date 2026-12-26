@@ -80,7 +80,7 @@ function PersonStreets({ streets }: { streets: readonly StreetName[] }) {
         {streets.map(street => (
           <li key={street.streetId} className="flex flex-wrap items-baseline justify-between gap-x-4">
             <span className="font-serif text-lg font-semibold">{street.name}</span>
-            <ArrowLink href={`/straatnamen?straat=${street.streetId}`}>{COPY.people.showOnMap}</ArrowLink>
+            <ArrowLink href={`/kaart?straat=${street.streetId}`}>{COPY.people.showOnMap}</ArrowLink>
           </li>
         ))}
       </ul>

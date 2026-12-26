@@ -1,24 +1,29 @@
 import type { MentionTarget } from '@/domains/people/domain'
 import type { StreetName } from '@/domains/street-names/domain'
+import { ArrowButton } from '@/ui/common/arrow-button'
 import { ArrowLink } from '@/ui/common/arrow-link'
 import { SourceLinks } from '@/ui/common/source-links'
 import { COPY } from '@/ui/copy'
 import { fill } from '@/ui/format'
 import { MentionText } from '@/ui/people/mention-text'
-import type { PersonLink } from './street-names.types'
+import type { PersonLink, PlaceLink } from './street-names.types'
 
 interface StreetNamePanelProps {
   streetName: StreetName
   people: readonly PersonLink[]
+  places: readonly PlaceLink[]
   targets: readonly MentionTarget[]
   onBack: () => void
+  /** Shows a place the street is named after on the same map. */
+  onSelectPlace: (placeId: string) => void
 }
 
 /**
  * The story behind one street name, with links to the people it is named after.
  */
-export function StreetNamePanel({ streetName, people, targets, onBack }: StreetNamePanelProps) {
+export function StreetNamePanel({ streetName, people, places, targets, onBack, onSelectPlace }: StreetNamePanelProps) {
   const namesakes = people.filter(person => streetName.personIds.includes(person.id))
+  const namesakePlaces = places.filter(place => place.streetIds.includes(streetName.streetId))
   return (
     <article key={streetName.streetId} className="animate-quiz-enter">
       <button type="button" onClick={onBack} className="text-sm font-semibold text-brick hover:underline">
@@ -36,6 +41,15 @@ export function StreetNamePanel({ streetName, people, targets, onBack }: StreetN
         ))}
       </div>
       <SourceLinks sources={streetName.sources} className="mt-3" />
+      {namesakePlaces.length > 0 && (
+        <ul className="mt-5 space-y-1">
+          {namesakePlaces.map(place => (
+            <li key={place.id}>
+              <ArrowButton onClick={() => onSelectPlace(place.id)}>{fill(COPY.streetNames.aboutPlace, { name: place.name })}</ArrowButton>
+            </li>
+          ))}
+        </ul>
+      )}
       {namesakes.length > 0 && (
         <ul className="mt-5 space-y-1">
           {namesakes.map(person => (
