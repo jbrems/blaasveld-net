@@ -15,9 +15,7 @@ interface PlaceIndexProps {
 export function PlaceIndex({ places, onSelect, onHover }: PlaceIndexProps) {
   return (
     <div>
-      <h2 className="text-2xl font-semibold">{COPY.places.chooseTitle}</h2>
-      <p className="mt-1 text-sm text-ink-soft">{COPY.places.chooseHint}</p>
-      <p className="mt-1 text-xs text-ink-soft">{fill(COPY.places.count, { count: places.length })}</p>
+      <p className="text-xs text-ink-soft">{fill(COPY.places.count, { count: places.length })}</p>
       {PLACE_KINDS.map(kind => (
         <KindGroup key={kind} kind={kind} places={places.filter(place => place.kind === kind)} onSelect={onSelect} onHover={onHover} />
       ))}
@@ -42,7 +40,7 @@ function KindGroup({ kind, places, onSelect, onHover }: PlaceIndexProps & { kind
               className="flex w-full items-baseline justify-between gap-3 rounded-md px-2 py-1 text-left hover:bg-ink/5 hover:text-brick"
             >
               {place.name}
-              {place.nameOrigin.certainty === 'uncertain' && (
+              {place.nameOrigin?.certainty === 'uncertain' && (
                 <span className="shrink-0 text-xs text-ink-soft italic">{COPY.places.uncertainBadge}</span>
               )}
             </button>

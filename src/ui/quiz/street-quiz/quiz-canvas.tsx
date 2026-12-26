@@ -2,7 +2,7 @@
 
 import 'leaflet/dist/leaflet.css'
 import L from 'leaflet'
-import { useEffect, useEffectEvent } from 'react'
+import { useEffect, useEffectEvent, useState } from 'react'
 import type { Street, StreetMap } from '@/domains/quiz/domain'
 import { COPY } from '@/ui/copy'
 import { findNearestStreet } from './hit-test'
@@ -31,12 +31,15 @@ export interface QuizCanvasProps {
   view?: ViewRequest
   /** The streets a tap can pick. All streets when left out. */
   pickableIds?: ReadonlySet<string>
-  /** Called with the street nearest to a tap, or without one when the tap was far from every street. */
+  /** Called with the street nearest to a tap, or without one when the tap was far from every street. Left out, nothing can be picked or hovered. */
   onPick?: (street: Street | undefined) => void
   label?: string
 }
 
 const tolerance = () => window.matchMedia('(pointer: coarse)').matches ? TOUCH_TOLERANCE : MOUSE_TOLERANCE
+
+/** Only a real mouse hovers: on touch screens a tap would leave a street stuck in the hover colour. */
+const canHover = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -46,11 +49,25 @@ const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: r
 export function QuizCanvas({ streetMap, highlights, view, pickableIds, onPick, label = COPY.quiz.streets.mapLabel }: QuizCanvasProps) {
   const { quizMap, containerRef } = useQuizMap(streetMap)
 
+  /** The street under the mouse. */
+  const [pointed, setPointed] = useState<string>()
+  const streetAt = (map: L.Map, point: L.Point, within: number) => {
+    const streets = pickableIds ? streetMap.streets.filter(street => pickableIds.has(street.id)) : streetMap.streets
+    return findNearestStreet(map, streets, point, within)
+  }
   const pick = useEffectEvent((point: L.Point) => {
     if (quizMap && onPick) {
-      const streets = pickableIds ? streetMap.streets.filter(street => pickableIds.has(street.id)) : streetMap.streets
-      onPick(findNearestStreet(quizMap.map, streets, point, tolerance()))
+      onPick(streetAt(quizMap.map, point, tolerance()))
     }
+  })
+  // Like on the name map, the street a click would pick lights up and gets a pointer.
+  const hover = useEffectEvent((point: L.Point | undefined) => {
+    if (!quizMap) {
+      return
+    }
+    const id = point && onPick && canHover() ? streetAt(quizMap.map, point, MOUSE_TOLERANCE)?.id : undefined
+    quizMap.map.getContainer().style.cursor = id ? 'pointer' : ''
+    setPointed(id)
   })
 
   useEffect(() => {
@@ -72,13 +89,23 @@ export function QuizCanvas({ streetMap, highlights, view, pickableIds, onPick, l
         pick(event.containerPoint)
       }
     }
+    const onMouseMove = (event: L.LeafletMouseEvent) => {
+      if (!moving) {
+        hover(event.containerPoint)
+      }
+    }
+    const onMouseOut = () => hover(undefined)
     map.on('movestart zoomstart', onMoveStart)
     map.on('moveend zoomend', onMoveEnd)
     map.on('click', onClick)
+    map.on('mousemove', onMouseMove)
+    map.on('mouseout', onMouseOut)
     return () => {
       map.off('movestart zoomstart', onMoveStart)
       map.off('moveend zoomend', onMoveEnd)
       map.off('click', onClick)
+      map.off('mousemove', onMouseMove)
+      map.off('mouseout', onMouseOut)
     }
   }, [quizMap])
 
@@ -93,18 +120,24 @@ export function QuizCanvas({ streetMap, highlights, view, pickableIds, onPick, l
     return () => observer.disconnect()
   }, [quizMap])
 
+  // Once nothing can be picked, as after an answer, nothing lights up either.
+  const pointedId = onPick ? pointed : undefined
   useEffect(() => {
     if (!quizMap) {
       return
     }
+    if (!pointedId) {
+      quizMap.map.getContainer().style.cursor = ''
+    }
     for (const street of streetMap.streets) {
       const layer = quizMap.streets.get(street.id)
-      const highlight = highlights.get(street.id)
+      // A street that is already marked keeps its own colour under the mouse.
+      const highlight = highlights.get(street.id) ?? (street.id === pointedId ? 'hovered' : undefined)
       if (!layer) {
         continue
       }
       // A highlighted street is shown whole, also where it runs on beyond the boundary.
-      const whole = highlight && highlight !== 'named' && street.outline
+      const whole = highlight && highlight !== 'named' && highlight !== 'hovered' && street.outline
       layer.setLatLngs((whole ? street.outline : street.lines) as unknown as L.LatLngExpression[][])
       layer.setStyle(streetStyle(highlight))
       if (highlight) {
@@ -117,7 +150,7 @@ export function QuizCanvas({ streetMap, highlights, view, pickableIds, onPick, l
         quizMap.streets.get(id)?.bringToFront()
       }
     }
-  }, [quizMap, streetMap, highlights])
+  }, [quizMap, streetMap, highlights, pointedId])
 
   useEffect(() => {
     if (!quizMap || !view) {

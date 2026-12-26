@@ -2,9 +2,9 @@ import type L from 'leaflet'
 
 /**
  * The highlight a street can have on the map.
- * `named` marks the streets whose name is explained, `focused` the one whose story is shown.
+ * `named` marks the streets whose name is explained, `hovered` the one under the mouse, `focused` the one whose story is shown.
  */
-export type StreetHighlight = 'selected' | 'correct' | 'wrong' | 'named' | 'focused'
+export type StreetHighlight = 'selected' | 'correct' | 'wrong' | 'named' | 'hovered' | 'focused'
 
 const PAPER = '#f1e6cc'
 const NIGHT = '#1b1510'
@@ -33,6 +33,7 @@ const STREET_STYLES: Record<StreetHighlight | 'plain', L.PolylineOptions> = {
   correct: { color: '#3f7a37', weight: 8, opacity: 1 },
   wrong: { color: '#b23a1f', weight: 8, opacity: 1 },
   named: { color: '#c99a3a', weight: 4.5, opacity: 0.95 },
+  hovered: { color: '#d9774f', weight: 7, opacity: 1 },
   focused: { color: '#b8461f', weight: 9, opacity: 1 },
 }
 

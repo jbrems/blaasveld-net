@@ -1,5 +1,5 @@
 /**
- * What the place panel needs to link to a street on the street names map.
+ * What the place panel needs to show a street named after the place.
  */
 export type StreetLink = {
   readonly streetId: string

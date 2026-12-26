@@ -15,9 +15,7 @@ interface StreetNameIndexProps {
 export function StreetNameIndex({ streetNames, onSelect, onHover }: StreetNameIndexProps) {
   return (
     <div>
-      <h2 className="text-2xl font-semibold">{COPY.streetNames.chooseTitle}</h2>
-      <p className="mt-1 text-sm text-ink-soft">{COPY.streetNames.chooseHint}</p>
-      <p className="mt-1 text-xs text-ink-soft">{fill(COPY.streetNames.count, { count: streetNames.length })}</p>
+      <p className="text-xs text-ink-soft">{fill(COPY.streetNames.count, { count: streetNames.length })}</p>
       {STREET_NAME_ORIGINS.map(origin => (
         <OriginGroup key={origin} origin={origin} streetNames={streetNames.filter(name => name.origin === origin)} onSelect={onSelect} onHover={onHover} />
       ))}

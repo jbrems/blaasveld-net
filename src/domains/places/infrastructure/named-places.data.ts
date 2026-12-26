@@ -3,14 +3,71 @@ import { placeById } from '@/domains/shared/infrastructure/gazetteer.data'
 import type { Source } from '@/domains/shared/domain'
 import {
   heritageObject,
+  BEL_AIR_VRT,
   HET_LEVEN_ZOALS_HET_WAS as D3,
   HET_VERHAAL as D1,
   KENT_U_ZE_NOG as D2,
+  MUSEUM_DE_CUYPER,
   NATUUR_EN_BOS_BROEK,
+  OORLOG_EN_RAMPSPOED as D4,
   WIKIPEDIA_BLAASVELD,
   WIKIPEDIA_HAZEWINKEL,
 } from '@/domains/shared/infrastructure/sources.data'
 import type { NameCertainty, NamedPlace, PlaceKind } from '../domain'
+
+const RESTORATION_2025: Source = {
+  label: 'Radio Reflex, "Restauratie van Broekventje en Heilig Hartbeeld in Blaasveld gestart" (13 augustus 2025)',
+  short: 'Radio Reflex, 2025',
+  url: 'https://www.radioreflex.be/2025/08/13/restauratie-van-broekventje-en-heilig-hartbeeld-in-blaasveld-gestart/',
+}
+
+const STATUE_BROEKVENTJE: Source = {
+  label: 'Standbeelden.be, "Broekventje"',
+  short: 'Standbeelden.be',
+  url: 'https://standbeelden.be/standbeeld/664',
+}
+
+const SINT_JORIS: Source = {
+  label: 'Blaasveld.be, "Sint-Jorisschool"',
+  short: 'Blaasveld.be',
+  url: 'https://www.blaasveld.be/sint-jorisschool/',
+}
+
+const WIKIPEDIA_FC_BLAASVELD: Source = {
+  label: 'Wikipedia, "FC Blaasveld"',
+  short: 'Wikipedia',
+  url: 'https://nl.wikipedia.org/wiki/FC_Blaasveld',
+}
+
+const RFC_BLAASVELD: Source = {
+  label: 'RFC Blaasveld, de website van de club',
+  short: 'RFC Blaasveld',
+  url: 'https://www.rfcblaasveld.be/',
+}
+
+const WIKIPEDIA_VREDESBRUG: Source = {
+  label: 'Wikipedia, "Vredesbrug (Willebroek)"',
+  short: 'Wikipedia',
+  url: 'https://nl.wikipedia.org/wiki/Vredesbrug_(Willebroek)',
+}
+
+const WIKIPEDIA_STATION: Source = {
+  label: 'Wikipedia, "Station Blaasveld"',
+  short: 'Wikipedia',
+  url: 'https://nl.wikipedia.org/wiki/Station_Blaasveld',
+}
+
+const OVNL_TISSELT: Source = {
+  label: 'OV in Nederland Wiki, "Tisselt-Blaasveld"',
+  short: 'OV in Nederland Wiki',
+  url: 'https://wiki.ovinnederland.nl/wiki/Tisselt-Blaasveld',
+}
+
+const WIKIPEDIA_BRUG_SONG: Source = {
+  label: 'Wikipedia, "De Brug van Willebroek"',
+  short: 'Wikipedia (lied)',
+  url: 'https://en.wikipedia.org/wiki/De_Brug_van_Willebroek',
+}
 
 const TEN_BERG = heritageObject(1827, 'Kasteel Ten Berg')
 
@@ -19,16 +76,15 @@ interface Extra {
   readonly streetIds?: readonly string[]
 }
 
-function namedPlace(id: string, placeId: string, kind: PlaceKind, name: string, origin: [NameCertainty, string], story: readonly string[], sources: readonly Source[], extra: Extra = {}): NamedPlace {
+function namedPlace(id: string, placeId: string, kind: PlaceKind, name: string, origin: [NameCertainty, string] | undefined, story: readonly string[], sources: readonly Source[], extra: Extra = {}): NamedPlace {
   const { position, approximate } = placeById(placeId)
-  const [certainty, text] = origin
   return {
     id,
     name,
     kind,
     position,
     approximatePosition: approximate,
-    nameOrigin: { certainty, text },
+    nameOrigin: origin && { certainty: origin[0], text: origin[1] },
     story,
     oldestTrace: extra.oldestTrace,
     streetIds: extra.streetIds ?? [],
@@ -155,4 +211,136 @@ export const NAMED_PLACES: readonly NamedPlace[] = [
     'Langs de weg van Mechelen via Heffen naar Dendermonde groeide een driehoekig plein uit tot het hart van het dorp. Een pelgrimshuis en de eerste woningen vormden het begin van Blaasveld; later kwam er het eerste bedehuis, de voorloper van de Sint-Amanduskerk.',
     'De driehoekige vorm van de dries is vandaag nog altijd herkenbaar.',
   ], [D1]),
+  namedPlace('sint-amanduskerk', 'church', 'building', 'Sint-Amanduskerk', [
+    'known',
+    'De kerk is toegewijd aan Sint-Amandus, een missionaris uit de 7de eeuw die in België en het noorden van Frankrijk de eerste kerken stichtte en een tijd bisschop van Maastricht was.',
+  ], [
+    'De parochie ontstond vermoedelijk op het einde van de 12de eeuw, als een afhankelijkheid van Heffen. In 1323 stichtte ridder Roelof Pipenpoy er een eerste kerkje. Tot 1618 was de pastoor van Willebroek ook voor Blaasveld verantwoordelijk; daarna kreeg de parochie een eigen pastoor.',
+    'Op het einde van de 16de eeuw vernielden overstromingen, plunderingen en godsdiensttroebelen het kerkje. In 1618 liet kasteelheer Cosmas de Prant de kerk heropbouwen, grotendeels betaald met een belasting op bier. In 1631 lieten hij en zijn vrouw Margaretha de Hornes ze opnieuw herstellen. Hun graven liggen bij het hoogkoor.',
+    'In de 19de eeuw werd de kerk te klein. Provinciaal architect Joseph Schadde vergrootte ze in neogotische stijl, met behoud van het oude koor; in 1865 was ze klaar. In 1914 werd ze bij de gevechten rond het fort van Breendonk grotendeels vernield. Edward Careels tekende in 1921 de plannen voor het herstel, en in 1922 werd de kerk opnieuw ingewijd.',
+    'Binnen staan een doopvont uit 1543 en een barok hoofdaltaar, en de kerk bewaart een relikwie van Sint-Blasius. Op het kerkhof rond de kerk liggen oorlogsgraven, verzetsstrijder Jan Neutjens en beeldhouwer Herman De Cuyper.',
+  ], [heritageObject(1830, 'Parochiekerk Sint-Amandus met kerkhof'), D1, D4], { oldestTrace: 'Gesticht in 1323' }),
+
+  namedPlace('gemeentehuis', 'town-hall', 'building', 'Oud gemeentehuis', undefined, [
+    'Het eerste gemeentehuis, een gebouw met een witte voorgevel, kwam er in 1835 onder burgemeester Wouters de Jauche. Het had een vergaderzaal en kantoren voor de secretaris en de burgemeester. De lantaarn ervoor was in 1907 een van de twee petroleumlantaarns van het dorp.',
+    'In 1913 kocht burgemeester Ludovic Lefebvre een nieuw gemeentehuis, maar de Eerste Wereldoorlog legde beide gebouwen in puin. Het nieuwe gemeentehuis werd naast de pastorij gebouwd, tegenover de kerk, en in 1921 in gebruik genomen: een dubbelhuis in neoclassicistische stijl, met hoge pilasters, een arduinen trap naar de dubbele voordeur en boven de raadzaal over de hele breedte van het gebouw.',
+    'In 1955 kwam er een bronzen gedenkplaat aan de gevel, voor 125 jaar burgemeesterschap van de families Wouters de Jauche en Lefebvre. Na de fusie met Willebroek in 1977 werd het een postkantoor en later een woonhuis voor mensen met een beperking. In 2024 werden het oude gemeentehuis en de pastorij verkocht, om er woningen van te maken.',
+  ], [heritageObject(1823, 'Gemeentehuis van Blaasveld'), D1, D2, BEL_AIR_VRT]),
+
+  namedPlace('pastorij', 'parsonage', 'building', 'Pastorij', undefined, [
+    'Tijdens de Franse tijd werd de pastorij in beslag genomen als "zwart goed", maar ze werd nooit verkocht. Onder Napoleon kreeg de parochie ze terug.',
+    'De 19de-eeuwse pastorij werd in 1914, bij het begin van de Eerste Wereldoorlog, volledig vernield. In 1922 kwam er een nieuwe: een neoclassicistisch getint huis met vijf traveeën, een schilddak en in het midden een driehoekig fronton met een ovaal venster.',
+    'Na de dood van Georges Suykens, de laatste pastoor van Blaasveld, kwam de pastorij in 2013 leeg te staan. In 2024 werd ze samen met het oude gemeentehuis verkocht, om er woningen van te maken.',
+  ], [heritageObject(1824, 'Pastorie van de Sint-Amandusparochie'), D1, D4, BEL_AIR_VRT]),
+
+  namedPlace('heilig-hartbeeld', 'war-memorial', 'monument', 'Heilig Hartbeeld', undefined, [
+    'Op 24 augustus 1929 werd bij de kerk het oorlogsmonument voor de gesneuvelden van 1914–1918 onthuld, betaald met een openbare inschrijving. Het is een Heilig Hartbeeld in zandsteen, gemaakt door de Blaasveldse beeldhouwer Herman De Cuyper, toen 24 jaar oud.',
+    'Op de sokkel zit een rouwende figuur naast een gesneuvelde soldaat, met het opschrift "Hulde van Blaesvelt aan het H. Hart en aan zijn helden 14-18".',
+    'In de zomer van 2025 begon de restauratie van het beeld, samen met die van het Broekventje.',
+  ], [heritageObject(216049, 'Oorlogsmonument Blaasveld'), D4, RESTORATION_2025]),
+
+  namedPlace('broekventje', 'broekventje', 'monument', 'Broekventje', undefined, [
+    'Voor de Historische Dagen van Blaasveld bakte bakker Freddie Moeremans op 11 september 1976 het eerste Broekventje, een kruidige koek in de vorm van een mannetje. Het werd een streekspecialiteit van het Vaartland.',
+    'Op 23 mei 1998 kreeg de koek een standbeeld op het Wouters-Lefebvreplein, achter de kerk. Vincent Leboda hakte het in Franse natuursteen, en de familie Moeremans schonk het aan de gemeente.',
+    'In de zomer van 2025 begon de restauratie van het beeld, samen met die van het Heilig Hartbeeld bij de kerk.',
+  ], [STATUE_BROEKVENTJE, D2, RESTORATION_2025]),
+
+  namedPlace('sint-jorisschool', 'sint-joris', 'building', 'Sint-Jorisschool', undefined, [
+    'De eerste school van Blaasveld stond in 1808 aan de Zwarte Beek, tegenover Bel-Air. In 1846 kregen 77 jongens en 49 meisjes les in de lagere school. Koster Jan Baptist Boon was meer dan dertig jaar onderwijzer in het dorp, en later schoolhoofd.',
+    'Burgemeester Albert Lefebvre liet in 1890 een nieuwe school met een onderwijzerswoning bouwen, en in 1897 een aparte meisjesschool. In 1906 telde het dorp een gemeentelijke jongensschool met twee onderwijzers en 131 leerlingen, en een meisjesschool met twee onderwijzeressen en 124 leerlingen.',
+    'In 1962 opende in de Schoolstraat, de huidige Hinxelaar, een nieuwe jongensschool. De lagere school van het dorp is vandaag de Sint-Jorisschool, aan de Mechelsesteenweg.',
+  ], [D1, D2, D3, SINT_JORIS]),
+
+  namedPlace('fc-blaasveld', 'football', 'sport', 'FC Blaasveld', undefined, [
+    'Op 5 maart 1950 huldigde pastoor De Roeck het eerste voetbalveld van Blaasveld in. In 1954 kwam er een eerste ploeg, FC Blauw Wit, genoemd naar de wasserij van stichter Rik Janssens. Ze werd meteen kampioen, maar hield na enkele jaren op te bestaan.',
+    'Op 2 juni 1968 werd FC Blaasveld opgericht, met stamnummer 7325 bij de voetbalbond, in het blauw en wit. Het clublokaal was café De Ster in de Dorpsstraat, en er werd gevoetbald op het oude voetbalplein naast de tuin van de pastorij. De eerste officiële competitiewedstrijd, op 14 september 1969, won de club met 4–0 van Walem, en in de eerste twee seizoenen werd ze telkens kampioen.',
+    'Sinds 2010 speelt de club op het nieuwe sportcomplex De Kebbingen aan de Broekstraat, ten noordoosten van de kerk. "Voetbal onder de kerktoren", zegt de club zelf. In 2026 kondigde de club een nieuw kunstgrasveld aan.',
+  ], [D3, WIKIPEDIA_FC_BLAASVELD, RFC_BLAASVELD]),
+
+  namedPlace('vredesbrug', 'vredesbrug', 'building', 'Vredesbrug, de brug van Willebroek', [
+    'known',
+    'De naam herinnert aan de Britse 11de Pantserdivisie, die in 1944 langs de vaart trok op weg naar de bevrijding van Antwerpen. In de volksmond heet ze de "Brug der Zuchten", naar de brug in Venetië.',
+  ], [
+    'Net buiten Blaasveld, in het centrum van Willebroek, ligt de hefbrug over de vaart. Ze staat op de plek van de vroegere sluis. Haar voorganger, een draai- of wipbrug, werd in mei 1940 zwaar beschadigd; jarenlang reed het verkeer over een noodbrug.',
+    'De nieuwe brug werd van 1947 tot 1952 gebouwd door de Ateliers de Willebroeck en op 5 mei 1952 ingehuldigd. Omdat ze laag over het water hangt, moet ze voor elk schip open, verscheidene keren per dag. Tot de Ringbrug in 1985–1986 klaar was, moest al het verkeer tussen Mechelen en Dendermonde erover, met veel oponthoud als gevolg.',
+    'In 1990 zong Wannes Van de Velde "De Brug van Willebroek", over een man die al zijn afspraken mist omdat de brug openstaat. Sinds 1992 is de brug beschermd als industrieel erfgoed; in 2008 werd ze van legergroen hemelsblauw geschilderd.',
+  ], [WIKIPEDIA_VREDESBRUG, WIKIPEDIA_BRUG_SONG]),
+  namedPlace('brouwerij-de-valk', 'de-valk', 'trade', 'Brouwerij De Valk', undefined, [
+    'Tegenover de kerk stond brouwerij De Valk van de familie Peeters. Philip Peeters, de eigenaar, was in 1775 burgemeester van Blaasveld.',
+    'In november 1798, tijdens de Boerenkrijg, was de brouwerij de sterkste stelling van de opstandelingen. De Franse kanonnen schoten ze in brand. De mannen binnen konden alleen ontsnappen omdat Rumold Van Win een raam openbrak, zodat ze via de boomgaard wegkwamen.',
+  ], [D4, D2]),
+
+  namedPlace('brouwerij-van-roey', 'van-roey', 'trade', 'Brouwerij Van Roey', undefined, [
+    'De brouwerij werd in 1782 gesticht, op de hoek van de Mechelsesteenweg en het huidige Wouters-Lefebvreplein, en reikte tot in de Keizerstraat. Jan Jacobs en Peter De Coster waren de eerste brouwers. Later kwam ze in handen van de familie Boelpaert, en daarna van de familie Van Roey-Slachmuylders. Hun statige herenhuis stond vooraan op het plein.',
+    'In 1914 werd een groot deel van de gebouwen verwoest. Alleen de gekanteelde muur en de houten poort naast restaurant Cambrinus bleven nog lang staan; ondertussen zijn ook die verdwenen.',
+  ], [D3]),
+
+  namedPlace('het-nuchtere-kalf', 'nuchtere-kalf', 'trade', 'Het Nuchtere Kalf', [
+    'probable',
+    'Een nuchter kalf is een pasgeboren kalf. Uitbater Jomme Rottiers handelde er ook in.',
+  ], [
+    'Op de hoek van de Mechelsesteenweg en de Bezelaerstraat hield Jomme Rottiers het café Het Nuchtere Kalf open. Het café staat er nog altijd, maar het veranderde geregeld van naam: DO-RE-MI, In De Kaberdoes, \'t Pallieterke, Hof van Blaesvelt en ondertussen De Plezante Hoek.',
+    'Het was een van de 67 herbergen die Blaasveld aan het begin van de 20ste eeuw telde.',
+  ], [D3]),
+
+  namedPlace('het-withuis', 'withuis', 'trade', 'Het Withuis', [
+    'known',
+    'Het witte huis was het oude gemeentehuis, met zijn witte voorgevel, dat recht tegenover het café stond.',
+  ], [
+    'Het Withuis, vandaag De Kanunnik, is een van de oudste cafés van Blaasveld. Het werd in 1914 vernield en opnieuw opgebouwd.',
+    'De wielerclub Blaasveldse Wielervrienden had er zijn lokaal.',
+  ], [D3, D1]),
+
+  namedPlace('rubenszaal', 'rubenszaal', 'trade', 'Rubenszaal', undefined, [
+    'De Rubenszaal was een feestzaal aan de Mechelsesteenweg. Er vonden teerfeesten plaats van onder meer de fanfare De Vrienden van \'t Recht, bijeenkomsten van de duivenbond en toneelvoorstellingen van toneelkring Groei. Ook de gepensioneerden van de KBG vergaderden er, tot ze naar het nieuwe Parochiaal Centrum verhuisden.',
+    'Een van de bekendste uitbaters was Sooike van Smetjes. Op de Vlaamse kermissen in het park van burgemeester Lefebvre was hij een gevreesd dierentemmer.',
+    'Begin jaren 1980 sloot de feestzaal. Tot in de jaren 1990 werd ze nog gebruikt als verkoopzaal voor brocante en tweedehandsmeubelen.',
+  ], [D3]),
+
+  namedPlace('kerkhof', 'churchyard', 'monument', 'Kerkhof', undefined, [
+    'Rond de Sint-Amanduskerk ligt het oude kerkhof, omgeven door een haag. Er liggen oorlogsgraven uit beide wereldoorlogen.',
+    'In mei 1945 haalde de gemeente het lichaam van verzetsstrijder Jan Neutjens terug naar Blaasveld en begroef ze hem hier. Beeldhouwer Herman De Cuyper, die verscheidene grafmonumenten op het kerkhof maakte, ligt zelf begraven onder een beuk.',
+    'Het Davidsfonds richtte er in 1947 een grafmonument op voor kanunnik Arthur Boon, en de grafkelder van de familie du Trieu de Terdonck, de bouwers van Bel-Air, staat er nog altijd.',
+  ], [heritageObject(1830, 'Parochiekerk Sint-Amandus met kerkhof'), D2]),
+
+  namedPlace('borstbeeld-jan-neutjens', 'neutjens-bust', 'monument', 'Borstbeeld van Jan Neutjens', undefined, [
+    'Jan Neutjens leidde vanaf november 1941 een groep van negen verzetsstrijders. In de zomer van 1943 werd hij door de Gestapo opgepakt, en op 27 september 1943 werd hij in Antwerpen terechtgesteld.',
+    'In juni 1980 werd bij kasteel Bel-Air een bronzen borstbeeld van hem onthuld, gemaakt door Herman De Cuyper.',
+  ], [D2, D4]),
+
+  namedPlace('tamme-kastanje', 'chestnut', 'estate', 'Tamme kastanjelaar', undefined, [
+    'In het noorden van het oude kasteeldomein, waar vroeger de moestuin van het kasteel lag, staat een reusachtige tamme kastanje. Hij werd rond 1700 geplant.',
+    'In 1942 had hij een omtrek van 6,30 meter; in 1977 was dat ongeveer 7,40 meter, bij een hoogte van 26 meter en een kruin van 28 meter breed. Het boek "Merkwaardige bomen van België" noemde hem in 1978 de merkwaardigste tamme kastanje van het land. Datzelfde jaar werd hij als monument beschermd.',
+    'De boom raakte meermaals zwaar beschadigd en moest verzorgd worden door boomchirurgen.',
+  ], [heritageObject(300161, 'Opgaande kastanje in Domein Blaasveld'), D1]),
+
+  namedPlace('sint-franciscuskapel', 'francis-chapel', 'building', 'Sint-Franciscuskapel', [
+    'known',
+    'De kapel is toegewijd aan Sint-Franciscus Xaverius, de 16de-eeuwse missionaris in Oost-Azië. Een van de altaarstukken toont hem.',
+  ], [
+    'Op het domein van het verdwenen kasteel staat een kleine kapel met een ongewone veelhoekige plattegrond, spitsboogvensters en een deur met een engelenkopje in de sluitsteen. Ze zou in 1807 gebouwd zijn; als dat klopt, zijn de gotische deur en vensters een heel vroeg voorbeeld van neogotiek.',
+    'De kapel gaat misschien terug op de slotkapel van het kasteel. Binnen ligt een altaarsteen uit de 14de eeuw die uit die kapel zou komen. Sinds 1998 is ze beschermd als monument.',
+  ], [heritageObject(200797, 'Domein Blaasveld: Sint-Franciscus-Xaveriuskapel')]),
+
+  namedPlace('museum-herman-de-cuyper', 'de-cuyper-house', 'building', 'Huis van Herman De Cuyper', undefined, [
+    'Beeldhouwer Herman De Cuyper werd op 22 november 1904 in Blaasveld geboren en stierf er op 17 juni 1992. Hij hakte vooral rechtstreeks in steen en hout, en het moederschap was zijn grote thema.',
+    'Zijn werken worden bewaard in zijn huis aan de Mechelsesteenweg 249, dat een museum werd.',
+  ], [D2, MUSEUM_DE_CUYPER]),
+
+  namedPlace('duitse-bunkers', 'bel-air-bunkers', 'monument', 'Duitse bunkers in het park van Bel-Air', undefined, [
+    'In september 1914 liep hier de Belgische loopgravenlinie van de vaart tot aan het kasteel. Op 4 september sloegen de Belgen een eerste Duitse aanval af; op 10 oktober viel Antwerpen.',
+    'In 1916–1917 bouwden de Duitsers langs de oude Belgische verdedigingswerken een eigen bunkerlinie, de Südabschnitt van de Stellung Antwerpen, over zo\'n 15 kilometer van Bornem tot Blaasveld. In het park van Bel-Air liggen er nog vijf: een schuilplaats voor manschappen, twee observatieposten en twee geschutsbunkers voor veldkanonnen. Om ze te camoufleren werden er betonspatten op aangebracht.',
+    'Sinds 2019 zijn de bunkers beschermd als monument.',
+  ], [heritageObject(309043, 'Duitse bunkers Südabschnitt in kasteelpark Bel Air')]),
+
+  namedPlace('station-blaasveld', 'station', 'building', 'Station Blaasveld', undefined, [
+    'De spoorlijn van Mechelen naar Sint-Niklaas en Terneuzen loopt dwars door Blaasveld. Al in 1870 kwam er een halte Tisselt-Blaasveld, bij de overweg aan de Tisseltbaan.',
+    'Op 20 mei 1951 opende er een halte in Blaasveld zelf. In 1977 stapten er op een weekdag gemiddeld zo\'n 125 reizigers op, in 1983 nog 90. Op 3 juni 1984 stopten de reizigerstreinen er voorgoed. De bushalte "Station" herinnert er nog aan.',
+  ], [WIKIPEDIA_STATION, OVNL_TISSELT]),
+
+  namedPlace('basketpleintje', 'basketball', 'sport', 'Basketpleintje bij de kerk', undefined, [
+    'In de jaren 1960 wilden een paar jonge Blaasveldenaars een basketbalclub, maar in het dorp lag geen enkel terrein. Met apotheker Erik Schuermans als trekker begon BBC Blaasveld in het college van Kapelle-op-den-Bos, en daarna in Battel, waar de spelers het terrein verlichtten met de koplampen van hun auto\'s.',
+    'Later legde de gemeente een terrein aan bij de kerk. Omkleden deed men in café Cambrinus: de eigen spelers in de keuken, de bezoekers in het kolenkot. Veel kerkgangers bleven na de mis supporteren.',
+    'Onder coach Jef Bogaerts werd de club kampioen in 1971, 1973 en 1976 en promoveerde ze naar eerste provinciale. Daarvoor moest ze naar een zaal in Willebroek verhuizen. Na een fusie met Basket Tisselt ging de club op in het huidige Basket Willebroek.',
+  ], [D3]),
 ]
