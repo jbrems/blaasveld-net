@@ -2,15 +2,31 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
+import { Suspense } from 'react'
 import type { NavigationHref } from './navigation-items'
 
-const isActive = (pathname: string, href: string) => pathname === href || pathname.startsWith(`${href}/`)
+interface NavLinkProps {
+  href: NavigationHref
+  label: string
+}
 
 /**
  * A navigation link that marks itself as the current section.
+ * On pages that are not known at build time (a shared quiz score), the link is unmarked until the URL is known.
  */
-export function NavLink({ href, label }: { href: NavigationHref, label: string }) {
-  const active = isActive(usePathname(), href)
+export function NavLink(props: NavLinkProps) {
+  return (
+    <Suspense fallback={<SectionLink {...props} active={false} />}>
+      <PathAwareLink {...props} />
+    </Suspense>
+  )
+}
+
+function PathAwareLink(props: NavLinkProps) {
+  return <SectionLink {...props} active={isActive(usePathname(), props.href)} />
+}
+
+function SectionLink({ href, label, active }: NavLinkProps & { active: boolean }) {
   return (
     <Link
       href={href}
@@ -20,4 +36,8 @@ export function NavLink({ href, label }: { href: NavigationHref, label: string }
       {label}
     </Link>
   )
+}
+
+function isActive(pathname: string, href: string) {
+  return pathname === href || pathname.startsWith(`${href}/`)
 }

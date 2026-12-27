@@ -1,3 +1,4 @@
+import { shuffle } from './shuffle'
 import type { Street } from './street-map'
 
 const BASE_POINTS = 100
@@ -15,13 +16,4 @@ export const pointsForCorrectAnswer = (streak: number) => BASE_POINTS + Math.min
  * @param streets - Every street.
  * @param random - A source of random numbers in [0, 1).
  */
-export const drawQuestions = (streets: readonly Street[], random: () => number = Math.random) => {
-  const shuffled = [...streets]
-  for (let i = shuffled.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1))
-    const swapped = shuffled[i]!
-    shuffled[i] = shuffled[j]!
-    shuffled[j] = swapped
-  }
-  return shuffled
-}
+export const drawQuestions = (streets: readonly Street[], random: () => number = Math.random) => shuffle(streets, random)
