@@ -1,9 +1,11 @@
-import type { Street } from '@/domains/quiz/domain'
+import type { Street, StreetQuizArea } from '@/domains/quiz/domain'
 import { COPY } from '@/ui/copy'
 import { fill } from '@/ui/format'
+import { SharePanel } from '../share/share-panel'
 import type { Answer } from './quiz-state'
 
 interface ResultsPanelProps {
+  area: StreetQuizArea
   answers: readonly Answer[]
   score: number
   bestStreak: number
@@ -17,7 +19,7 @@ interface ResultsPanelProps {
 /**
  * The end of a round: the score, the record and the streets that are worth another look.
  */
-export function ResultsPanel({ answers, score, bestStreak, record, reviewedId, onReview, onAgain, onOtherArea }: ResultsPanelProps) {
+export function ResultsPanel({ area, answers, score, bestStreak, record, reviewedId, onReview, onAgain, onOtherArea }: ResultsPanelProps) {
   const missed = answers.filter(answer => !answer.correct).map(answer => answer.street)
   const correct = answers.length - missed.length
   return (
@@ -59,6 +61,7 @@ export function ResultsPanel({ answers, score, bestStreak, record, reviewedId, o
             </ul>
           </div>
         )}
+      <SharePanel result={{ quiz: `straten-${area}`, correct, total: answers.length }} />
       <div className="flex flex-wrap gap-2 pt-1">
         <button type="button" onClick={onAgain} className="rounded-full bg-brick px-6 py-2.5 font-semibold text-parchment shadow hover:bg-ink">
           {COPY.quiz.streets.again}

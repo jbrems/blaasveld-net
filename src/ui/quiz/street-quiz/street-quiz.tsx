@@ -2,6 +2,7 @@
 
 import { useEffect, useEffectEvent, useReducer, useRef, useState } from 'react'
 import { drawQuestions, type Street, type StreetMap, type StreetQuizArea } from '@/domains/quiz/domain'
+import { saveRecord } from '../record'
 import { ActionBar } from './action-bar'
 import { Celebration } from './celebration'
 import { IntroPanel } from './intro-panel'
@@ -10,7 +11,6 @@ import { QuestionBar } from './question-bar'
 import { QuizMap } from './quiz-map'
 import type { ViewRequest } from './quiz-canvas'
 import { currentStreet, INITIAL_STATE, lastAnswer, quizReducer, type QuizState } from './quiz-state'
-import { saveRecord } from './record'
 import { ResultsPanel } from './results-panel'
 
 const isPhone = () => !window.matchMedia('(min-width: 40rem)').matches
@@ -96,7 +96,7 @@ export function StreetQuiz({ streetMaps }: { streetMaps: Record<StreetQuizArea, 
       return
     }
     if (isLastQuestion) {
-      setRecord(saveRecord(area, state.score))
+      setRecord(saveRecord(`straten:record:${area}`, state.score))
       // On a phone the page comes back after the game: start with the results at the top.
       requestAnimationFrame(() => sectionRef.current?.scrollIntoView({ block: 'start' }))
     }
@@ -145,6 +145,7 @@ export function StreetQuiz({ streetMaps }: { streetMaps: Record<StreetQuizArea, 
         )}
         {state.phase === 'finished' && (
           <ResultsPanel
+            area={area}
             answers={state.answers}
             score={state.score}
             bestStreak={state.bestStreak}

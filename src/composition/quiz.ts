@@ -1,6 +1,7 @@
 import { cacheLife } from 'next/cache'
-import { getStreetMap, listQuizzes } from '@/domains/quiz/application'
+import { getStreetMap, listHistoryQuestions, listQuizzes } from '@/domains/quiz/application'
 import type { StreetQuizArea } from '@/domains/quiz/domain'
+import { inMemoryHistoryQuestionRepository } from '@/domains/quiz/infrastructure/in-memory-history-question-repository'
 import { inMemoryQuizRepository } from '@/domains/quiz/infrastructure/in-memory-quiz-repository'
 import { inMemoryStreetMapRepository } from '@/domains/quiz/infrastructure/in-memory-street-map-repository'
 
@@ -11,6 +12,15 @@ export const fetchQuizzes = async () => {
   'use cache'
   cacheLife('max')
   return listQuizzes(inMemoryQuizRepository)
+}
+
+/**
+ * Every question of the history quiz.
+ */
+export async function fetchHistoryQuestions() {
+  'use cache'
+  cacheLife('max')
+  return listHistoryQuestions(inMemoryHistoryQuestionRepository)
 }
 
 /**
