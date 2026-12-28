@@ -8,6 +8,7 @@ import {
   BOUNDARY_FILL,
   EDGE_MASK,
   MASK,
+  OFFICIAL_BOUNDARY_STYLE,
   SURROUNDING_FILL,
   SURROUNDING_ROAD_STYLE,
   PATH_STYLE,
@@ -46,6 +47,9 @@ const drawBackground = (map: L.Map, renderer: L.Renderer, streetMap: StreetMap) 
   L.polyline(lines(streetMap.railways), { ...RAILWAY_STYLE, renderer, interactive: false }).addTo(map)
   L.polygon([line(WORLD), boundary], { ...MASK, renderer, interactive: false }).addTo(map)
   L.polygon([line(WORLD), line(streetMap.surroundings.extent)], { ...EDGE_MASK, renderer, interactive: false }).addTo(map)
+  if (streetMap.officialBoundary) {
+    L.polyline(line(streetMap.officialBoundary), { ...OFFICIAL_BOUNDARY_STYLE, renderer, interactive: false }).addTo(map)
+  }
 }
 
 const drawStreets = (map: L.Map, renderer: L.Renderer, streetMap: StreetMap): StreetLayers =>
@@ -71,6 +75,7 @@ const createMap = (node: HTMLElement, streetMap: StreetMap) => {
   const renderer = L.canvas({ padding: 0.5 })
   drawBackground(map, renderer, streetMap)
   const streets = drawStreets(map, renderer, streetMap)
+  if (streetMap.officialBoundary) addBoundaryLegend(map)
   return { map, streets, bounds }
 }
 
@@ -92,4 +97,18 @@ export const useQuizMap = (streetMap: StreetMap) => {
     }
   }, [streetMap])
   return { quizMap, containerRef }
+}
+
+/** Explains the line of the official boundary, in the one corner that every page leaves free. */
+function addBoundaryLegend(map: L.Map) {
+  const legend = new L.Control({ position: 'topright' })
+  legend.onAdd = () => {
+    // Taps pass through to the streets underneath; Leaflet makes controls catch them by default.
+    const element = L.DomUtil.create('div', 'pointer-events-none! flex items-center gap-2 rounded-full bg-parchment/90 px-3 py-1 text-xs text-ink shadow')
+    const swatch = L.DomUtil.create('span', 'w-5 border-t-2', element)
+    swatch.style.borderColor = OFFICIAL_BOUNDARY_STYLE.color ?? ''
+    element.append(COPY.quiz.streets.officialBoundary)
+    return element
+  }
+  legend.addTo(map)
 }

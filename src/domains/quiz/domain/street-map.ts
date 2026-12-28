@@ -34,6 +34,8 @@ export interface Street {
 export interface StreetMap {
   /** The boundary of the area, as a closed ring. */
   readonly boundary: Polyline
+  /** The official boundary of Blaasveld, as a closed ring, where the area reaches beyond it. */
+  readonly officialBoundary?: Polyline
   /** The streets the player can be asked about. */
   readonly streets: readonly Street[]
   /** Unnamed roads, tracks and cycle paths, drawn for orientation only. */
