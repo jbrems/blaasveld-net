@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import type { Building, RoofPoint } from '@/domains/village-model/domain'
-import { counterClockwise, toMetres, toTriangles } from './ground-plan'
+import { counterClockwise, groupByTile, toMetres, toTriangles } from './ground-plan'
 
 /** The colours of the walls are invented: no open data describes them. */
 const WALL_COLOURS = ['#a8674c', '#b37a5c', '#94573f', '#c9a584', '#d9cdb8', '#e6dfd0', '#a3705a'].map(colour => new THREE.Color(colour))
@@ -9,9 +9,14 @@ const OUTBUILDING_WALL = new THREE.Color('#b8a48c')
 const ROOF_BRIGHTNESS = 0.92
 
 /**
- * All buildings as a single mesh, which the graphics card draws in one go.
+ * The buildings, with everything in the same part of the village in a single mesh.
  */
 export function createBuildings(buildings: readonly Building[]) {
+  const material = new THREE.MeshLambertMaterial({ vertexColors: true })
+  return groupByTile(buildings, building => building.roofs[0]?.[0]).map(group => createMesh(group, material))
+}
+
+function createMesh(buildings: readonly Building[], material: THREE.Material) {
   const positions: number[] = []
   const colours: number[] = []
 
@@ -29,7 +34,7 @@ export function createBuildings(buildings: readonly Building[]) {
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
   geometry.setAttribute('color', new THREE.Float32BufferAttribute(colours, 3))
   geometry.computeVertexNormals()
-  const mesh = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ vertexColors: true }))
+  const mesh = new THREE.Mesh(geometry, material)
   mesh.castShadow = true
   mesh.receiveShadow = true
   return mesh

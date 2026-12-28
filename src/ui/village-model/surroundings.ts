@@ -1,58 +1,83 @@
 import * as THREE from 'three'
 import type { GroundPoint, RoofPoint, VillageModel } from '@/domains/village-model/domain'
-import { counterClockwise, toMetres, toTriangles } from './ground-plan'
+import { counterClockwise, groupByTile, toMetres, toTriangles } from './ground-plan'
+import { isOnEmbankment } from './railway'
 
-const COLOURS = { grass: '#a3ad7c', road: '#b9b1a2', water: '#7fa3ad', railway: '#8f8272', trunk: '#6d5a45' }
+const COLOURS = { grass: '#a3ad7c', road: '#b9b1a2', path: '#cdbb93', water: '#7fa3ad', railway: '#8f8272', trunk: '#6d5a45', boundary: '#9c3d26' }
 const CROWN = new THREE.Color('#7d8f58')
 const CROWN_TINTS = ['#74884f', '#84965c', '#90a066', '#6b7f4c'].map(colour => new THREE.Color(colour))
+
+/** Each layer lies a little higher than the one below. */
+const LAYER_HEIGHT = 0.06
 
 /**
  * The ground with its roads, water, railway and trees.
  */
-export function createSurroundings({ halfSize, roads, water, railways, trees }: VillageModel) {
+export function createSurroundings({ boundary, officialBoundary, roads, paths, water, railways, trees }: VillageModel) {
   const group = new THREE.Group()
   group.add(
-    createGround(halfSize),
-    // Each layer lies a little higher than the one below, so they never flicker through each other.
-    createFlatAreas(water, COLOURS.water, 0.06),
-    createFlatAreas(railways, COLOURS.railway, 0.12),
-    createFlatAreas(roads, COLOURS.road, 0.18),
+    createGround(boundary),
+    createFlatAreas(water, COLOURS.water, 1),
+    createFlatAreas(railways.filter(area => !isOnEmbankment(area)), COLOURS.railway, 2),
+    createFlatAreas(paths, COLOURS.path, 3),
+    createFlatAreas(roads, COLOURS.road, 4),
+    createBoundaryLine(officialBoundary),
     ...createTrees(trees),
   )
   return group
 }
 
-function createGround(halfSize: number) {
-  const thickness = 6
-  const ground = new THREE.Mesh(
-    new THREE.BoxGeometry(halfSize * 2, thickness, halfSize * 2),
-    new THREE.MeshLambertMaterial({ color: COLOURS.grass }),
-  )
-  ground.position.y = -thickness / 2
+function createGround(boundary: readonly GroundPoint[]) {
+  const thickness = 20
+  const outline = new THREE.Shape(boundary.map(([east, north]) => new THREE.Vector2(east / 10, north / 10)))
+  const geometry = new THREE.ExtrudeGeometry(outline, { depth: thickness, bevelEnabled: false })
+    .rotateX(-Math.PI / 2)
+    .translate(0, -thickness, 0)
+  const ground = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ color: COLOURS.grass }))
   ground.receiveShadow = true
   return ground
 }
 
-function createFlatAreas(areas: readonly (readonly GroundPoint[])[], color: string, height: number) {
-  const corners = areas.flatMap(area => toTriangles(counterClockwise(area)).map(corner => corner.setY(height)))
+function createFlatAreas(areas: readonly (readonly GroundPoint[])[], color: string, layer: number) {
+  const corners = areas.flatMap(area => toTriangles(counterClockwise(area)).map(corner => corner.setY(layer * LAYER_HEIGHT)))
   const geometry = new THREE.BufferGeometry().setFromPoints(corners)
   geometry.computeVertexNormals()
-  const mesh = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ color }))
+  const mesh = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ color, ...drawnOver(layer) }))
   mesh.receiveShadow = true
   return mesh
 }
 
+/** The thin red line of the official boundary, as on the other maps. */
+function createBoundaryLine(boundary: readonly GroundPoint[]) {
+  const geometry = new THREE.BufferGeometry().setFromPoints(boundary.map(point => toMetres(point).setY(0.6)))
+  return new THREE.LineLoop(geometry, new THREE.LineBasicMaterial({ color: COLOURS.boundary }))
+}
+
+/** Lets a layer win from the ones below it, also from so far away that their heights can no longer be told apart. */
+function drawnOver(layer: number) {
+  return { polygonOffset: true, polygonOffsetFactor: -layer / 4, polygonOffsetUnits: -layer * 4 }
+}
+
 function createTrees(trees: readonly RoofPoint[]) {
-  const crowns = new THREE.InstancedMesh(
-    new THREE.IcosahedronGeometry(1, 1),
-    new THREE.MeshLambertMaterial({ flatShading: true }),
-    trees.length,
-  )
-  const trunks = new THREE.InstancedMesh(
-    new THREE.CylinderGeometry(0.6, 1, 1, 6),
-    new THREE.MeshLambertMaterial({ color: COLOURS.trunk }),
-    trees.length,
-  )
+  const shapes = {
+    crown: new THREE.IcosahedronGeometry(1, 1),
+    trunk: new THREE.CylinderGeometry(0.6, 1, 1, 5, 1, true),
+    crownMaterial: new THREE.MeshLambertMaterial({ flatShading: true }),
+    trunkMaterial: new THREE.MeshLambertMaterial({ color: COLOURS.trunk }),
+  }
+  return groupByTile(trees, tree => tree).flatMap(group => createGrove(group, shapes))
+}
+
+interface TreeShapes {
+  crown: THREE.BufferGeometry
+  trunk: THREE.BufferGeometry
+  crownMaterial: THREE.Material
+  trunkMaterial: THREE.Material
+}
+
+function createGrove(trees: readonly RoofPoint[], { crown, trunk, crownMaterial, trunkMaterial }: TreeShapes) {
+  const crowns = new THREE.InstancedMesh(crown, crownMaterial, trees.length)
+  const trunks = new THREE.InstancedMesh(trunk, trunkMaterial, trees.length)
   const matrix = new THREE.Matrix4()
   trees.forEach((tree, index) => {
     const top = toMetres(tree)

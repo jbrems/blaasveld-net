@@ -21,13 +21,17 @@ export interface Building {
 }
 
 /**
- * The centre of the village in three dimensions, on level ground. The church is not among the buildings.
+ * Groot Blaasveld and Hazewinkel in three dimensions, on level ground. The church is not among the buildings.
  */
 export interface VillageModel {
-  /** The model is a square that reaches this many metres from the church on every side. */
-  readonly halfSize: number
+  /** The edge of the model: the boundary of Groot Blaasveld, widened to hold all of Hazewinkel and the canal. */
+  readonly boundary: readonly GroundPoint[]
+  /** The boundary of the deelgemeente. */
+  readonly officialBoundary: readonly GroundPoint[]
   readonly buildings: readonly Building[]
   readonly roads: readonly (readonly GroundPoint[])[]
+  /** Foot and cycle paths, and unpaved tracks. */
+  readonly paths: readonly (readonly GroundPoint[])[]
   readonly water: readonly (readonly GroundPoint[])[]
   readonly railways: readonly (readonly GroundPoint[])[]
   /** The tops of the trees. */

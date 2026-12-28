@@ -3,7 +3,7 @@ import { getVillageModel } from '@/domains/village-model/application'
 import { inMemoryVillageModelRepository } from '@/domains/village-model/infrastructure/in-memory-village-model-repository'
 
 /**
- * The 3D model of the village centre.
+ * The 3D model of Groot Blaasveld.
  */
 export async function fetchVillageModel() {
   'use cache'

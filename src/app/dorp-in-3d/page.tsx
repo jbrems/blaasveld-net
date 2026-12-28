@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import { fetchVillageModel } from '@/composition/village-model'
 import { PageIntro } from '@/ui/common/page-intro'
 import { COPY } from '@/ui/copy'
 import { VillageExplorer } from '@/ui/village-model/village-explorer'
@@ -13,16 +12,15 @@ export const metadata: Metadata = {
 }
 
 /**
- * The centre of the village as a 3D model.
+ * Groot Blaasveld as a 3D model.
  */
-export default async function VillageModelPage() {
-  const model = await fetchVillageModel()
+export default function VillageModelPage() {
   return (
     <>
       <PageIntro eyebrow={COPY.villageModel.eyebrow} title={COPY.villageModel.title}>
         <p>{COPY.villageModel.lead}</p>
       </PageIntro>
-      <VillageExplorer model={model} />
+      <VillageExplorer />
       <p className="container-page mt-6 text-sm text-ink-soft">{COPY.villageModel.sources}</p>
     </>
   )

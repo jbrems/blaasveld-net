@@ -27,7 +27,7 @@ Prettier is deliberately not used. Formatting is enforced by `eslint-config-jbre
 | `/verhalen`, `/verhalen/[verhaal]` | Stories |
 | `/weetjes` | Fun facts |
 | `/kaart` | Kaart: one map of Groot Blaasveld with the explained streets in gold and the notable places, buildings, monuments and sports grounds as dots. Picking one shows its story and where its name comes from; `?straat=<id>` or `?plek=<id>` opens on a street or place. `/straatnamen` and `/plaatsnamen` redirect here |
-| `/dorp-in-3d` | Trial version, not linked or indexed yet: the 600 by 600 metres around the church as a 3D model to turn and zoom |
+| `/dorp-in-3d` | Trial version, not linked or indexed yet: Groot Blaasveld as a 3D model to fly through like a spaceship: the camera moves in the direction it looks, the mouse cursor (faster further from the middle, also when hanging still) or dragging turns the nose, W and S (Z and S on a Belgian keyboard) fly forward and back, and A and D (Q and D) or the left and right arrows fly sideways, for as long as they are held and slower close to the ground. The page fetches the model itself from `/dorp-in-3d/model.json`, a prerendered route handler, because it is about 2.5 MB (0.8 MB compressed) |
 | `/wie-is-wie`, `/wie-is-wie/[persoon]` | The people after whom streets are named, each with their story, their streets and every page that mentions them. Their names link to these pages throughout the site |
 | `/quiz` | Quiz landing page |
 | `/quiz/straten` | Street quiz: find each street of Blaasveld or Groot Blaasveld on an unlabelled map. A tap only selects a street; the answer counts once it is confirmed, so panning and zooming never answer by accident. On a phone the game fills the screen |
@@ -48,7 +48,7 @@ src/
 │   ├── storytelling/       Stories, reading time, chronological neighbours
 │   ├── trivia/             Fun facts and categories
 │   ├── quiz/               Quizzes, the street map and street quiz scoring, the history questions
-│   ├── village-model/      The 3D model of the village centre
+│   ├── village-model/      The 3D model of Groot Blaasveld
 │   ├── street-names/       Why streets are called what they are called
 │   └── people/             The people behind the street names, and finding their names in texts
 │       ├── domain/          Entities, value objects, domain logic and repository ports
@@ -89,7 +89,7 @@ The buildings, roads, water and trees of `/dorp-in-3d` are generated into `src/d
 node scripts/fetch-village-model.mjs
 ```
 
-The script downloads open data from Digitaal Vlaanderen: outlines from the GRB, heights from the LiDAR height model (1 m) and roof colours from the orthophoto. It divides every building into flat and sloping roof parts by cutting its outline where that fits the measured heights best (`scripts/village-model/fit-roof.mjs`). Buildings that are newer than the measurements, or hidden under a tree, get a standard height and are marked `estimated`. Downloads are kept in the system's temp folder; empty `blaasveld-village-model-cache` there to get fresh data. The church is modelled by hand in `src/ui/village-model/church.ts`, and the ground is drawn level.
+The script downloads open data from Digitaal Vlaanderen: outlines from the GRB, heights from the LiDAR height model (1 m) and roof colours from the orthophoto. The edge of the model is the boundary of Groot Blaasveld from the street quiz, widened with an outline around Hazewinkel (`HAZEWINKEL` in the script) so that the whole rowing lake is in it, and one around the canal (`CANAL`) for its full width. Drives, foot and cycle paths and tracks, which the GRB only has as lines, are widened into strips, and the few that are missing are taken from OpenStreetMap. No tree stands within two metres of a road, path or railway. The jetties of the rowing course are traced from the orthophoto in `src/ui/village-model/hazewinkel.ts`. The script divides every building into flat and sloping roof parts by cutting its outline where that fits the measured heights best (`scripts/village-model/fit-roof.mjs`). Buildings that are newer than the measurements, or hidden under a tree, get a standard height and are marked `estimated`. Downloads are kept in the system's temp folder; empty `blaasveld-village-model-cache` there to get fresh data. Modelled by hand in `src/ui/village-model/` are the church (`church.ts`), the Vredesbrug (`vredesbrug.ts`) and the railway bridge with its embankment (`railway.ts`). The rest of the ground is drawn level.
 
 ## Maps
 
