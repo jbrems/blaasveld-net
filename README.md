@@ -2,7 +2,7 @@
 
 De geschiedenis van Blaasveld (Willebroek): historische kaarten, een tijdlijn, verhalen, weetjes en quizzen.
 
-Built with Next.js 16.5 (App Router, Turbopack, Cache Components with `use cache`, Partial Prefetching, React Compiler, typed routes), React 19.3, Tailwind CSS 4 and Leaflet. There are no server actions: all data is read on the server through cached queries, and interactivity lives in small client components.
+Built with Next.js 16.5 (App Router, Turbopack, Cache Components with `use cache`, Partial Prefetching, React Compiler, typed routes), React 19.3, Tailwind CSS 4, Leaflet and Three.js. There are no server actions: all data is read on the server through cached queries, and interactivity lives in small client components.
 
 ## Getting started
 
@@ -27,6 +27,7 @@ Prettier is deliberately not used. Formatting is enforced by `eslint-config-jbre
 | `/verhalen`, `/verhalen/[verhaal]` | Stories |
 | `/weetjes` | Fun facts |
 | `/kaart` | Kaart: one map of Groot Blaasveld with the explained streets in gold and the notable places, buildings, monuments and sports grounds as dots. Picking one shows its story and where its name comes from; `?straat=<id>` or `?plek=<id>` opens on a street or place. `/straatnamen` and `/plaatsnamen` redirect here |
+| `/dorp-in-3d` | Trial version, not linked or indexed yet: the 600 by 600 metres around the church as a 3D model to turn and zoom |
 | `/wie-is-wie`, `/wie-is-wie/[persoon]` | The people after whom streets are named, each with their story, their streets and every page that mentions them. Their names link to these pages throughout the site |
 | `/quiz` | Quiz landing page |
 | `/quiz/straten` | Street quiz: find each street of Blaasveld or Groot Blaasveld on an unlabelled map. A tap only selects a street; the answer counts once it is confirmed, so panning and zooming never answer by accident. On a phone the game fills the screen |
@@ -47,6 +48,7 @@ src/
 │   ├── storytelling/       Stories, reading time, chronological neighbours
 │   ├── trivia/             Fun facts and categories
 │   ├── quiz/               Quizzes, the street map and street quiz scoring, the history questions
+│   ├── village-model/      The 3D model of the village centre
 │   ├── street-names/       Why streets are called what they are called
 │   └── people/             The people behind the street names, and finding their names in texts
 │       ├── domain/          Entities, value objects, domain logic and repository ports
@@ -78,6 +80,16 @@ The script downloads the Blaasveld boundary relation and everything around it fr
 Public Overpass servers are shared and rate limited, so run it only when the data needs a refresh. To use another server, set `OVERPASS_URL`, e.g. `OVERPASS_URL=https://maps.mail.ru/osm/tools/overpass/api/interpreter`.
 
 To move the content to a CMS or database later, write a new repository that implements the port (for example `StoryRepository`) and swap it in `src/composition`.
+
+## 3D model
+
+The buildings, roads, water and trees of `/dorp-in-3d` are generated into `src/domains/village-model/infrastructure/village-model.data.ts` by:
+
+```bash
+node scripts/fetch-village-model.mjs
+```
+
+The script downloads open data from Digitaal Vlaanderen: outlines from the GRB, heights from the LiDAR height model (1 m) and roof colours from the orthophoto. It divides every building into flat and sloping roof parts by cutting its outline where that fits the measured heights best (`scripts/village-model/fit-roof.mjs`). Buildings that are newer than the measurements, or hidden under a tree, get a standard height and are marked `estimated`. Downloads are kept in the system's temp folder; empty `blaasveld-village-model-cache` there to get fresh data. The church is modelled by hand in `src/ui/village-model/church.ts`, and the ground is drawn level.
 
 ## Maps
 

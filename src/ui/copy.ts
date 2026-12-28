@@ -262,6 +262,22 @@ export const COPY = {
     showAll: 'Toon heel Groot Blaasveld',
     sources: 'Bronnen: de reeks "900 jaar Blaasveld" van de gemeente Willebroek, heemkring Vaertlinck, de Inventaris Onroerend Erfgoed, het Agentschap Natuur en Bos, Wikipedia en OpenStreetMap.',
   },
+  villageModel: {
+    eyebrow: 'Proefversie',
+    title: 'Het dorp in 3D',
+    lead: 'De dorpskern rond de Sint-Amanduskerk, op schaal nagebouwd uit open data. De vorm en de hoogte van de gebouwen komen uit metingen vanuit een vliegtuig, de kleur van de daken uit een luchtfoto. De gevelkleuren zijn verzonnen.',
+    description: 'Een 3D-model van de dorpskern van Blaasveld, met de Sint-Amanduskerk en meer dan zevenhonderd gebouwen.',
+    modelLabel: '3D-model van de dorpskern van Blaasveld. Sleep om te draaien; met de pijltjestoetsen verschuif je het beeld.',
+    loading: 'Het dorp wordt opgebouwd…',
+    unsupported: 'Je browser kan dit 3D-model niet tonen.',
+    hint: 'Sleep om te draaien, scrol of knijp om te zoomen.',
+    viewpoints: {
+      village: 'De dorpskern',
+      church: 'De kerk',
+      above: 'Van bovenaf',
+    },
+    sources: 'Bron: Grootschalig Referentiebestand, Digitaal Hoogtemodel Vlaanderen II en orthofoto\'s, Digitaal Vlaanderen. Gebouwen die nieuwer zijn dan de hoogtemetingen of onder bomen verborgen zitten, kregen een geschatte hoogte. De kerk is met de hand gemodelleerd op basis van de gemeten hoogtes; haar details en kleuren zijn benaderend.',
+  },
   streetNames: {
     origins: {
       person: 'Genoemd naar iemand',

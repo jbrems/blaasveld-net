@@ -15,6 +15,7 @@ Every story, fun fact, timeline event, street name, place and person on the site
 | [place-names.md](place-names.md) | Place names: heritage inventory, Natuur en Bos, Wikipedia (Scheyvaertshof, Hazewinkel, Putten van Lacourt, ...) |
 | [other-sources.md](other-sources.md) | Single sources: VRT NWS on Bel-Air (2024), the Ferraris map catalogue page |
 | [chiro.md](chiro.md) | Chiro Instuif and Chiro Vita (the site's author, *Het Nieuwsblad* 2010); the old chi-rho sign (Wikipedia, Commons, Immaterieel Erfgoed) |
+| [village-3d-data.md](village-3d-data.md) | Open data of Digitaal Vlaanderen behind the 3D model; the measured heights of the church |
 
 ## Street names without an explanation yet
 
