@@ -211,6 +211,7 @@ export const COPY = {
       description: 'Zoek de straten van Blaasveld op een kaart zonder namen en leer zo het dorp kennen.',
       mapLabel: 'Kaart van Blaasveld zonder straatnamen',
       attribution: '© bijdragers van OpenStreetMap',
+      officialBoundary: 'Officiële grens van Blaasveld',
       fitAll: 'Toon heel Blaasveld',
       introTitle: 'Vind alle {count} straten van {area}',
       chooseArea: 'Waar wil je spelen?',
@@ -248,11 +249,11 @@ export const COPY = {
   names: {
     eyebrow: 'Kaart',
     title: 'Blaasveld op de kaart',
-    lead: 'Achter veel straten, plekken en gebouwen in Blaasveld schuilt een stukje geschiedenis: een verzetsstrijder, een verdwenen molen, een kerk die drie keer herbouwd werd, een koek die een standbeeld kreeg. Van sommige namen weten we waar ze vandaan komen, van andere blijft het raden. Kies een gouden straat of een stip op de kaart, of een naam uit de lijst.',
+    lead: 'Achter veel straten, plekken en gebouwen in Blaasveld schuilt een stukje geschiedenis: een verzetsstrijder, een verdwenen molen, een kerk die drie keer herbouwd werd, een koek die een standbeeld kreeg. Van sommige namen weten we waar ze vandaan komen, van andere blijft het raden. Kies een gouden straat of een pin op de kaart, of een naam uit de lijst.',
     description: 'Een kaart van Blaasveld met de geschiedenis van zijn straatnamen, plekken en gebouwen.',
-    mapLabel: 'Kaart van Groot Blaasveld. De straten met een verklaring zijn goud gekleurd, de plekken en gebouwen zijn stippen.',
+    mapLabel: 'Kaart van Groot Blaasveld. De straten met een verklaring zijn goud gekleurd, de plekken en gebouwen zijn aangeduid met pins. Een fijne rode lijn toont de officiële grens van Blaasveld.',
     chooseTitle: 'Kies een naam',
-    chooseHint: 'Tik op een gouden straat of een stip op de kaart, of kies hieronder.',
+    chooseHint: 'Tik op een gouden straat of een pin op de kaart, of kies hieronder.',
     tabsLabel: 'Soort naam',
     tabs: {
       street: 'Straten',

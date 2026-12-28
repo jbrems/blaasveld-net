@@ -266,27 +266,34 @@ const clipAll = (ways, ring) => ways.flatMap(way => clip(toPoints(way.geometry),
 
 /**
  * Groot Blaasveld: Blaasveld plus the land around it up to the canal in the west, Koning Boudewijnlaan (N16)
- * in the south and the Worfloop in the east. Each side follows its road or waterway between two approximate
- * points; the north side is a straight line from the canal to the north corner of Blaasveld.
+ * in the south, Beukenhofstraat and Schotelveldstraat in the east and Heindonksesteenweg and Victor Dumonlaan in
+ * the north. Each side follows its road or waterway between two approximate points; a side that follows nothing
+ * by name runs along the official boundary of Blaasveld.
+ * A side with a margin lies that many metres outside its road. Roads with separate carriageways need one: those
+ * are separate lines, and a boundary right on top of one of them would cut off the other.
  */
 const GREATER_BLAASVELD_SIDES = [
-  { follows: ['Zeekanaal Brussel-Schelde'], from: [51.06704, 4.36451], to: [51.04218, 4.36048] },
-  { follows: ['Koning Boudewijnlaan'], from: [51.04218, 4.36048], to: [51.04381, 4.39156] },
-  { follows: ['Mechelsesteenweg', 'Steenweg op Blaasveld', 'Mechelsesteenweg / Steenweg op Blaasveld'], from: [51.04616, 4.39502], to: [51.04724, 4.40163] },
-  { follows: ['Nuffelstraat'], from: [51.04724, 4.40163], to: [51.04977, 4.40135] },
-  { follows: ['Worfloop'], from: [51.04977, 4.40135], to: [51.05591, 4.39962] },
+  { follows: ['Zeekanaal Brussel-Schelde'], from: [51.06272, 4.36412], to: [51.04218, 4.36048] },
+  { follows: ['Koning Boudewijnlaan'], from: [51.04218, 4.36048], to: [51.04629, 4.39408], marginM: 15 },
+  { follows: ['Mechelsesteenweg', 'Steenweg op Blaasveld', 'Mechelsesteenweg / Steenweg op Blaasveld'], from: [51.04616, 4.39502], to: [51.04701, 4.40123], marginM: 15 },
+  { from: [51.04705, 4.40123], to: [51.04991, 4.39844] },
+  { follows: ['Beukenhofstraat'], from: [51.04989, 4.39848], to: [51.05068, 4.40056], marginM: 15 },
+  { follows: ['Schotelveldstraat'], from: [51.05068, 4.40056], to: [51.05515, 4.39743], marginM: 15 },
 ]
+/** The north side, from the end of Heindonksesteenweg back to the canal. */
+const GREATER_BLAASVELD_NORTH_SIDE = { follows: ['Heindonksesteenweg', 'Victor Dumonlaan'], from: [51.06609, 4.38471], to: [51.06383, 4.36491], marginM: 15 }
 /** Where the north side meets the boundary of Blaasveld. */
-const GREATER_BLAASVELD_NORTH_CORNER = [51.06657, 4.38696]
+const GREATER_BLAASVELD_NORTH_CORNER = [51.06568, 4.38516]
+/** Where the north side meets the canal, which has no point of its own there to follow it from. */
+const GREATER_BLAASVELD_CANAL_CORNER = [51.0639, 4.36428]
 
 const pointKey = point => `${point[0]},${point[1]}`
 
-/** The shortest route along a set of ways, between the points of those ways nearest to two given points. */
-const route = (ways, from, to) => {
+/** The shortest route along a set of lines, between the points of those lines nearest to two given points. */
+const route = (lines, from, to) => {
   const points = new Map()
   const neighbours = new Map()
-  for (const way of ways) {
-    const line = toPoints(way.geometry)
+  for (const line of lines) {
     line.forEach((point, i) => {
       points.set(pointKey(point), point)
       if (i > 0) {
@@ -305,7 +312,7 @@ const route = (ways, from, to) => {
   for (;;) {
     const [current, currentCost] = [...cost].filter(([key]) => !visited.has(key)).reduce((best, entry) => entry[1] < best[1] ? entry : best, [undefined, Infinity])
     if (current === undefined) {
-      throw new Error(`No route along ${ways[0]?.tags.name}`)
+      throw new Error(`No route from ${from} to ${to}`)
     }
     if (current === goal) {
       break
@@ -323,6 +330,25 @@ const route = (ways, from, to) => {
     path.unshift(previous.get(path[0]))
   }
   return path.map(key => points.get(key))
+}
+
+/** Moves a line sideways, to the right of its direction: the outside of Groot Blaasveld, whose sides run counterclockwise. */
+function shiftOutward(line, metres) {
+  const simplified = simplify(line)
+  return simplified.map((point, i) => {
+    const before = simplified[Math.max(i - 1, 0)]
+    const after = simplified[Math.min(i + 1, simplified.length - 1)]
+    const north = (after[0] - before[0]) * M_PER_LAT
+    const east = (after[1] - before[1]) * M_PER_LNG
+    const length = Math.hypot(north, east)
+    return [point[0] - east / length * metres / M_PER_LAT, point[1] + north / length * metres / M_PER_LNG]
+  })
+}
+
+/** The line of one side of Groot Blaasveld: along its road or waterway, or a little outside it, or along the official boundary. */
+function sideLine({ follows, from, to, marginM }, ways, officialLines) {
+  const line = route(follows ? ways.filter(way => follows.includes(way.tags.name)).map(way => toPoints(way.geometry)) : officialLines, from, to)
+  return marginM ? shiftOutward(line, marginM) : line
 }
 
 /** Points closer than this to a boundary count as lying on it. */
@@ -403,9 +429,9 @@ const coverRing = (outer, inner) => {
   throw new Error('Could not make Groot Blaasveld cover Blaasveld')
 }
 
-/** Builds the ring of Groot Blaasveld from its sides and the north and east boundary of Blaasveld. */
+/** Builds the ring of Groot Blaasveld from its sides and the east boundary of Blaasveld. */
 const greaterBlaasveldRing = (ring, ways) => {
-  const sides = GREATER_BLAASVELD_SIDES.flatMap(side => route(ways.filter(way => side.follows.includes(way.tags.name)), side.from, side.to))
+  const sides = GREATER_BLAASVELD_SIDES.flatMap(side => sideLine(side, ways, [ring]))
   const nearestIndex = target => ring.reduce((best, point, i) => distance(point, target) < distance(ring[best], target) ? i : best, 0)
   const east = nearestIndex(sides.at(-1))
   const north = nearestIndex(GREATER_BLAASVELD_NORTH_CORNER)
@@ -419,10 +445,11 @@ const greaterBlaasveldRing = (ring, ways) => {
       }
     }
   }
-  // From the Worfloop back to the north corner, Groot Blaasveld follows the outer, eastern side of Blaasveld.
+  // From Schotelveldstraat to the north corner, Groot Blaasveld follows the outer, eastern side of Blaasveld.
   const meanLng = path => path.reduce((sum, point) => sum + point[1], 0) / path.length
   const [clockwise, counterClockwise] = [walk(1), walk(-1)]
-  const result = [...sides, ...(meanLng(clockwise) > meanLng(counterClockwise) ? clockwise : counterClockwise)]
+  const eastSide = meanLng(clockwise) > meanLng(counterClockwise) ? clockwise : counterClockwise
+  const result = [...sides, ...eastSide, ...sideLine(GREATER_BLAASVELD_NORTH_SIDE, ways, [ring]), GREATER_BLAASVELD_CANAL_CORNER]
   // Where the sides cut through a corner of Blaasveld, follow Blaasveld's own boundary around it instead.
   return coverRing([...result, result[0]], ring)
 }

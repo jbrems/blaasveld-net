@@ -24,7 +24,7 @@ const PLACES: readonly Place[] = [
   place('ten-berg', 'Kasteel Ten Berg', { lat: 51.05001, lng: 4.37288 }),
   place('heihoek-chapel', 'Kapel aan de Heihoek', { lat: 51.0456, lng: 4.39161 }, true),
   // The inventory places the memorial south-west of the church; no survey gives the exact spot.
-  place('war-memorial', 'Oorlogsmonument', { lat: 51.0561, lng: 4.3719 }, true),
+  place('war-memorial', 'Oorlogsmonument', { lat: 51.05621, lng: 4.37187 }),
   place('mechelsesteenweg', 'Mechelsesteenweg', { lat: 51.0516, lng: 4.3838 }, true),
   place('kasteelweg', 'Weg naar het kasteel', { lat: 51.0549, lng: 4.3810 }, true),
   place('canal', 'Willebroekse vaart', { lat: 51.0580, lng: 4.3620 }, true),

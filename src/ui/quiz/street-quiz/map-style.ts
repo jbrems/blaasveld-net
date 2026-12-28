@@ -16,6 +16,8 @@ const WATERWAY = '#6f9fb0'
 export const OUTSIDE_COLOUR = NIGHT
 
 export const BOUNDARY_FILL: L.PolylineOptions = { stroke: false, fill: true, fillColor: PAPER, fillOpacity: 1 }
+/** A fine line, thinner than any street, in a colour nothing else on the map has. */
+export const OFFICIAL_BOUNDARY_STYLE: L.PolylineOptions = { color: '#b23a1f', weight: 1.5, opacity: 1 }
 /** Dims everything outside Blaasveld, while letting the surroundings show through faintly. */
 export const MASK: L.PolylineOptions = { stroke: false, fill: true, fillColor: NIGHT, fillOpacity: 0.72 }
 /** Hides everything beyond the surroundings, where the data stops. */

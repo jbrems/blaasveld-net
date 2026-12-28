@@ -5,7 +5,7 @@ import L from 'leaflet'
 import { useEffect, useEffectEvent, useState } from 'react'
 import type { NamedPlace } from '@/domains/places/domain'
 import type { Street, StreetMap } from '@/domains/quiz/domain'
-import { placeStyle, type PlaceHighlight } from '@/ui/places/place-style'
+import { createPlacePin, highlightPlacePin, type PlaceHighlight } from '@/ui/places/place-pin'
 import { findNearestStreet } from '@/ui/quiz/street-quiz/hit-test'
 import { OUTSIDE_COLOUR, streetStyle, type StreetHighlight } from '@/ui/quiz/street-quiz/map-style'
 import { useQuizMap } from '@/ui/quiz/street-quiz/use-quiz-map'
@@ -40,7 +40,7 @@ interface NameCanvasProps {
   label: string
 }
 
-type Markers = ReadonlyMap<string, L.CircleMarker>
+type Markers = ReadonlyMap<string, L.Marker>
 
 const tolerance = () => window.matchMedia('(pointer: coarse)').matches ? TOUCH_TOLERANCE : MOUSE_TOLERANCE
 
@@ -53,13 +53,13 @@ const idOf = (selection: NameSelection | undefined, kind: NameSelection['kind'])
   selection?.kind === kind ? selection.id : undefined
 
 /**
- * The unlabelled map of Groot Blaasveld with the explained streets in gold and a dot for every place.
- * Tapping a gold street or a dot picks it.
+ * The unlabelled map of Groot Blaasveld with the explained streets in gold and a pin for every place.
+ * Tapping a gold street or a pin picks it.
  */
 export function NameCanvas({ streetMap, streetIds, places, focused, hovered, view, onPick, label }: NameCanvasProps) {
   const { quizMap, containerRef } = useQuizMap(streetMap)
   const [markers, setMarkers] = useState<Markers>()
-  /** The street or dot under the mouse on the map itself. */
+  /** The street or pin under the mouse on the map itself. */
   const [pointed, setPointed] = useState<NameSelection>()
   const point = useEffectEvent((next: NameSelection | undefined) =>
     setPointed(previous => previous?.kind === next?.kind && previous?.id === next?.id ? previous : next))
@@ -95,16 +95,16 @@ export function NameCanvas({ streetMap, streetIds, places, focused, hovered, vie
       moving = false
       settledAt = performance.now()
     }
-    // A tap on a dot never reaches the map, so this only picks streets.
+    // A tap on a pin never reaches the map, so this only picks streets.
     const onClick = (event: L.LeafletMouseEvent) => {
       if (moving || performance.now() - settledAt <= SETTLE_MS) return
       const id = streetAt(map, event.containerPoint, tolerance())
       if (id) pick({ kind: 'street', id })
     }
-    // Like the dots, a gold street under the mouse lights up and gets a pointer.
+    // Like the pins, a gold street under the mouse lights up and gets a pointer.
     const container = map.getContainer()
     const onMouseMove = (event: L.LeafletMouseEvent) => {
-      if (moving || !canHover()) return
+      if (moving || !canHover() || isOverPin(event)) return
       const id = streetAt(map, event.containerPoint, MOUSE_TOLERANCE)
       container.style.cursor = id ? 'pointer' : ''
       point(id ? { kind: 'street', id } : undefined)
@@ -161,11 +161,9 @@ export function NameCanvas({ streetMap, streetIds, places, focused, hovered, vie
   useEffect(() => {
     if (!markers) return
     for (const place of places) {
-      markers.get(place.id)?.setStyle(placeStyle(highlightOf(place.id, focusedPlace, hoveredPlace), place.approximatePosition))
+      const pin = markers.get(place.id)
+      if (pin) highlightPlacePin(pin, highlightOf(place.id, focusedPlace, hoveredPlace))
     }
-    // The picked place ends up on top of the others, the hovered one just below it.
-    if (hoveredPlace) markers.get(hoveredPlace)?.bringToFront()
-    if (focusedPlace) markers.get(focusedPlace)?.bringToFront()
   }, [markers, places, focusedPlace, hoveredPlace])
 
   useEffect(() => {
@@ -206,13 +204,19 @@ interface MarkerEvents {
 }
 
 function createMarker(place: NamedPlace, { onClick, onHover }: MarkerEvents) {
-  return L.circleMarker([place.position.lat, place.position.lng], placeStyle('plain', place.approximatePosition))
-    .bindTooltip(place.name, { direction: 'top', offset: [0, -10] })
+  return createPlacePin(place)
+    .bindTooltip(place.name, { direction: 'top' })
     .on('click', onClick)
     .on('mouseover', () => {
       if (canHover()) onHover(true)
     })
     .on('mouseout', () => onHover(false))
+}
+
+/** Leaflet also reports mouse moves over a pin to the map, where they would light up the street behind it. */
+function isOverPin(event: L.LeafletMouseEvent) {
+  const { target } = event.originalEvent
+  return target instanceof Element && target.closest('.leaflet-marker-icon') !== null
 }
 
 function highlightOf(placeId: string, focusedId?: string, hoveredId?: string): PlaceHighlight {
