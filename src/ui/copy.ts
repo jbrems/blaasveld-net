@@ -262,6 +262,33 @@ export const COPY = {
     showAll: 'Toon heel Groot Blaasveld',
     sources: 'Bronnen: de reeks "900 jaar Blaasveld" van de gemeente Willebroek, heemkring Vaertlinck, de Inventaris Onroerend Erfgoed, het Agentschap Natuur en Bos, Wikipedia en OpenStreetMap.',
   },
+  villageModel: {
+    eyebrow: 'Proefversie',
+    title: 'Blaasveld in 3D',
+    lead: 'Heel Groot Blaasveld, met de vaart en de volledige roeibaan van Hazewinkel, op schaal nagebouwd uit open data. De vorm en de hoogte van de gebouwen komen uit metingen vanuit een vliegtuig, de kleur van de daken uit een luchtfoto. De gevelkleuren zijn verzonnen.',
+    description: 'Een 3D-model van Groot Blaasveld, met de Sint-Amanduskerk en duizenden huizen en bijgebouwen.',
+    modelLabel: '3D-model van Groot Blaasveld. Een fijne rode lijn toont de officiële grens van Blaasveld. Je bestuurt het als een ruimteschip: met Page Up en Page Down vlieg je vooruit en achteruit, met pijl links en rechts zijwaarts, met pijl omhoog en omlaag gaat de neus op en neer en met de toetsen A en E (op een qwerty-toetsenbord Q en E) of de muis draai je.',
+    loading: 'Het dorp wordt opgebouwd…',
+    unsupported: 'Je browser kan dit 3D-model niet tonen.',
+    hint: 'Vlieg als een ruimteschip: houd Z of + ingedrukt voor vooruit, S of − voor achteruit en de pijltjes links en rechts (of Q en D) voor zijwaarts. Stuur met de muis. Hoe verder de muis van de cirkel, hoe sneller je draait.',
+    manoeuvres: {
+      left: 'Naar links',
+      right: 'Naar rechts',
+      climb: 'Neus omhoog',
+      dive: 'Neus omlaag',
+      forward: 'Vooruit',
+      back: 'Achteruit',
+    },
+    viewpoints: {
+      village: 'Heel het dorp',
+      centre: 'De dorpskern',
+      church: 'De kerk',
+      hazewinkel: 'Hazewinkel',
+      canal: 'De vaart',
+      above: 'Van bovenaf',
+    },
+    sources: 'Bron: Grootschalig Referentiebestand, Digitaal Hoogtemodel Vlaanderen II en orthofoto\'s, Digitaal Vlaanderen; enkele wegen en de grenzen: © bijdragers van OpenStreetMap (ODbL). Gebouwen die nieuwer zijn dan de hoogtemetingen of onder bomen verborgen zitten, kregen een geschatte hoogte. De kerk, de Vredesbrug en de spoorwegbrug zijn met de hand gemodelleerd op basis van de gemeten hoogtes; hun details en kleuren zijn benaderend. De steigers van Hazewinkel zijn overgetekend van de luchtfoto.',
+  },
   streetNames: {
     origins: {
       person: 'Genoemd naar iemand',
