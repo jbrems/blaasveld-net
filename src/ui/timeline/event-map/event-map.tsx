@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import type { HistoricalMap } from '@/domains/cartography/domain'
+import { isExplorable, type HistoricalMap } from '@/domains/cartography/domain'
 import type { Place } from '@/domains/shared/domain'
 import { fetchMapForYear } from '@/composition/cartography'
 import { COPY } from '@/ui/copy'
@@ -21,6 +21,9 @@ function MapImage({ eventId, map, place }: { eventId: string, map: HistoricalMap
   if (map.imagery.type === 'reconstruction') {
     return <ReconstructionMiniMap id={eventId} reconstruction={map.imagery.reconstruction} center={place.position} label={label} />
   }
+  if (map.imagery.type === 'elevation') {
+    return null
+  }
   return <StaticTileMap tiles={map.imagery.tiles} center={place.position} label={label} />
 }
 
@@ -41,7 +44,8 @@ export async function EventMap({ eventId, year, place }: EventMapProps) {
         <span className="font-semibold text-ink">{place.name}</span>
         {place.approximate && <span> · {COPY.timeline.approximate}</span>}
         <span className="block">
-          {mapName(map)} · <Link href={`/kaarten/${map.slug}`} className="text-brick hover:underline">{COPY.timeline.openMap}</Link>
+          {mapName(map)}
+          {isExplorable(map) && <> · <Link href={`/kaarten/${map.slug}`} className="text-brick hover:underline">{COPY.timeline.openMap}</Link></>}
         </span>
       </figcaption>
     </figure>

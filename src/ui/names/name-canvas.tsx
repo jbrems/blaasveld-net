@@ -5,7 +5,7 @@ import L from 'leaflet'
 import { useEffect, useEffectEvent, useState } from 'react'
 import type { NamedPlace } from '@/domains/places/domain'
 import type { Street, StreetMap } from '@/domains/quiz/domain'
-import { createPlacePin, highlightPlacePin, type PlaceHighlight } from '@/ui/places/place-pin'
+import { canHover, createPlacePin, highlightPlacePin, type PlaceHighlight } from '@/ui/places/place-pin'
 import { findNearestStreet } from '@/ui/quiz/street-quiz/hit-test'
 import { OUTSIDE_COLOUR, streetStyle, type StreetHighlight } from '@/ui/quiz/street-quiz/map-style'
 import { useQuizMap } from '@/ui/quiz/street-quiz/use-quiz-map'
@@ -43,9 +43,6 @@ interface NameCanvasProps {
 type Markers = ReadonlyMap<string, L.Marker>
 
 const tolerance = () => window.matchMedia('(pointer: coarse)').matches ? TOUCH_TOLERANCE : MOUSE_TOLERANCE
-
-/** Only a real mouse hovers: on touch screens a tap would leave a street stuck in the hover colour. */
-const canHover = () => window.matchMedia('(hover: hover) and (pointer: fine)').matches
 
 const prefersReducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 

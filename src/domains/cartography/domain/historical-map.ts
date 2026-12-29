@@ -21,6 +21,22 @@ export interface HistoricalMap {
 }
 
 /**
+ * A map that can be explored on its own page. The reconstructions of the time before the first surveyed
+ * maps are not: they only illustrate the timeline.
+ */
+export interface ExplorableMap extends HistoricalMap {
+  readonly kind: Exclude<MapKind, 'reconstruction'>
+  readonly imagery: Exclude<MapImagery, { type: 'reconstruction' }>
+}
+
+/**
+ * Tells whether a map can be explored on its own page.
+ * @param map - The map.
+ */
+export const isExplorable = (map: HistoricalMap): map is ExplorableMap =>
+  map.kind !== 'reconstruction' && map.imagery.type !== 'reconstruction'
+
+/**
  * Tells whether a map shows the village as it is today.
  * @param map - The map.
  */

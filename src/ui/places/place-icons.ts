@@ -4,7 +4,7 @@ import type { NamedPlace, PlaceKind } from '@/domains/places/domain'
  * The inner markup of the icon of a place, drawn on a 24 by 24 grid.
  * @param place - The place.
  */
-export function placeIcon(place: NamedPlace) {
+export function placeIcon(place: Pick<NamedPlace, 'id' | 'kind'>) {
   return ICONS[ICON_BY_PLACE[place.id] ?? ICON_BY_KIND[place.kind]]
 }
 
@@ -37,6 +37,7 @@ const ICONS = {
   manor: `<path d="M1 22V11.5h5.5V9L12 4l5.5 5v2.5H23V22z"/><path ${LINE} d="M12 5V1.5h3.5"/><path ${CUT} d="M10.3 22v-5h3.4v5zM10.7 10h2.6v3h-2.6zM3 14.5h2.2V18H3zM18.8 14.5H21V18h-2.2z"/>`,
   music: `<path d="M8 3l13-2v5L8 8z"/><path ${LINE} d="M8 19V5M20 16.5V3"/><circle cx="5.5" cy="19" r="3.5"/><circle cx="17.5" cy="16.5" r="3.5"/>`,
   reeds: `<path ${LINE} d="M6.5 20V9M12 20V6M17.5 20v-9M12 18l3-5"/><rect x="4.5" y="4" width="4" height="8" rx="2"/><rect x="10" y="1" width="4" height="8" rx="2"/><rect x="15.5" y="6" width="4" height="7.5" rx="2"/><path ${LINE} d="M2 21.5c2-1.5 3.5-1.5 5 0s3.5 1.5 5 0 3.5-1.5 5 0 3 1.5 5 0"/>`,
+  oldTown: `<path d="M1 16V11l2.7-3.3L6.4 11v5zM7.2 16V8.6h1.4V6.7H10V4.8h2v1.9h1.4v1.9h1.4V16zM15.6 16V7l2.1-6.5L19.8 7v9zM20.6 16v-4.3l1.2-1.7 1.2 1.7V16zM.5 17.2h23V23H.5z"/><path ${CUT} d="M10.3 9.5h1.4V12h-1.4zM17 8.5h1.4V11H17zM9.6 23v-1.6a2.4 2.4 0 0 1 4.8 0V23z"/>`,
   rowing: `<circle cx="9" cy="4.5" r="3"/><path d="M1 15.5h22c-1.5 3-4 4.5-7.5 4.5h-7C5 20 2.5 18.5 1 15.5z"/><path fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" d="M8.5 9.5V15"/><path ${LINE} d="M9 10.5l5 1.5M12 9.5l10 13"/>`,
   school: `<path d="M12 4L0 9.5 12 15l12-5.5z"/><path d="M5 13.5v4.5c3.5 3 10.5 3 14 0v-4.5l-7 3.2z"/><path ${LINE} d="M22 10.5v7"/>`,
   spring: `<path d="M12 1c3.5 4.5 5 6.7 5 9a5 5 0 0 1-10 0c0-2.3 1.5-4.5 5-9z"/><path ${LINE} d="M2 18c2-1.5 3.5-1.5 5 0s3.5 1.5 5 0 3.5-1.5 5 0 3 1.5 5 0M6 22.5c2-1.3 4-1.3 6 0s4 1.3 6 0"/>`,
@@ -51,6 +52,7 @@ type PlaceIcon = keyof typeof ICONS
 /** For places that have no icon of their own below. */
 const ICON_BY_KIND: Record<PlaceKind, PlaceIcon> = {
   building: 'house',
+  chapel: 'chapel',
   monument: 'bust',
   trade: 'beer',
   estate: 'manor',
@@ -81,9 +83,11 @@ const ICON_BY_PLACE: Partial<Record<string, PlaceIcon>> = {
   'rubenszaal': 'music',
   'kerkhof': 'grave',
   'tamme-kastanje': 'tree',
-  'sint-franciscuskapel': 'chapel',
   'museum-herman-de-cuyper': 'mallet',
   'duitse-bunkers': 'bunker',
   'station-blaasveld': 'train',
   'basketpleintje': 'basketball',
+  // Only on the old maps.
+  'dendermonde': 'oldTown',
+  'mechelen': 'oldTown',
 }

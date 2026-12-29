@@ -60,7 +60,7 @@ const OLD_FORESTS: MapFeature[] = [
   { type: 'area', style: 'forest', points: blob(at(51.0505, 4.3620), 350, 420, 7) },
 ]
 
-const HEATH: MapFeature = { type: 'area', style: 'heath', points: blob(placeById('heihoek-chapel').position, 380, 520, 8) }
+const HEATH: MapFeature = { type: 'area', style: 'heath', points: blob(placeById('heihoek').position, 380, 520, 8) }
 
 const symbols = (symbol: 'house' | 'hut' | 'barrow', positions: readonly ReturnType<typeof at>[]): MapFeature[] =>
   positions.map(position => ({ type: 'symbol', symbol, position }))
@@ -86,7 +86,7 @@ const OERLANDSCHAP: Reconstruction = {
     label('veenmoeras', at(51.0625, 4.3960)),
     label('zandrug', at(51.0538, 4.3700)),
     label('IJzertijdboerderij', at(51.0590, 4.3760)),
-    label('Romeinse heirbaan', at(51.0485, 4.3990)),
+    label('mogelijke heirbaan', at(51.0485, 4.3990)),
     label('eikenbos', at(51.0420, 4.3560)),
   ],
 }

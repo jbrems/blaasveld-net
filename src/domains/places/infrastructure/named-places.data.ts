@@ -71,6 +71,18 @@ const WIKIPEDIA_BRUG_SONG: Source = {
 
 const TEN_BERG = heritageObject(1827, 'Kasteel Ten Berg')
 
+const KAPELLETJES_2024: Source = {
+  label: 'Gemeente Willebroek, brochure Open Monumentendag 2024, "De kapelletjes"',
+  short: 'Open Monumentendag 2024',
+  url: 'https://www.willebroek.be/sites/default/files/public/Brochure%20omd%202024.pdf',
+}
+
+const chapelRecord = (id: number, name: string): Source => ({
+  label: `Kapelletjes in Vlaanderen (KU Leuven), "${name}"`,
+  short: 'Kapelletjes in Vlaanderen',
+  url: `https://kapelletjes.be/item/${id}`,
+})
+
 interface Extra {
   readonly oldestTrace?: string
   readonly streetIds?: readonly string[]
@@ -113,7 +125,7 @@ export const NAMED_PLACES: readonly NamedPlace[] = [
 
   namedPlace('kasteel-ten-berg', 'ten-berg', 'estate', 'Kasteel Ten Berg', [
     'probable',
-    '"Ten Berg" betekent "bij de berg". In dit vlakke land is een berg meestal een zandrug van een paar meter hoog, zoals de Krekelenberg of de Vossenberg in het Broek. Welke hoogte hier bedoeld is, zeggen de bronnen niet.',
+    '"Ten Berg" betekent "bij de berg". In dit vlakke land kan een berg ook een lage zandduin zijn, zoals de Vossenberg in het Broek. Welke hoogte hier bedoeld is, zeggen de bronnen niet.',
   ], [
     'Ten Berg was oorspronkelijk een hoeve, een achterleen van de heerlijkheid Blaasveld, die later werd uitgebouwd tot een speelhuis: een buitenverblijf voor een rijke familie.',
     'Burgemeester Alexander Wouters de Jauche woonde er, en na hem zijn kleinzoon Albert Lefebvre. Die liet in 1887 op het domein de kapel van Onze-Lieve-Vrouw ten Berg bouwen. De kapel raakte in verval en werd in 1987 hersteld en opnieuw ingewijd.',
@@ -160,7 +172,7 @@ export const NAMED_PLACES: readonly NamedPlace[] = [
     'Een bunder is een oude oppervlaktemaat, die per streek verschilde maar meestal iets meer dan een hectare was. De Veertienbunders waren een stuk grond van veertien bunder groot.',
   ], [
     'De Veertienbunders liggen aan de zuidwestrand van het Broek. Volgens de legende vond Michaël van Breedam hier rond 1650 bij het turfsteken een Mariabeeldje.',
-    'In de strenge winter van 1760 bevroor één vijver niet. Er kwam een kapel, Onze-Lieve-Vrouw van de Veertienbunders, en eeuwenlang trokken bedevaarders ernaartoe. De verklaring is wellicht nuchterder: een ondergrondse bron, gevoed vanuit de hoger gelegen Kebbingen.',
+    'In de strenge winter van 1760 bevroor één vijver niet. Er kwam een kapel, die uitgroeide tot een bedevaartsoord. De verklaring is wellicht nuchterder: een ondergrondse bron, gevoed vanuit de hoger gelegen Kebbingen.',
   ], [D1], { streetIds: ['veertienbunderslaan'] }),
 
   namedPlace('hazewinkel', 'hazewinkel', 'wetland', 'Hazewinkel', [
@@ -183,17 +195,17 @@ export const NAMED_PLACES: readonly NamedPlace[] = [
 
   namedPlace('krekelenberg', 'krekelenberg', 'upland', 'Krekelenberg', [
     'uncertain',
-    'De "berg" is een zandduin van een paar meter hoog, opgewaaid lang voor er mensen woonden. Waar de krekels vandaan komen, weet niemand zeker.',
+    'Waar de naam vandaan komt, zeggen de bronnen niet.',
   ], [
-    'Toen het land rond de Rupel vanaf de 5de eeuw droger werd, trokken mensen naar de hogere zandruggen. Vanaf de 8ste eeuw lag er op de Krekelenberg een kleine woonkern, een van de oudste van het dorp.',
+    'Vanaf de 5de eeuw trok de zee zich verder terug en verzandde het landschap. In de eeuwen daarna groeiden de woonkernen in de streek. Vanaf de 8ste eeuw was er al een kleine woonkern op de Krekelenberg.',
   ], [D1], { streetIds: ['krekelenberg'] }),
 
-  namedPlace('heihoek', 'heihoek-chapel', 'upland', 'Heihoek', [
+  namedPlace('heihoek', 'heihoek', 'upland', 'Heihoek', [
     'probable',
     'De hoek van de heide. Ten zuiden van het kasteel lag eeuwenlang een open heide, de Grote Heide, waar de dreven van het kasteeldomein naartoe liepen.',
   ], [
     'Een rechte weg loopt van de Kasteeldreef naar het zuiden, over de Mechelsesteenweg heen tot aan de kapel. Op de kaarten van Villaret en Ferraris is het een monumentale dreef naar de Grote Heide. Burgemeester Albert Lefebvre liet er later een gekasseide weg aanleggen.',
-    'In 1901 liet Petrus Johannes Bernaerts aan de Heihoek de kapel van Onze-Lieve-Vrouw van Gedurige Bijstand bouwen, volgens het verhaal na een reeks sterfgevallen in de familie. Binnen hangt een ongewone kruisweg van ingelijste prenten. De kapel is sinds 1998 beschermd.',
+    'Aan het einde van die weg staat sinds het begin van de 20ste eeuw de kapel van Onze-Lieve-Vrouw van Gedurige Bijstand, in de volksmond het kapelleke van de Heihoek.',
   ], [heritageObject(305120, 'Ontginningsweg Heihoek'), D1], { oldestTrace: 'Kaart van Villaret, 1745' }),
 
   namedPlace('kleine-heide', 'kleine-heide', 'upland', 'Kleine Heide', [
@@ -314,13 +326,33 @@ export const NAMED_PLACES: readonly NamedPlace[] = [
     'De boom raakte meermaals zwaar beschadigd en moest verzorgd worden door boomchirurgen.',
   ], [heritageObject(300161, 'Opgaande kastanje in Domein Blaasveld'), D1]),
 
-  namedPlace('sint-franciscuskapel', 'francis-chapel', 'building', 'Sint-Franciscuskapel', [
+  namedPlace('sint-franciscuskapel', 'francis-chapel', 'chapel', 'Sint-Franciscuskapel', [
     'known',
     'De kapel is toegewijd aan Sint-Franciscus Xaverius, de 16de-eeuwse missionaris in Oost-Azië. Een van de altaarstukken toont hem.',
   ], [
     'Op het domein van het verdwenen kasteel staat een kleine kapel met een ongewone veelhoekige plattegrond, spitsboogvensters en een deur met een engelenkopje in de sluitsteen. Ze zou in 1807 gebouwd zijn; als dat klopt, zijn de gotische deur en vensters een heel vroeg voorbeeld van neogotiek.',
     'De kapel gaat misschien terug op de slotkapel van het kasteel. Binnen ligt een altaarsteen uit de 14de eeuw die uit die kapel zou komen. Sinds 1998 is ze beschermd als monument.',
   ], [heritageObject(200797, 'Domein Blaasveld: Sint-Franciscus-Xaveriuskapel')]),
+
+  namedPlace('kapel-veertienbunders', 'veertienbunders-chapel', 'chapel', 'Kapel van de Veertienbunders', undefined, [
+    'Aan de rand van het Broek staat de kapel van Onze-Lieve-Vrouw van de Veertienbunders. Volgens de overlevering vond Michaël van Breedam hier rond 1650 bij het turfsteken een Mariabeeldje, dat aan een eik werd gehangen. Toen in de strenge winter van 1760 alleen de vijver van die vondst niet dichtvroor, kreeg het beeldje een kapel van hout en leem met een strooien dak.',
+    'De stenen kapel van nu kwam er vanaf 1860. Bedevaarders baden er voor genezing van oogkwalen en koorts, en bonden hun kwaal met koordjes, lintjes en stukjes stof af aan het ijzeren poortje.',
+    'In de Tweede Wereldoorlog stond de kapel maandenlang onder water, nadat het Belgische leger de streek had laten overstromen. Het oorspronkelijke beeldje ging verloren bij een brand; beeldhouwer Bernaerts uit Blaasveld maakte een nieuw.',
+  ], [KAPELLETJES_2024, D1, chapelRecord(78157, 'Kapel Onze-Lieve-Vrouw van de Veertien Bunders')]),
+
+  namedPlace('kapel-heihoek', 'heihoek-chapel', 'chapel', 'Kapelleke van de Heihoek', [
+    'known',
+    'Voluit heet ze de kapel van Onze-Lieve-Vrouw van Gedurige of Altijddurende Bijstand, naar een Byzantijnse icoon in Rome. De paters redemptoristen maakten die naam populair met hun volksmissies.',
+  ], [
+    'In oktober 1901 vroeg landbouwer Petrus Johannes Bernaerts aan de gemeente om 15 vierkante meter grond te kopen en er een kapel op te bouwen. In december kreeg hij de laatste goedkeuring. Waarom hij ze bouwde, schreef hij niet op. Volgens het verhaal was het na een reeks sterfgevallen in de familie, maar bewijzen daarvan zijn niet gevonden.',
+    'Binnen hangt een ongewone kruisweg van ingelijste prenten, gedrukt bij Turgis in Parijs, met opschriften in het Frans, Spaans en Engels. Tijdens de Eerste Wereldoorlog kwamen buurtbewoners er elke middag de rozenkrans bidden.',
+    'Sinds 1998 is de kapel beschermd als monument.',
+  ], [KAPELLETJES_2024, heritageObject(1819, 'Kapel Onze-Lieve-Vrouw Gedurige Bijstand')]),
+
+  namedPlace('kapel-ten-berg', 'ten-berg-chapel', 'chapel', 'Kapel van Onze-Lieve-Vrouw ten Berg', undefined, [
+    'Op het vroegere domein van kasteel Ten Berg, nu een parking, staat een bakstenen kapel met een leien zadeldak. Ze werd in 1887 gebouwd door A. Lefebvre, uit de burgemeestersfamilie die op het kasteel woonde. Binnen staat een Mariabeeld op een neogotisch altaar en hangt een ex voto uit 1886.',
+    'De kapel was de laatste halte van de jaarlijkse Sacramentsprocessie en werd dan versierd met guirlandes. In 1964 trok die processie voor het laatst door Blaasveld. De kapel raakte in verval, en werd in 1987 hersteld en opnieuw ingewijd.',
+  ], [KAPELLETJES_2024, heritageObject(1828, 'Onze-Lieve-Vrouwekapel')]),
 
   namedPlace('museum-herman-de-cuyper', 'de-cuyper-house', 'building', 'Huis van Herman De Cuyper', undefined, [
     'Beeldhouwer Herman De Cuyper werd op 22 november 1904 in Blaasveld geboren en stierf er op 17 juni 1992. Hij hakte vooral rechtstreeks in steen en hout, en het moederschap was zijn grote thema.',

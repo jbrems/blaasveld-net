@@ -13,6 +13,15 @@ Sources: the HISTCART map service of Digitaal Vlaanderen (WMS `https://geo.api.v
 - West of the Willebroek bridge the road's course towards Dendermonde is **not verified** on Ferraris.
 - **Fricx (1712)**: a coarse military map. It shows a road Mechelen – Kapelle-op-den-Bos – Ramsdonk – Kloten/Hof ten Dampe – Lippelo – Opdorp – Lebbeke/Baasrode – Dendermonde, and a road from Mechelen via Battel to Heffen. A road through Blaasveld itself is not clearly drawn on Fricx.
 
+## Is it Roman?
+
+Not proven (checked December 2026), so the site says "mogelijk".
+
+- Deel 1 is itself careful: "mogelijk" there was habitation in Roman times, "as appears from" the Venusstraat and two heirbanen, the Mechelsesteenweg being the main one. It gives no excavation or source. It places the later dries at the fork of the road "van Mecchele naar Termonde" and a secondary road along the motte to Rumst.
+- Deel 1 also says that in 1328 duke Jan III allowed Pipenpoy to lay a new road, possibly the present Bosdreef towards the Venusstraat, "and a road through the heath to the castle, the Mechelsebaan", to levy a toll. Part of the road may date from then.
+- Not named in the study of Roman roads in Flanders (https://oar.onroerenderfgoed.be/publicaties/SYNT/6/SYNT006-001.pdf, searched by place name) or in an archaeology report on Willebroek (All-Archeo 479). Rumst does have a Roman settlement, on the road Asse – Kontich (inventory 308246).
+- Heights (DHMV II, today's ground): the straight line Mechelen – Dendermonde is 26.7 km long at a median of 7.7 m and passes 3 km south of the church of Blaasveld. The road Mechelen – Blaasveld – Willebroek bridge has a median of 6.1 m; in the village it lies at 5 to 7 m, above the Broek (1 to 2 m).
+
 ## Open question
 
 The exact course between the Willebroek bridge and Dendermonde (via Kloten, Lippelo and Opdorp as Fricx suggests, or via Puurs / Sint-Amands) still needs a source.

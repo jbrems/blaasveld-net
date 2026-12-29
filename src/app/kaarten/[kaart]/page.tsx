@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
-import { fetchMaps, fetchMapView } from '@/composition/cartography'
+import { fetchMap, fetchMaps } from '@/composition/cartography'
 import { SectionPlaceholder } from '@/ui/layout/section-placeholder'
 import { MapsPageContent } from '../maps-page-content'
 
@@ -17,19 +17,19 @@ export const generateStaticParams = async () => (await fetchMaps()).map(map => (
  * @param props - The route props.
  */
 export const generateMetadata = async ({ params }: Props): Promise<Metadata> => {
-  const view = await fetchMapView((await params).kaart)
-  if (!view) {
+  const map = await fetchMap((await params).kaart)
+  if (!map) {
     return {}
   }
-  return { title: view.map.title, description: view.map.description, alternates: { canonical: `/kaarten/${view.map.slug}` } }
+  return { title: map.title, description: map.description, alternates: { canonical: `/kaarten/${map.slug}` } }
 }
 
 async function MapContent({ params }: Props) {
-  const view = await fetchMapView((await params).kaart)
-  if (!view) {
+  const map = await fetchMap((await params).kaart)
+  if (!map) {
     notFound()
   }
-  return <MapsPageContent selectedId={view.map.id} />
+  return <MapsPageContent selectedId={map.id} />
 }
 
 /**

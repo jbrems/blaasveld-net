@@ -3,9 +3,6 @@ import { COPY } from '@/ui/copy'
 import { formatRange, formatYearValue } from '@/ui/format'
 
 const periodLabel = (map: HistoricalMap) => {
-  if (map.kind === 'reconstruction') {
-    return `${COPY.maps.reconstruction} · ${formatRange(map.coverage)}`
-  }
   if (!map.surveyed) {
     return formatYearValue(map.referenceYear)
   }
