@@ -3,9 +3,9 @@ import type { Coordinates, Source } from '@/domains/shared/domain'
 /**
  * What kind of spot a place is.
  */
-export type PlaceKind = 'building' | 'monument' | 'trade' | 'estate' | 'wetland' | 'upland' | 'sport'
+export type PlaceKind = 'building' | 'chapel' | 'monument' | 'trade' | 'estate' | 'wetland' | 'upland' | 'sport'
 
-export const PLACE_KINDS: readonly PlaceKind[] = ['building', 'monument', 'trade', 'estate', 'wetland', 'upland', 'sport']
+export const PLACE_KINDS: readonly PlaceKind[] = ['building', 'chapel', 'monument', 'trade', 'estate', 'wetland', 'upland', 'sport']
 
 /**
  * How sure the sources are about where a name comes from.

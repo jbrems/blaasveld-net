@@ -1,32 +1,39 @@
 'use client'
 
 import 'leaflet/dist/leaflet.css'
-import type { MapImagery, PlacedLandmark, TileSource } from '@/domains/cartography/domain'
-import type { MentionTarget } from '@/domains/people/domain'
+import type { Bounds, TileSource } from '@/domains/cartography/domain'
+import type { NamedPlace } from '@/domains/places/domain'
+import type { Polyline } from '@/domains/quiz/domain'
+import type { Place } from '@/domains/shared/domain'
 import { COPY } from '@/ui/copy'
-import { useFocusedLandmark } from './use-focused-landmark'
-import { useLandmarkLayer } from './use-landmark-layer'
+import type { OverlayImagery } from './overlay-layers'
+import { useBoundaryLayer } from './use-boundary-layer'
 import { useLeafletMap } from './use-leaflet-map'
 import { useOverlayLayer } from './use-overlay-layer'
+import { usePlacePins, useTownPins } from './use-place-pins'
 
 export interface LeafletCanvasProps {
   base: TileSource
-  overlay?: MapImagery
+  /** The map cannot be panned or zoomed out beyond this area. */
+  limits: Bounds
+  overlay?: OverlayImagery
   opacity: number
-  landmarks: readonly PlacedLandmark[]
-  focusedId?: string
-  onSelect: (id: string) => void
-  /** People whose names link to their pages in the landmark popups. */
-  targets: readonly MentionTarget[]
+  /** The official boundary of Blaasveld. */
+  boundary?: Polyline
+  /** The places with a pin. */
+  places: readonly NamedPlace[]
+  /** Towns outside the village with a pin, but without a story. */
+  towns: readonly Place[]
 }
 
 /**
- * The interactive map: present-day base, optional historical overlay and landmark markers.
+ * The interactive map: present-day base, optional historical overlay and pins.
  */
-export function LeafletCanvas({ base, overlay, opacity, landmarks, focusedId, onSelect, targets }: LeafletCanvasProps) {
-  const { map, containerRef } = useLeafletMap(base)
+export function LeafletCanvas({ base, limits, overlay, opacity, boundary, places, towns }: LeafletCanvasProps) {
+  const { map, containerRef } = useLeafletMap(base, limits)
   useOverlayLayer(map, overlay, opacity)
-  const markers = useLandmarkLayer(map, landmarks, onSelect, targets)
-  useFocusedLandmark(map, markers, focusedId)
+  useBoundaryLayer(map, boundary)
+  usePlacePins(map, places)
+  useTownPins(map, towns)
   return <div ref={containerRef} className="size-full" role="application" aria-label={COPY.maps.mapLabel} />
 }

@@ -23,7 +23,7 @@ Prettier is deliberately not used. Formatting is enforced by `eslint-config-jbre
 | --- | --- |
 | `/` | Home |
 | `/tijdlijn` | Timeline, one chronological line, with a coat of arms or an old picture (from Wikimedia Commons) where that tells an event better, and otherwise a mini map wherever the place is known |
-| `/kaarten`, `/kaarten/[kaart]` | Oude kaarten, the map explorer: three reconstructions, four historical surveys and today's map |
+| `/kaarten`, `/kaarten/[kaart]` | Oude kaarten, the map explorer: four historical surveys, the elevation map and today's map, with pins for the bridge, the church, the castles and the chapels, and for the towns of Dendermonde and Mechelen |
 | `/verhalen`, `/verhalen/[verhaal]` | Stories |
 | `/weetjes` | Fun facts |
 | `/kaart` | Kaart: one map of Groot Blaasveld with the explained streets in gold and the notable places, buildings, monuments and sports grounds as dots. Picking one shows its story and where its name comes from; `?straat=<id>` or `?plek=<id>` opens on a street or place. `/straatnamen` and `/plaatsnamen` redirect here |
@@ -44,7 +44,7 @@ src/
 │   ├── shared/             Shared kernel: Year, YearRange, Era, Place, Slug, Coordinates
 │   │                       + the gazetteer: the single source of coordinates
 │   ├── timeline/           Historical events (with an optional place) in chronological order
-│   ├── cartography/        Maps (reconstructions, surveys, today), landmarks, which map covers a year
+│   ├── cartography/        Maps (reconstructions, surveys, today), which map covers a year
 │   ├── storytelling/       Stories, reading time, chronological neighbours
 │   ├── trivia/             Fun facts and categories
 │   ├── quiz/               Quizzes, the street map and street quiz scoring, the history questions
@@ -93,8 +93,10 @@ The script downloads open data from Digitaal Vlaanderen: outlines from the GRB, 
 
 ## Maps
 
+The elevation map is a picture made from the Digitaal Hoogtemodel Vlaanderen II (© Digitaal Vlaanderen). To redraw it, run `node scripts/build-elevation-map.mjs`; it writes the picture, its bounds and its colour scale. It covers the area from Dendermonde to Mechelen (`ENLARGEMENT`, `WEST` and `EAST` in the script), and its bounds are the limit of every map in the map explorer.
+
 - **Surveyed maps** come from the HISTCART service of Digitaal Vlaanderen (Fricx 1712, Ferraris 1777, Vandermaelen 1846–1854, Popp 1842–1879). Today's map is OpenStreetMap.
-- **Reconstructions** cover the periods before 1712: *Het oerlandschap* (until 449), *De vroege middeleeuwen* (450–1124) and *De heerlijkheid Blaersvelt* (1125–1711). They are drawn for this site in real-world coordinates (`cartography/infrastructure/reconstructions.data.ts`) and rendered to SVG by a pure function (`ui/maps/reconstruction`), inline on the server for mini maps and as a Leaflet SVG overlay in the explorer. Castle, church and roads are placed where later maps show them; the rest is an approximation.
+- **Reconstructions** cover the periods before 1712 and only illustrate the timeline, they are not among the Oude kaarten: *Het oerlandschap* (until 449), *De vroege middeleeuwen* (450–1124) and *De heerlijkheid Blaersvelt* (1125–1711). They are drawn for this site in real-world coordinates (`cartography/infrastructure/reconstructions.data.ts`) and rendered to SVG by a pure function (`ui/maps/reconstruction`), inline on the server for the mini maps. Castle, church and roads are placed where later maps show them; the rest is an approximation.
 - Every map has a **coverage** period. A timeline event shows its place on the map that covers its year. Tile mini maps are assembled from tiles on the server, so they need no JavaScript.
 - Positions marked as approximate are best estimates.
 

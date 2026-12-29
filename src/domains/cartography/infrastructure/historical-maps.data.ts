@@ -1,5 +1,6 @@
 import { circaYear, slugOf, yearOf } from '@/domains/shared/domain'
 import type { HistoricalMap, Reconstruction, TileSource } from '../domain'
+import { ELEVATION_IMAGE } from './elevation-map.data'
 import { RECONSTRUCTIONS } from './reconstructions.data'
 import { flemishHistoricalLayer, OPENSTREETMAP } from './tile-sources'
 
@@ -19,7 +20,7 @@ export const HISTORICAL_MAPS: readonly HistoricalMap[] = [
     lookFor: [
       'De zandrug waarop later de kerk en de dries zouden komen',
       'De boerderij uit de IJzertijd aan de Kebbinglei, met haar grafheuvels',
-      'De Romeinse heirbaan, de voorloper van de Mechelsesteenweg',
+      'De voorloper van de Mechelsesteenweg, mogelijk al een Romeinse heirbaan',
       'Het veenmoeras dat het Broek zou worden',
     ],
     imagery: drawn(RECONSTRUCTIONS.OERLANDSCHAP),
@@ -136,5 +137,26 @@ export const HISTORICAL_MAPS: readonly HistoricalMap[] = [
       'De Mechelsesteenweg, nog altijd de ruggengraat van het dorp',
     ],
     imagery: tiles(OPENSTREETMAP),
+  },
+  // Listed after today's map, so the timeline keeps showing recent events on that one.
+  {
+    id: 'hoogtekaart',
+    slug: slugOf('hoogtekaart'),
+    kind: 'survey',
+    title: 'Hoogtekaart',
+    referenceYear: 2015,
+    surveyed: { from: yearOf(2013), until: yearOf(2015) },
+    coverage: { from: yearOf(2013), until: yearOf(2015) },
+    description: 'De hoogte van de grond in Blaasveld en de wijde omgeving, vanuit een vliegtuig met een laser gemeten voor het Digitaal Hoogtemodel Vlaanderen. Gebouwen en bomen zijn weggelaten. Hoe groener, hoe hoger. De hoogtes zijn in meter TAW, het Belgische nulpeil. Zoom uit en verschuif de kaart om Blaasveld met de streek te vergelijken, van Dendermonde in het westen tot Mechelen in het oosten.',
+    lookFor: [
+      'De brede lage strook langs de Rupel: Blaasveld ligt aan de zuidkant ervan, en zowel verder naar het noorden als naar het zuiden stijgt het land',
+      'De overgang van het lage Broek, op 1 tot 2 meter, naar het dorp, op 6 tot 7 meter',
+      'De Krekelenberg, die vandaag niet hoger ligt dan het land errond',
+      'De rechthoekige grachten rond het verdwenen kasteel',
+      'De spoorwegberm, die van de vaart met een bocht naar het dorp loopt',
+      'Het hoogste punt van Blaasveld: enkele bulten bij de Geerhoek',
+      'De opritten naar de brug over de vaart ten zuidwesten van het dorp, nog hoger dan de Geerhoek',
+    ],
+    imagery: { type: 'elevation', elevation: ELEVATION_IMAGE },
   },
 ]

@@ -17,12 +17,15 @@ const PLACES: readonly Place[] = [
   place('broek', 'Blaasveldbroek', { lat: 51.05963, lng: 4.39353 }),
   place('peat-ponds', 'Putten van Lacourt', { lat: 51.05471, lng: 4.39115 }),
   place('veertienbunders', 'Veertienbunders', { lat: 51.05796, lng: 4.38434 }, true),
+  place('veertienbunders-chapel', 'Kapel van de Veertienbunders', { lat: 51.05846, lng: 4.38436 }),
   place('de-valk', 'Brouwerij De Valk', { lat: 51.0561, lng: 4.3727 }, true),
   // On the corner of the Mechelsesteenweg and the Wouters-Lefebvreplein, next to Cambrinus.
   place('van-roey', 'Brouwerij Van Roey', { lat: 51.0553, lng: 4.3723 }, true),
   place('bel-air', 'Kasteel Bel-Air', { lat: 51.05691, lng: 4.36993 }),
   place('ten-berg', 'Kasteel Ten Berg', { lat: 51.05001, lng: 4.37288 }),
-  place('heihoek-chapel', 'Kapel aan de Heihoek', { lat: 51.0456, lng: 4.39161 }, true),
+  place('ten-berg-chapel', 'Kapel van Onze-Lieve-Vrouw ten Berg', { lat: 51.04906, lng: 4.37409 }),
+  place('heihoek', 'Heihoek', { lat: 51.0456, lng: 4.39161 }, true),
+  place('heihoek-chapel', 'Kapel aan de Heihoek', { lat: 51.04409, lng: 4.39093 }),
   // The inventory places the memorial south-west of the church; no survey gives the exact spot.
   place('war-memorial', 'Oorlogsmonument', { lat: 51.05621, lng: 4.37187 }),
   place('mechelsesteenweg', 'Mechelsesteenweg', { lat: 51.0516, lng: 4.3838 }, true),
@@ -51,6 +54,9 @@ const PLACES: readonly Place[] = [
   place('withuis', 'Het Withuis', { lat: 51.05687, lng: 4.37167 }),
   // Old postcards put the Rubenszaal on the Mechelsesteenweg; the new Rubenspark (numbers 286-290) probably took its name.
   place('rubenszaal', 'Rubenszaal', { lat: 51.05073, lng: 4.37251 }, true),
+  // The Grote Markt of each town.
+  place('mechelen', 'Mechelen', { lat: 51.02829, lng: 4.48003 }),
+  place('dendermonde', 'Dendermonde', { lat: 51.03102, lng: 4.09807 }),
 ]
 
 /**

@@ -93,13 +93,13 @@ export const STREET_NAMES: readonly StreetName[] = [
     'Genoemd naar Koning Boudewijn (1930–1993), koning der Belgen van 1951 tot 1993. De laan vormt de zuidrand van Groot Blaasveld.',
   ], [WIKIPEDIA_BOUDEWIJN], { personIds: ['koning-boudewijn'] }),
   street('krekelenberg', 'Krekelenberg', 'landscape', [
-    'De Krekelenberg is een zandduin, opgeworpen door de wind lang voor er mensen woonden. Vanaf de 8ste eeuw lag er een klein gehucht, met de eerste huizen rond een driehoekige dries aan de weg van Mechelen naar Dendermonde.',
+    'Vanaf de 8ste eeuw was er al een kleine woonkern op de Krekelenberg. Waar de naam vandaan komt, zeggen de bronnen niet.',
   ], [D1]),
   street('louis-mommaertsstraat', 'Louis Mommaertsstraat', 'person', [
     'Genoemd naar Louis Mommaerts (1858–1887), een vertrouweling van Louis De Naeyer die in diens huis stierf. De straat hoort bij de arbeiderswijk rond het Edmond de Grimbergheplein.',
   ], [DE_DECKER_STRAATNAMEN, MOMMAERTSSTRAAT], { personIds: ['louis-mommaerts'] }),
   street('mechelsesteenweg', 'Mechelsesteenweg', 'history', [
-    'De oude weg naar Mechelen, en de ruggengraat van het dorp. Hij volgt een van de twee heirbanen die al in de Romeinse tijd door de streek liepen. Langs de steenweg liggen kasteel Ten Berg en het woonhuis van Herman De Cuyper; vroeger stonden er ook brouwerij Van Roey en de rijkswachtkazerne.',
+    'De oude weg naar Mechelen, en de ruggengraat van het dorp. Volgens "900 jaar Blaasveld" volgt hij een heirbaan die mogelijk teruggaat tot de Romeinse tijd. Een opgraving die dat bevestigt, is niet bekend. In 1328 mocht ridder Roelof Pipenpoy een weg door de heide naar zijn kasteel aanleggen, de Mechelsebaan. Langs de steenweg liggen kasteel Ten Berg en het woonhuis van Herman De Cuyper; vroeger stonden er ook brouwerij Van Roey en de rijkswachtkazerne.',
   ], [D1, D3, MUSEUM_DE_CUYPER]),
   street('michael-van-breedamstraat', 'Michael Van Breedamstraat', 'person', [
     'Genoemd naar Michaël van Breedam, die volgens de legende rond 1650 bij het turfsteken een Mariabeeldje vond in het Broek. Op die plek kwam later de kapel van de Veertienbunders. De eerste molenaar van Blaasveld droeg dezelfde naam.',

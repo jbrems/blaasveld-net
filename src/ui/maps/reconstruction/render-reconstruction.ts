@@ -40,8 +40,8 @@ const renderMarker = (projection: Projection, position: Coordinates, size: numbe
 }
 
 /**
- * Renders a reconstructed map as a standalone SVG document. Pure string building, so it runs on the
- * server for inline mini maps and in the browser for the Leaflet overlay.
+ * Renders a reconstructed map as a standalone SVG document. Pure string building, for the inline mini maps
+ * on the timeline.
  * @param reconstruction - The map to draw.
  * @param options - Crop, marker, scale and accessibility title.
  */

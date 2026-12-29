@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
     { source: '/tijdlijn/:tijdperk', destination: '/tijdlijn', permanent: true },
     { source: '/straatnamen', destination: '/kaart', permanent: true },
     { source: '/plaatsnamen', destination: '/kaart', permanent: true },
+    // The reconstructions of the time before 1712 used to have a page each; they now only illustrate the timeline.
+    { source: '/kaarten/:kaart(oerlandschap|vroege-middeleeuwen|heerlijkheid)', destination: '/kaarten', permanent: true },
   ],
   images: {
     formats: ['image/avif', 'image/webp'],

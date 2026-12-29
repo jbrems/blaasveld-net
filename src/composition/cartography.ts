@@ -1,29 +1,34 @@
 import { cacheLife } from 'next/cache'
-import { findMapForYear, getMapView, listMaps, type MapSources } from '@/domains/cartography/application'
-import {
-  inMemoryHistoricalMapRepository,
-  inMemoryLandmarkRepository,
-} from '@/domains/cartography/infrastructure/in-memory-repositories'
-
-const sources: MapSources = { maps: inMemoryHistoricalMapRepository, landmarks: inMemoryLandmarkRepository }
+import { findMapForYear, getMap, listMaps } from '@/domains/cartography/application'
+import { inMemoryHistoricalMapRepository } from '@/domains/cartography/infrastructure/in-memory-repositories'
+import { placeById } from '@/domains/shared/infrastructure/gazetteer.data'
 
 /**
- * All maps, oldest period first.
+ * All maps that can be explored, oldest period first.
  */
 export const fetchMaps = async () => {
   'use cache'
   cacheLife('max')
-  return listMaps(sources.maps)
+  return listMaps(inMemoryHistoricalMapRepository)
 }
 
 /**
- * One map with the landmarks of its time.
- * @param slug - The map to fetch.
+ * The towns at either end of the old maps, to find your way when zoomed out.
  */
-export const fetchMapView = async (slug: string) => {
+export const fetchTowns = async () => {
   'use cache'
   cacheLife('max')
-  return getMapView(sources, slug)
+  return [placeById('dendermonde'), placeById('mechelen')]
+}
+
+/**
+ * One map that can be explored.
+ * @param slug - The map to fetch.
+ */
+export const fetchMap = async (slug: string) => {
+  'use cache'
+  cacheLife('max')
+  return getMap(inMemoryHistoricalMapRepository, slug)
 }
 
 /**
@@ -33,5 +38,5 @@ export const fetchMapView = async (slug: string) => {
 export const fetchMapForYear = async (year: number) => {
   'use cache'
   cacheLife('max')
-  return findMapForYear(sources.maps, year)
+  return findMapForYear(inMemoryHistoricalMapRepository, year)
 }
