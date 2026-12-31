@@ -39,5 +39,7 @@ function SectionLink({ href, label, active }: NavLinkProps & { active: boolean }
 }
 
 function isActive(pathname: string, href: string) {
+  // The quizzes are listed on the page of the games.
+  if (href === '/spellen' && pathname.startsWith('/quiz/')) return true
   return pathname === href || pathname.startsWith(`${href}/`)
 }

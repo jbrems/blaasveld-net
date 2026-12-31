@@ -5,7 +5,7 @@ import { fetchStories } from '@/composition/storytelling'
 
 const BASE_URL = 'https://blaasveld.net'
 
-const STATIC_PATHS = ['', '/tijdlijn', '/kaarten', '/verhalen', '/weetjes', '/kaart', '/wie-is-wie', '/quiz', '/quiz/straten', '/quiz/geschiedenis']
+const STATIC_PATHS = ['', '/tijdlijn', '/kaarten', '/verhalen', '/weetjes', '/kaart', '/wie-is-wie', '/quiz/straten', '/quiz/geschiedenis', '/spellen', '/spellen/sproeivliegtuig', '/spellen/ronde-van-blaasveld']
 
 const entry = (path: string): MetadataRoute.Sitemap[number] => ({ url: `${BASE_URL}${path}` })
 

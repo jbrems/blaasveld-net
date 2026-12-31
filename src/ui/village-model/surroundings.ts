@@ -38,11 +38,16 @@ function createGround(boundary: readonly GroundPoint[]) {
   return ground
 }
 
-function createFlatAreas(areas: readonly (readonly GroundPoint[])[], color: string, layer: number) {
+/**
+ * Areas on the ground, such as roads and water.
+ * @param layer - Higher layers cover the ones below.
+ * @param opacity - How much of the ground below it hides.
+ */
+export function createFlatAreas(areas: readonly (readonly GroundPoint[])[], color: string, layer: number, opacity = 1) {
   const corners = areas.flatMap(area => toTriangles(counterClockwise(area)).map(corner => corner.setY(layer * LAYER_HEIGHT)))
   const geometry = new THREE.BufferGeometry().setFromPoints(corners)
   geometry.computeVertexNormals()
-  const mesh = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ color, ...drawnOver(layer) }))
+  const mesh = new THREE.Mesh(geometry, new THREE.MeshLambertMaterial({ color, opacity, transparent: opacity < 1, ...drawnOver(layer) }))
   mesh.receiveShadow = true
   return mesh
 }
@@ -58,9 +63,13 @@ function drawnOver(layer: number) {
   return { polygonOffset: true, polygonOffsetFactor: -layer / 4, polygonOffsetUnits: -layer * 4 }
 }
 
-function createTrees(trees: readonly RoofPoint[]) {
+/**
+ * The trees, in groves that stand near each other.
+ * @param detail - How round the crowns are.
+ */
+export function createTrees(trees: readonly RoofPoint[], detail = 1) {
   const shapes = {
-    crown: new THREE.IcosahedronGeometry(1, 1),
+    crown: new THREE.IcosahedronGeometry(1, detail),
     trunk: new THREE.CylinderGeometry(0.6, 1, 1, 5, 1, true),
     crownMaterial: new THREE.MeshLambertMaterial({ flatShading: true }),
     trunkMaterial: new THREE.MeshLambertMaterial({ color: COLOURS.trunk }),

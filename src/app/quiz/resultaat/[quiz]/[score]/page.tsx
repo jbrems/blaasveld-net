@@ -16,7 +16,7 @@ type Props = PageProps<'/quiz/resultaat/[quiz]/[score]'>
  */
 export default function QuizResultPage(props: Props) {
   return (
-    <Suspense fallback={<SectionPlaceholder section="quiz" />}>
+    <Suspense fallback={<SectionPlaceholder section="games" />}>
       <SharedResult {...props} />
     </Suspense>
   )
@@ -64,7 +64,7 @@ async function SharedResult({ params }: Props) {
         <Link href={result.quiz === 'geschiedenis' ? '/quiz/geschiedenis' : '/quiz/straten'} className="rounded-full bg-brick px-8 py-3 text-lg font-semibold text-parchment shadow hover:bg-ink">
           {COPY.quiz.share.play}
         </Link>
-        <Link href="/quiz" className="font-semibold text-brick hover:underline">{COPY.quiz.share.allQuizzes}</Link>
+        <Link href="/spellen" className="font-semibold text-brick hover:underline">{COPY.quiz.share.allGames}</Link>
       </div>
     </section>
   )

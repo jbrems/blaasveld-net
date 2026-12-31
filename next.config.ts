@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
     { source: '/tijdlijn/:tijdperk', destination: '/tijdlijn', permanent: true },
     { source: '/straatnamen', destination: '/kaart', permanent: true },
     { source: '/plaatsnamen', destination: '/kaart', permanent: true },
+    // The quizzes used to have a landing page of their own; each quiz still has its own address below /quiz.
+    { source: '/quiz', destination: '/spellen', permanent: true },
     // The reconstructions of the time before 1712 used to have a page each; they now only illustrate the timeline.
     { source: '/kaarten/:kaart(oerlandschap|vroege-middeleeuwen|heerlijkheid)', destination: '/kaarten', permanent: true },
   ],
