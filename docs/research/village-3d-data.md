@@ -27,6 +27,10 @@ Heights above the ground, read from the 1 m grid, so accurate to about half a me
 
 Compared cell by cell with the measured heights, the roofs of the model are off by 11 cm (median); 80% is within half a metre and 95% within 2.2 m (chimneys, trees over roofs, small roof shapes). 958 of the 5495 buildings have a guessed height. Nearly all of them entered the GRB in 2014 or later, so after the height measurements.
 
+## Unpaved roads
+
+The GRB outlines of the roadway do not say what it is made of. Along the route of the street race, OpenStreetMap (read in December 2026) marks the lanes from the Kasteelstraat to the north-east as tracks with surface `unpaved` or `ground` (ways 154830057, 125132783 and 122020067). The path from there to the Fonteinstraat (way 284624279) has no surface in OpenStreetMap, but is a dirt track between trees on the orthophoto. The end of the Molendreef (way 283793593) is a track without a surface too; the orthophoto shows a paved lane in front of the houses with a dirt one beside it, so the game treats it as paved.
+
 ## Terrain
 
 The ground around the church lies between 2 and 8 m above sea level (within 300 m).

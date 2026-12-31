@@ -169,6 +169,22 @@
   @apply parchment-sheet;
 }
 
+/* Phones and tablets, also when they lie on their side. */
+@custom-variant handheld {
+  @media (width < 40rem), (pointer: coarse) {
+    @slot;
+  }
+}
+
+/* The 3D games cover the whole screen of a phone or tablet while playing. */
+@media (width < 40rem), (pointer: coarse) {
+  html.game-playing,
+  html.game-playing body {
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
+}
+
 /* The street quiz covers the whole screen of a phone while a round is played: nothing behind it may scroll. */
 @media (width < 40rem) {
   html.quiz-playing,

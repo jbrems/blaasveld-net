@@ -3,6 +3,7 @@ import type { VillageModel } from '@/domains/village-model/domain'
 import { createBuildings } from './buildings'
 import { type CameraControls, createCameraControls } from './camera-controls'
 import { createChurch } from './church'
+import { disposeMeshes } from './dispose-meshes'
 import { createRowingCourse } from './hazewinkel'
 import { createRailway } from './railway'
 import { createSurroundings } from './surroundings'
@@ -150,13 +151,4 @@ function aimSun(sun: THREE.DirectionalLight, target: THREE.Vector3, wantedReach:
   view.updateProjectionMatrix()
   sun.shadow.normalBias = reach / 1500
   return true
-}
-
-function disposeMeshes(scene: THREE.Scene) {
-  scene.traverse((object) => {
-    if (!(object instanceof THREE.Mesh)) return
-    if (object instanceof THREE.InstancedMesh) object.dispose()
-    object.geometry.dispose()
-    for (const material of [object.material].flat()) material.dispose()
-  })
 }
