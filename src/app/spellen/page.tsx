@@ -22,7 +22,7 @@ export default async function GamesPage() {
       <PageIntro eyebrow={COPY.games.eyebrow} title={COPY.games.title}>
         <p>{COPY.games.lead}</p>
       </PageIntro>
-      <ul className="container-page grid gap-x-8 gap-y-10 pt-3 sm:grid-cols-2">
+      <ul className="container-page grid gap-5 sm:grid-cols-2">
         {quizzes.map(quiz => <li key={quiz.slug}><QuizCard quiz={quiz} /></li>)}
         {games.map(game => <li key={game.slug}><GameCard game={game} /></li>)}
       </ul>
