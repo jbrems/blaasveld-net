@@ -265,8 +265,6 @@ export const COPY = {
     title: 'Speel in Blaasveld',
     lead: 'Vlieg en race door het dorp, of test hoe goed je zijn straten en zijn geschiedenis kent.',
     description: 'Spellen en quizzen over Blaasveld: vlieg met een sproeivliegtuig of race door het dorp, en test je kennis van zijn straten en geschiedenis.',
-    gamesTitle: 'Spellen',
-    quizzesTitle: 'Quizzen',
     play: 'Speel',
     common: {
       unsupported: 'Je browser kan dit spel niet tonen, of het laden is mislukt. Herlaad de pagina om opnieuw te proberen.',
