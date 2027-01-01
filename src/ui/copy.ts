@@ -247,7 +247,7 @@ export const COPY = {
   names: {
     eyebrow: 'Kaart',
     title: 'Blaasveld op de kaart',
-    lead: 'Achter veel straten, plekken en gebouwen in Blaasveld schuilt een stukje geschiedenis: een verzetsstrijder, een verdwenen molen, een kerk die drie keer herbouwd werd, een koek die een standbeeld kreeg. Van sommige namen weten we waar ze vandaan komen, van andere blijft het raden. Kies een gouden straat of een pin op de kaart, of een naam uit de lijst.',
+    lead: 'Achter veel straten, plekken en gebouwen in Blaasveld schuilt een stukje geschiedenis: een verzetsstrijder, een verdwenen molen, een kerk die meer dan eens herbouwd werd, een koek die een standbeeld kreeg. Van sommige namen weten we waar ze vandaan komen, van andere blijft het raden. Kies een gouden straat of een pin op de kaart, of een naam uit de lijst.',
     description: 'Een kaart van Blaasveld met de geschiedenis van zijn straatnamen, plekken en gebouwen.',
     mapLabel: 'Kaart van Groot Blaasveld. De straten met een verklaring zijn goud gekleurd, de plekken en gebouwen zijn aangeduid met pins. Een fijne rode lijn toont de officiële grens van Blaasveld.',
     chooseTitle: 'Kies een naam',
@@ -430,7 +430,7 @@ export const COPY = {
   notFound: {
     eyebrow: '404',
     title: 'Verdwaald in het Broek',
-    text: 'Deze pagina is in het veen weggezakt. Misschien heeft ze nooit bestaan, of misschien werd ze in 1946 afgebroken, net als het oude kasteel.',
+    text: 'Deze pagina is in het veen weggezakt. Misschien heeft ze nooit bestaan, of misschien werd ze in 1946 afgebroken, net als het kasteel.',
     back: 'Terug naar het dorpsplein',
   },
 }
