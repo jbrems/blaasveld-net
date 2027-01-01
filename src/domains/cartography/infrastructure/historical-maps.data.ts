@@ -16,10 +16,10 @@ export const HISTORICAL_MAPS: readonly HistoricalMap[] = [
     title: 'Het oerlandschap',
     referenceYear: -800,
     coverage: { from: circaYear(-6000), until: yearOf(449) },
-    description: 'Een reconstructie van de streek in de prehistorie en de Romeinse tijd, getekend voor deze site. De Rupel was een brede getijdenrivier met slikken en schorren, het Broek een veenmoeras. Mensen woonden op de zandruggen erboven.',
+    description: 'Een reconstructie van de streek in de prehistorie en de Romeinse tijd, getekend voor deze site. De Rupel was een brede getijdenrivier met slikken en schorren, het Broek een veenmoeras. Mensen woonden vermoedelijk op de zandruggen erboven.',
     lookFor: [
       'De zandrug waarop later de kerk en de dries zouden komen',
-      'De boerderij uit de IJzertijd aan de Kebbinglei, met haar grafheuvels',
+      'De bewoning uit de IJzertijd aan de Kebbinglei, met kleine grafheuvels',
       'De voorloper van de Mechelsesteenweg, mogelijk al een Romeinse heirbaan',
       'Het veenmoeras dat het Broek zou worden',
     ],

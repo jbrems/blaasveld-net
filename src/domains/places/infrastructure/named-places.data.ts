@@ -118,9 +118,9 @@ export const NAMED_PLACES: readonly NamedPlace[] = [
     'probable',
     'Het Park van Lacourt, net als de Putten van Lacourt, draagt vermoedelijk de naam van de familie Lacourt, de laatste eigenaars van het kasteeldomein. Zij lieten het kasteel in 1946 afbreken.',
   ], [
-    'Op een motte, een opgeworpen aarden heuvel op een zandduin, stond in de 12de eeuw een houten toren. Daaruit groeide het omgrachte stenen kasteel van de heren en later baronnen van Blaasveld.',
+    'Op een motte, een opgeworpen aarden heuvel op een zandduin, stond in de 12de eeuw vermoedelijk een houten toren. Daaruit groeide het omgrachte stenen kasteel van de heren en later baronnen van Blaasveld.',
     'Rond het kasteel lagen dreven in een stervorm, die het domein met de wegen in de omtrek verbonden. Veel ervan zijn er nog: de Lindendreef, de Kasteeldreef, de Molendreef en de dreef naar het Scheyvaertshof.',
-    'In 1946 werd het kasteel afgebroken; de buitenste gracht bleef bewaard. In de zuidwestelijke hoek van het domein, het Park van Lacourt, staat een 20ste-eeuwse villa op de plek van het oorspronkelijke kasteel. De Sint-Franciscuskapel en de reuzenkastanjelaar herinneren nog aan het oude domein.',
+    'In het begin van de 20ste eeuw werd een groot deel van het bouwvallige kasteel afgebroken, samen met de slotkapel, en kwam er een kleiner kasteel. In 1946 verdween ook de rest; de buitenste gracht bleef grotendeels bewaard. In de zuidwestelijke hoek van het domein, het Park van Lacourt, staat een 20ste-eeuwse villa op de plek van het oorspronkelijke kasteel. De Sint-Franciscuskapel en de reuzenkastanjelaar herinneren nog aan het oude domein.',
   ], [D1, heritageObject(306197, 'Drevennetwerk Kasteel Blaasveld'), WIKIPEDIA_BLAASVELD], { oldestTrace: 'Afgebeeld als "Castellum Blaesvelt" in 1687', streetIds: ['kasteeldreef'] }),
 
   namedPlace('kasteel-ten-berg', 'ten-berg', 'estate', 'Kasteel Ten Berg', [
@@ -172,7 +172,7 @@ export const NAMED_PLACES: readonly NamedPlace[] = [
     'Een bunder is een oude oppervlaktemaat, die per streek verschilde maar meestal iets meer dan een hectare was. De Veertienbunders waren een stuk grond van veertien bunder groot.',
   ], [
     'De Veertienbunders liggen aan de zuidwestrand van het Broek. Volgens de legende vond Michaël van Breedam hier rond 1650 bij het turfsteken een Mariabeeldje.',
-    'In de strenge winter van 1760 bevroor één vijver niet. Er kwam een kapel, die uitgroeide tot een bedevaartsoord. De verklaring is wellicht nuchterder: een ondergrondse bron, gevoed vanuit de hoger gelegen Kebbingen.',
+    'In de strenge winter van 1760 zou één vijver niet bevroren zijn. Er kwam een kapel, die uitgroeide tot een bedevaartsoord. De verklaring is wellicht nuchterder: een ondergrondse bron, gevoed vanuit de hoger gelegen Kebbingen.',
   ], [D1], { streetIds: ['veertienbunderslaan'] }),
 
   namedPlace('hazewinkel', 'hazewinkel', 'wetland', 'Hazewinkel', [
@@ -188,7 +188,7 @@ export const NAMED_PLACES: readonly NamedPlace[] = [
     'uncertain',
     'Wat "Kebbingen" betekent, is niet bekend. De naam is wel oud: op de 19de-eeuwse Popp-kaart heet de kerkweg langs de Zwarte Beek al het "Kebbing Straatje".',
   ], [
-    'De Kebbingen zijn een hoger gelegen stuk land. Bij opgravingen aan de Kebbinglei vonden archeologen een boerderij uit de IJzertijd (800–57 v.Chr.): een spieker om de oogst te bewaren, een maalsteen, spinklosjes en elf crematiegraven.',
+    'De Kebbingen zijn een hoger gelegen stuk land. Bij opgravingen aan de Kebbinglei vonden archeologen sporen van bewoning uit de IJzertijd (800–57 v.Chr.): een spieker om de oogst te bewaren, een maalsteen, spinklosjes en elf crematiegraven.',
     'Water dat in de hoge Kebbingen de grond in zakt, komt in het broek weer boven. Die bron zou verklaren waarom een vijver van de Veertienbunders in 1760 niet bevroor.',
     'Sinds 2010 speelt FC Blaasveld op het sportcomplex De Kebbingen aan de Broekstraat.',
   ], [D1, heritageObject(305020, 'Kerkweg naar Blaasveld'), D3], { streetIds: ['kebbinglei'] }),
@@ -228,19 +228,19 @@ export const NAMED_PLACES: readonly NamedPlace[] = [
     'De kerk is toegewijd aan Sint-Amandus, een missionaris uit de 7de eeuw die in België en het noorden van Frankrijk de eerste kerken stichtte en een tijd bisschop van Maastricht was.',
   ], [
     'De parochie ontstond vermoedelijk op het einde van de 12de eeuw, als een afhankelijkheid van Heffen. In 1323 stichtte ridder Roelof Pipenpoy er een eerste kerkje. Tot 1618 was de pastoor van Willebroek ook voor Blaasveld verantwoordelijk; daarna kreeg de parochie een eigen pastoor.',
-    'Op het einde van de 16de eeuw vernielden overstromingen, plunderingen en godsdiensttroebelen het kerkje. In 1618 liet kasteelheer Cosmas de Prant de kerk heropbouwen, grotendeels betaald met een belasting op bier. In 1631 lieten hij en zijn vrouw Margaretha de Hornes ze opnieuw herstellen. Hun graven liggen bij het hoogkoor.',
+    'Op het einde van de 16de eeuw vernielden overstromingen, plunderingen en godsdiensttroebelen het kerkje. Kasteelheer Cosmas de Prant en zijn vrouw Margaretha de Hornes lieten de kerk heropbouwen, grotendeels betaald met een belasting op bier. De bronnen noemen zowel 1618 als 1631 als jaar van de heropbouw. Hun graven liggen bij het hoogkoor.',
     'In de 19de eeuw werd de kerk te klein. Provinciaal architect Joseph Schadde vergrootte ze in neogotische stijl, met behoud van het oude koor; in 1865 was ze klaar. In 1914 werd ze bij de gevechten rond het fort van Breendonk grotendeels vernield. Edward Careels tekende in 1921 de plannen voor het herstel, en in 1922 werd de kerk opnieuw ingewijd.',
     'Binnen staan een doopvont uit 1543 en een barok hoofdaltaar, en de kerk bewaart een relikwie van Sint-Blasius. Op het kerkhof rond de kerk liggen oorlogsgraven, verzetsstrijder Jan Neutjens en beeldhouwer Herman De Cuyper.',
   ], [heritageObject(1830, 'Parochiekerk Sint-Amandus met kerkhof'), D1, D4], { oldestTrace: 'Gesticht in 1323' }),
 
   namedPlace('gemeentehuis', 'town-hall', 'building', 'Oud gemeentehuis', undefined, [
     'Het eerste gemeentehuis, een gebouw met een witte voorgevel, kwam er in 1835 onder burgemeester Wouters de Jauche. Het had een vergaderzaal en kantoren voor de secretaris en de burgemeester. De lantaarn ervoor was in 1907 een van de twee petroleumlantaarns van het dorp.',
-    'In 1913 kocht burgemeester Ludovic Lefebvre een nieuw gemeentehuis, maar de Eerste Wereldoorlog legde beide gebouwen in puin. Het nieuwe gemeentehuis werd naast de pastorij gebouwd, tegenover de kerk, en in 1921 in gebruik genomen: een dubbelhuis in neoclassicistische stijl, met hoge pilasters, een arduinen trap naar de dubbele voordeur en boven de raadzaal over de hele breedte van het gebouw.',
+    'In 1913 kocht burgemeester Ludovic Lefebvre een nieuw gemeentehuis, maar de Eerste Wereldoorlog legde beide gebouwen in puin. Het nieuwe gemeentehuis werd naast de pastorij gebouwd, tegenover de kerk, en in 1921 of 1922 in gebruik genomen: een dubbelhuis in neoclassicistische stijl, met hoge pilasters, een arduinen trap naar de dubbele voordeur en boven de raadzaal over de hele breedte van het gebouw.',
     'In 1955 kwam er een bronzen gedenkplaat aan de gevel, voor 125 jaar burgemeesterschap van de families Wouters de Jauche en Lefebvre. Na de fusie met Willebroek in 1977 werd het een postkantoor en later een woonhuis voor mensen met een beperking. In 2024 werden het oude gemeentehuis en de pastorij verkocht, om er woningen van te maken.',
   ], [heritageObject(1823, 'Gemeentehuis van Blaasveld'), D1, D2, BEL_AIR_VRT]),
 
   namedPlace('pastorij', 'parsonage', 'building', 'Pastorij', undefined, [
-    'Tijdens de Franse tijd werd de pastorij in beslag genomen als "zwart goed", maar ze werd nooit verkocht. Onder Napoleon kreeg de parochie ze terug.',
+    'Tijdens de Franse tijd werd de pastorij in beslag genomen als "zwart goed", maar ze werd nooit verkocht. In 1803, onder Napoleon, kwam ze ter beschikking van de gemeente, om opnieuw als woning van de pastoor te dienen.',
     'De 19de-eeuwse pastorij werd in 1914, bij het begin van de Eerste Wereldoorlog, volledig vernield. In 1922 kwam er een nieuwe: een neoclassicistisch getint huis met vijf traveeën, een schilddak en in het midden een driehoekig fronton met een ovaal venster.',
     'Na de dood van Georges Suykens, de laatste pastoor van Blaasveld, kwam de pastorij in 2013 leeg te staan. In 2024 werd ze samen met het oude gemeentehuis verkocht, om er woningen van te maken.',
   ], [heritageObject(1824, 'Pastorie van de Sint-Amandusparochie'), D1, D4, BEL_AIR_VRT]),
@@ -330,9 +330,9 @@ export const NAMED_PLACES: readonly NamedPlace[] = [
     'known',
     'De kapel is toegewijd aan Sint-Franciscus Xaverius, de 16de-eeuwse missionaris in Oost-Azië. Een van de altaarstukken toont hem.',
   ], [
-    'Op het domein van het verdwenen kasteel staat een kleine kapel met een ongewone veelhoekige plattegrond, spitsboogvensters en een deur met een engelenkopje in de sluitsteen. Ze zou in 1807 gebouwd zijn; als dat klopt, zijn de gotische deur en vensters een heel vroeg voorbeeld van neogotiek.',
+    'Op het domein van het verdwenen kasteel staat een kleine kapel met een ongewone veelhoekige plattegrond, spitsboogvensters en een deur met een engelenkopje in de sluitsteen. Over haar ouderdom zijn de bronnen het niet eens. Volgens de Inventaris Onroerend Erfgoed zou ze in 1807 gebouwd zijn; dan zijn de gotische deur en vensters een heel vroeg voorbeeld van neogotiek. Maar volgens "900 jaar Blaasveld" staat er al een kapel op de Ferrariskaart van de jaren 1770 en op een kaart van 1781.',
     'De kapel gaat misschien terug op de slotkapel van het kasteel. Binnen ligt een altaarsteen uit de 14de eeuw die uit die kapel zou komen. Sinds 1998 is ze beschermd als monument.',
-  ], [heritageObject(200797, 'Domein Blaasveld: Sint-Franciscus-Xaveriuskapel')]),
+  ], [heritageObject(200797, 'Domein Blaasveld: Sint-Franciscus-Xaveriuskapel'), D1]),
 
   namedPlace('kapel-veertienbunders', 'veertienbunders-chapel', 'chapel', 'Kapel van de Veertienbunders', undefined, [
     'Aan de rand van het Broek staat de kapel van Onze-Lieve-Vrouw van de Veertienbunders. Volgens de overlevering vond Michaël van Breedam hier rond 1650 bij het turfsteken een Mariabeeldje, dat aan een eik werd gehangen. Toen in de strenge winter van 1760 alleen de vijver van die vondst niet dichtvroor, kreeg het beeldje een kapel van hout en leem met een strooien dak.',

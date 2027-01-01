@@ -44,7 +44,7 @@ export const STREET_NAMES: readonly StreetName[] = [
     'Genoemd naar Alida Peeters (1843–1923), de vrouw van Louis De Naeyer en na zijn dood een van de leiders van zijn firma. Het plein op de vroegere fabriekssite De Naeyer was de eerste straat in Willebroek met de naam van een vrouw.',
   ], [VAERTLINCK_STRAATNAMEN, ALIDA_PEETERSPLEIN], { personIds: ['alida-peeters'] }),
   street('blasiusstraat', 'Blasiusstraat', 'person', [
-    'Genoemd naar Sint-Blasius, wiens kapel in de middeleeuwen op de grens met Mechelen stond. Volgens een van de verklaringen dankt Blaasveld zijn naam aan hem.',
+    'Vermoedelijk genoemd naar Sint-Blasius, wiens kapel in de middeleeuwen op de grens met Mechelen stond. Volgens een van de verklaringen dankt Blaasveld zijn naam aan hem. De bronnen zeggen niet met zoveel woorden dat de straat naar hem genoemd is.',
   ], [D1], { personIds: ['blasius'] }),
   street('brigandstraat', 'Brigandstraat', 'history', [
     '"Brigands" was de scheldnaam die de Franse bezetter gaf aan de opstandelingen van de Boerenkrijg (1798–1799). Zelf noemden ze zich patriotten.',
@@ -83,10 +83,10 @@ export const STREET_NAMES: readonly StreetName[] = [
     'Genoemd naar Arthur Boon (1883–1938), de kosterszoon uit Blaasveld die priester, professor in Leuven en voorzitter van het Davidsfonds werd, en mee de Vlaamse radio oprichtte.',
   ], [D2, LETTERENHUIS_BOON], { personIds: ['arthur-boon'] }),
   street('kasteeldreef', 'Kasteeldreef', 'history', [
-    'Rond het kasteel van de heren van Blaasveld lagen dreven in een stervorm, die het kasteel met de wegen in de omtrek verbonden. Het kasteel werd in 1946 afgebroken; de buitenste gracht bleef bewaard.',
+    'Rond het kasteel van de heren van Blaasveld lagen dreven in een stervorm, die het kasteel met de wegen in de omtrek verbonden. Het kasteel werd in 1946 volledig afgebroken; de buitenste gracht bleef grotendeels bewaard.',
   ], [D1]),
   street('kebbinglei', 'Kebbinglei', 'landscape', [
-    'De Kebbingen zijn een hoger gelegen gebied, waar archeologen een boerderij uit de IJzertijd vonden: een spieker, een maalsteen, spinklosjes en elf crematiegraven.',
+    'De Kebbingen zijn een hoger gelegen gebied, waar archeologen sporen van bewoning uit de IJzertijd vonden: een spieker, een maalsteen, spinklosjes en elf crematiegraven.',
     'Een ondergrondse bron, gevoed vanuit de Kebbingen, zou verklaren waarom de vijver van de Veertienbunders in 1760 niet bevroor.',
   ], [D1]),
   street('koning-boudewijnlaan', 'Koning Boudewijnlaan', 'person', [
@@ -102,7 +102,7 @@ export const STREET_NAMES: readonly StreetName[] = [
     'De oude weg naar Mechelen, en de ruggengraat van het dorp. Volgens "900 jaar Blaasveld" volgt hij een heirbaan die mogelijk teruggaat tot de Romeinse tijd. Een opgraving die dat bevestigt, is niet bekend. In 1328 mocht ridder Roelof Pipenpoy een weg door de heide naar zijn kasteel aanleggen, de Mechelsebaan. Langs de steenweg liggen kasteel Ten Berg en het woonhuis van Herman De Cuyper; vroeger stonden er ook brouwerij Van Roey en de rijkswachtkazerne.',
   ], [D1, D3, MUSEUM_DE_CUYPER]),
   street('michael-van-breedamstraat', 'Michael Van Breedamstraat', 'person', [
-    'Genoemd naar Michaël van Breedam, die volgens de legende rond 1650 bij het turfsteken een Mariabeeldje vond in het Broek. Op die plek kwam later de kapel van de Veertienbunders. De eerste molenaar van Blaasveld droeg dezelfde naam.',
+    'Vermoedelijk genoemd naar de Michaël van Breedam die volgens de legende rond 1650 bij het turfsteken een Mariabeeldje vond in het Broek, of naar de eerste molenaar van Blaasveld. Die droeg dezelfde naam, en was wellicht dezelfde man. De bronnen verklaren de straatnaam niet.',
   ], [D1], { personIds: ['michael-van-breedam'] }),
   street('molenhof', 'Molenhof', 'history', [
     'In 1656 verrees een windmolen op de heide bij de galg. Het Molenhof, de hoeve van de molenaar met stallen en schuren, lag op de splitsing van de weg naar Leestheide en de oude heirbaan van Mechelen naar Dendermonde. Generaties lang waren de Van Breedams er molenaar, en graan van het domein werd er tot jenever gestookt.',
@@ -118,19 +118,19 @@ export const STREET_NAMES: readonly StreetName[] = [
     'Een van de straten die Louis De Naeyer eind 19de eeuw voor de arbeiders van zijn papierfabriek liet aanleggen, met rijen gelijke arbeidershuizen. In dezelfde wijk liggen de Vooruitgangsstraat en de Welvaartstraat.',
   ], [GRIMBERGHEPLEIN, DE_DECKER_STRAATNAMEN]),
   street('ten-bergstraat', 'Ten Bergstraat', 'history', [
-    'Genoemd naar kasteel Ten Berg, waar burgemeester Alexander Wouters de Jauche woonde, en na hem de burgemeesters Lefebvre. Het kasteel brandde af in 1914, werd in 1921 herbouwd in Vlaamse neorenaissancestijl en was later een restaurant en dancing.',
+    'Genoemd naar kasteel Ten Berg, waar burgemeester Alexander Wouters de Jauche woonde, en na hem de burgemeesters Lefebvre. Het kasteel brandde af in 1914, werd in 1921 of 1922 herbouwd in Vlaamse neorenaissancestijl en was later een restaurant en dancing.',
   ], [D1, D2, TEN_BERG]),
   street('thomas-vincottestraat', 'Thomas Vinçottestraat', 'person', [
     'Genoemd naar beeldhouwer Thomas Vinçotte (1850–1925), die het monument van Louis De Naeyer aan de ingang van de fabriekssite maakte.',
   ], [VAERTLINCK_STRAATNAMEN], { personIds: ['thomas-vincotte'] }),
   street('veertienbunderslaan', 'Veertienbunderslaan', 'landscape', [
-    'De Veertienbunders liggen aan de rand van het Broek. Een bunder is een oude oppervlaktemaat. Hier zou in 1760 de enige vijver gelegen hebben die niet bevroor, op de plek waar Michaël van Breedam een Mariabeeldje had gevonden. Er kwam een kapel die eeuwenlang een bedevaartsoord was.',
+    'De Veertienbunders liggen aan de rand van het Broek. Een bunder is een oude oppervlaktemaat. Hier zou in 1760 de enige vijver gelegen hebben die niet bevroor, op de plek waar Michaël van Breedam een Mariabeeldje had gevonden. Er kwam een kapel, die uitgroeide tot een bedevaartsoord.',
   ], [D1]),
   street('victor-dumonlaan', 'Victor Dumonlaan', 'person', [
     'Genoemd naar aannemer Victor Dumon (gestorven in 1923), wiens firma mee de vaart van Willebroek verbreedde. De laan langs de vaart was vroeger een deel van de Heindonksesteenweg.',
   ], [DE_DECKER_STRAATNAMEN], { personIds: ['victor-dumon'] }),
   street('wouters-lefebvreplein', 'Wouters-Lefebvreplein', 'person', [
-    'Genoemd naar de familie die Blaasveld meer dan een eeuw bestuurde: Alexander Wouters de Jauche (burgemeester van 1830 tot 1885) en na hem zijn kleinzoon Albert Lefebvre en diens broers Ludovic Lefebvre en Anatole Lefebvre, tot 1958.',
+    'Genoemd naar de familie die Blaasveld meer dan een eeuw bestuurde: Alexander Wouters de Jauche (burgemeester vanaf 1830) en na hem zijn kleinzoon Albert Lefebvre en diens broers Ludovic Lefebvre en Anatole Lefebvre, tot 1958.',
   ], [D2, DE_DECKER_STRAATNAMEN], { personIds: ['alexander-wouters-de-jauche', 'albert-lefebvre', 'ludovic-lefebvre', 'anatole-lefebvre'], formerName: 'Guido Gezellestraat' }),
   street('zwarte-beekstraat', 'Zwarte Beekstraat', 'landscape', [
     'De Zwarte Beek vormt de grens van Blaasveld met Willebroek. Aan de beek, tegenover kasteel Bel-Air, stond in 1808 de eerste school van het dorp.',

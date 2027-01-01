@@ -85,7 +85,7 @@ const OERLANDSCHAP: Reconstruction = {
     label('slikken en schorren', at(51.0705, 4.3940), 'water'),
     label('veenmoeras', at(51.0625, 4.3960)),
     label('zandrug', at(51.0538, 4.3700)),
-    label('IJzertijdboerderij', at(51.0590, 4.3760)),
+    label('IJzertijdbewoning', at(51.0590, 4.3760)),
     label('mogelijke heirbaan', at(51.0485, 4.3990)),
     label('eikenbos', at(51.0420, 4.3560)),
   ],
